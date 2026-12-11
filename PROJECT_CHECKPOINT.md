@@ -5,6 +5,7 @@
 - Added an HTTP regression test that confirms the expired token receives no authenticated user and its session row is deleted.
 - Release version is synchronized across package metadata, health endpoint, startup log, visible footer and preview.
 - Validation: `npm run validate` passed; 178 tests passed, 0 failed, 0 skipped. Doctor: 5 passed, 1 expected warning for missing local `.env`; UI check passed (3 inline scripts, 209 unique IDs).
+- Backup packaging now retains only the preview matching the current release version, avoiding multiple identical historical HTML copies in every archive.
 
 ## Latest checkpoint — v4.9.17
 
