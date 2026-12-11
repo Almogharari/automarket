@@ -302,7 +302,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.17/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.18/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -337,7 +337,7 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="mileage" type="number" min="0" max="1000000" step="1"/);
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
   assert.match(html, /name="make" required minlength="2" maxlength="60"><\/label><label>דגם<input name="model" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.17/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.18/);
 });
 
 

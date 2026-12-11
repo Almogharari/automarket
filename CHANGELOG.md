@@ -1,3 +1,9 @@
+## v4.9.18 — Expired session cleanup
+
+- Expired login sessions are deleted when their token is presented, rather than merely being ignored.
+- Expired sessions already in the database are pruned during server startup.
+- Added an HTTP regression test proving an expired token is rejected and its session row is removed.
+
 ## v4.9.17 — Seat reservations remain enforced after plan changes
 
 - Invitation acceptance now checks total reserved seats (account owner, accepted members and all live pending invitations), not only accepted members.

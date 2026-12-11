@@ -1,4 +1,13 @@
-# AutoMarket v4.9.17 — Recovery and test report
+# AutoMarket v4.9.18 — Test report
+
+## v4.9.18 change under test
+
+- Expired session tokens are rejected and their database rows are deleted when presented.
+- Server startup removes expired session rows.
+- Added HTTP regression coverage for token rejection and row cleanup.
+- `npm run validate`: PASS. `npm run doctor`: 5 passed, 1 expected warning (local `.env` absent), 0 failed. `npm run check`: PASS; 3 inline scripts and 209 unique IDs. `npm test`: 178 passed, 0 failed, 0 skipped.
+
+# AutoMarket v4.9.18 — Recovery and test report
 
 ## Verified recovery baseline
 

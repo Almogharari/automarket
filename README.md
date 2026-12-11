@@ -1,3 +1,7 @@
+## v4.9.18 — Expired session cleanup
+
+Expired sessions are removed on startup and when a stale token is presented. The token remains unauthenticated and cannot access account routes.
+
 ## v4.9.17 — Seat quota enforcement after downgrade
 
 - Pending invitations continue to reserve package seats after a plan change. An invitation cannot be accepted if total reserved seats exceed the current plan.
@@ -43,7 +47,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.17
+# AutoMarket v4.9.18
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 

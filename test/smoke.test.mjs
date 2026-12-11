@@ -24,6 +24,25 @@ after(async () => {
   if (server?.listening) await new Promise(resolve => server.close(resolve));
   if (temp) await rm(temp, { recursive: true, force: true });
 });
+
+test('v4.9.18 expired session tokens are rejected and removed when presented', async () => {
+  const userId=randomUUID(),sessionToken=randomBytes(32).toString('base64url'),now=new Date().toISOString();
+  const tokenHash=createHash('sha256').update(sessionToken).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(userId,'Expired Session',`expired-session-${userId}@example.test`,'0501234567','test-only',now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(tokenHash,userId,new Date(Date.now()-60_000).toISOString(),now);
+  try {
+    const response=await fetch(base+'/api/auth/me',{headers:{cookie:`am_session=${sessionToken}`}});
+    assert.equal(response.status,200);
+    assert.equal((await response.json()).user,null);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE token_hash=?').get(tokenHash).n,0);
+  } finally {
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
 test('v3.95 applies baseline security headers to static and API responses and reports a consistent version', async () => {
   const page = await fetch(base + '/');
   assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
@@ -34,7 +53,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.17');
+  assert.equal((await health.json()).version, '4.9.18');
 });
 
 
@@ -102,7 +121,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.17/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.18/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
@@ -196,7 +215,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.17');
+  assert.equal((await r.json()).version, '4.9.18');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -204,7 +223,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.17');
+  assert.equal(packageJson.version, '4.9.18');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
@@ -1123,7 +1142,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v3.63 business inventory exposes listing activity history controls with legacy disclosure',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['/api/me/team/inventory/','/activity','listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס'])assert.ok(html.includes(marker),`missing v3.63 audit workflow marker: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.17/);});
+test('v3.63 business inventory exposes listing activity history controls with legacy disclosure',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['/api/me/team/inventory/','/activity','listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס'])assert.ok(html.includes(marker),`missing v3.63 audit workflow marker: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.18/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{

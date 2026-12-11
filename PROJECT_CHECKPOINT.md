@@ -1,3 +1,11 @@
+## Latest checkpoint — v4.9.18
+
+- Reconstructed from the verified v4.9.17 Library archive after the prior temporary runtime was lost; no unarchived v4.9.18 source was assumed to persist.
+- Expired sessions are now removed when a stale token is presented, and startup prunes all already-expired session rows.
+- Added an HTTP regression test that confirms the expired token receives no authenticated user and its session row is deleted.
+- Release version is synchronized across package metadata, health endpoint, startup log, visible footer and preview.
+- Validation: `npm run validate` passed; 178 tests passed, 0 failed, 0 skipped. Doctor: 5 passed, 1 expected warning for missing local `.env`; UI check passed (3 inline scripts, 209 unique IDs).
+
 ## Latest checkpoint — v4.9.17
 
 - Fixed a seat-quota edge case: invite acceptance now validates all reserved seats, including pending invitations, against the current package after a downgrade.
