@@ -1,3 +1,11 @@
+## Latest checkpoint — v4.9.19 (development batch)
+
+- Seller account UI now presents buyer inquiries as a simple message inbox with vehicle context and direct phone/WhatsApp contact actions.
+- Removed seller-facing CRM UI: inquiry metrics, statuses, priorities, private notes, follow-up dates, assignment controls, bulk updates, team inventory dashboards, action recommendations and task creation. Legacy backend endpoints remain in place for compatibility but are no longer exposed by the seller interface.
+- Business user management is limited in the interface to seat usage, invite link creation/copy, member list/removal and pending invitation cancellation.
+- Package comparison now states the included user capacity: private 1, basic 2, advanced 5, premium 10; listing quotas remain 5/15/30/50.
+- Validation: `npm run validate` passed; 179 tests passed, 0 failed, 0 skipped. Doctor: 5 passed, 1 expected warning for missing local `.env`; UI check passed (3 inline scripts, 185 unique IDs).
+
 ## Latest checkpoint — v4.9.18
 
 - Reconstructed from the verified v4.9.17 Library archive after the prior temporary runtime was lost; no unarchived v4.9.18 source was assumed to persist.

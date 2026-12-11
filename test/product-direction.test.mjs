@@ -4,12 +4,25 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 test('seller navigation is focused on marketplace essentials, not CRM tasks', () => {
   assert.doesNotMatch(html, /id="myWorkQueue"/);
+  assert.match(html, /simple-inquiries/);
+  assert.match(html, /simple-team-panel/);
+  assert.doesNotMatch(html, /id="teamInventoryOverview"|id="teamInventoryActions"|id="leadPerformance"|id="applyBulkLeadAssignment"/);
+  assert.doesNotMatch(html, /תיבת הפניות שלך|ביצועי טיפול בפניות|יצירת משימת טיפול|שיוך קבוצתי/);
   assert.match(html, /id="myListings"/);
   assert.match(html, /id="myInquiries"/);
   assert.match(html, /id="myFavorites"/);
   assert.match(html, /id="mySavedSearches"/);
   assert.match(html, /ניהול פשוט של העסק/);
 });
+
+test('business package comparison shows the agreed listing and user quotas', () => {
+  assert.match(html, /plans=\[\['basic','עסק בסיסית',15,2/);
+  assert.match(html, /\['advanced','עסק מתקדמת',30,5/);
+  assert.match(html, /\['premium','עסק פרימיום',50,10/);
+  assert.match(html, /חבילת מוכר פרטי: 5 מודעות ומשתמש אחד/);
+  assert.match(html, /עד \$\{seats\} משתמשים בחשבון/);
+});
+
 test('buyer marketplace core remains available', () => {
   for (const id of ['carsSection','advancedFilters','comparePanel','publish','vehicleLookup']) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /v365-simple-marketplace/);
@@ -42,8 +55,11 @@ test('vehicle comparison can focus on differences and remove one selected vehicl
 });
 
 
-test('marketplace script does not require the removed CRM work-queue element', () => {
-  assert.match(html, /if\(document\.querySelector\('#myWorkQueue'\)\)document\.querySelector\('#myWorkQueue'\)\.onclick/);
+test('seller inquiry inbox is a simple message-and-contact view, not a CRM workflow', () => {
+  assert.match(html, /הודעות מקונים/);
+  assert.match(html, /פתיחת WhatsApp/);
+  assert.match(html, /התקשרות · \$\{esc\(x\.phone\)\}/);
+  assert.doesNotMatch(html, /lead-status|lead-note|lead-followup|lead-priority|lead-log-contact|team-bulk-assignment/);
 });
 
 test('buyer search includes minimum mileage and seller-type criteria in removable and shareable filters', () => {
@@ -302,7 +318,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.18/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.19/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -337,7 +353,7 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="mileage" type="number" min="0" max="1000000" step="1"/);
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
   assert.match(html, /name="make" required minlength="2" maxlength="60"><\/label><label>דגם<input name="model" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.18/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.19/);
 });
 
 

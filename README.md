@@ -1,3 +1,10 @@
+## v4.9.19 — Simplified seller account experience
+
+- Replaced the seller inquiry CRM-style workspace with a simple list of buyer messages and direct call/WhatsApp actions.
+- Removed employee performance dashboards, inventory action recommendations, task creation and inquiry assignment controls from the seller-facing account UI.
+- Kept only basic business-account user invitations, member removal and pending-invitation cancellation.
+- Displayed the per-package user limits alongside listing quotas: private 5/1, basic 15/2, advanced 30/5, premium 50/10.
+
 ## v4.9.18 — Expired session cleanup
 
 Expired sessions are removed on startup and when a stale token is presented. The token remains unauthenticated and cannot access account routes.
@@ -47,7 +54,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.18
+# AutoMarket v4.9.19
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 

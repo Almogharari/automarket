@@ -1,3 +1,14 @@
+# AutoMarket v4.9.19 — Test report
+
+## Change under test
+
+- Seller inquiry area is a simple buyer-message inbox with direct contact links.
+- Seller-facing CRM controls and dashboards are absent from the account UI.
+- Business account user management remains limited to invitations, seat usage, member removal and pending invitation cancellation.
+- Package UI shows the agreed user limits alongside listing quotas.
+- `npm run validate`: PASS. `npm run doctor`: 5 passed, 1 expected warning (local `.env` absent), 0 failed. `npm run check`: PASS; 3 inline scripts and 185 unique IDs. `npm test`: 179 passed, 0 failed, 0 skipped.
+- Interactive browser and real-device testing remain outstanding.
+
 # AutoMarket v4.9.18 — Test report
 
 ## v4.9.18 change under test

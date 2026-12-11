@@ -1,3 +1,11 @@
+## v4.9.19 — Focused marketplace seller account
+
+- Replaced the seller-facing inquiry management console with a straightforward inbox of buyer messages, vehicle details, and direct phone/WhatsApp contact links.
+- Removed seller-facing CRM elements: response-performance dashboards, inquiry status/priority workflows, private notes, follow-up scheduling, bulk assignment, inventory action recommendations and task creation.
+- Kept basic business-account user support: invite by email address, copy/share invitation link, view members, remove a member and revoke a pending invitation.
+- Made package seat limits visible alongside listing quotas: private 5 listings/1 user, basic 15/2, advanced 30/5, premium 50/10. Pending invitations continue to reserve a seat.
+- Added UI regression coverage for the simplified seller account and removed CRM controls.
+
 ## v4.9.18 — Expired session cleanup
 
 - Expired login sessions are deleted when their token is presented, rather than merely being ignored.
