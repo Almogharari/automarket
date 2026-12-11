@@ -1,0 +1,22 @@
+# AutoMarket recovery notes
+
+## Source of truth
+This workspace was restored from the user's available Library archive:
+`AutoMarket_v4_9_14_workspace.zip`
+
+The ZIP's internal directory is named `AutoMarket_v4_9_13`, but the package metadata and project documents consistently identify the source code as v4.9.14. The recovered original is kept unchanged in the recovery directory; this v4.9.15 workspace is a separate working copy.
+
+## What was restored
+The complete v4.9.14 workspace contents: application source, server, tests, scripts, docs, sample environment file and included preview files.
+
+## What was reconstructed
+The search-history scroll restoration change is reimplemented in source and covered by a regression test. It is the only newly reconstructed code change in this recovery release.
+
+## What was not recoverable as source
+The later assistant-reported v4.9.16–v4.9.23 source revisions were not present in the available archive. Conversation history can preserve feature requests and descriptions, but it does not recreate missing source bytes. No claim is made that those revisions have been restored.
+
+## Recovery discipline
+- Keep this file with the project.
+- After each substantial development batch, update CHANGELOG, PROJECT_CHECKPOINT and TEST_REPORT.
+- Create and verify a workspace ZIP at every milestone.
+- Do not report a version or test count unless the corresponding source and test run exist.

@@ -1,0 +1,105 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+
+let server, db, base, temp;
+before(async () => {
+  temp = await mkdtemp(join(tmpdir(), 'automarket-lifecycle-'));
+  process.env.NODE_ENV = 'test'; process.env.ADMIN_TOKEN = 'test-admin-token';
+  process.env.AUTOMARKET_DB = join(temp, 'test.sqlite'); process.env.AUTOMARKET_UPLOAD_DIR = join(temp, 'uploads');
+  const mod = await import('../server.mjs'); server = mod.server; db = mod.db;
+  server.listen(0, '127.0.0.1'); await once(server, 'listening'); base = `http://127.0.0.1:${server.address().port}`;
+});
+after(async () => { if (server?.listening) await new Promise(resolve => server.close(resolve)); if (temp) await rm(temp, { recursive: true, force: true }); });
+
+test('editing a published listing atomically resubmits its details and seller disclosure', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url'), tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(userId, 'Lifecycle Seller', `life-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash, userId, new Date(Date.now()+86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)").run(listingId,'Toyota','Corolla',2022,99000,24000,1,'חיפה','רכב שמור עם תיעוד טיפולים מלא','0501234567',now,userId);
+  const headers = { cookie: `am_session=${token}`, 'content-type': 'application/json' };
+  const payload = { make:'Toyota',model:'Corolla',year:2022,price:97000,mileage:25000,owners:1,city:'חיפה',description:'רכב שמור עם תיעוד טיפולים מלא',phone:'0501234567',disclosure:{accident_history:'no',service_history:'full',test_until:'2027-06-30',known_faults:'שריטה קלה בדלת'} };
+  try {
+    const response = await fetch(`${base}/api/me/listings/${listingId}`, { method:'PUT', headers, body:JSON.stringify(payload) });
+    assert.equal(response.status, 200); assert.equal((await response.json()).status, 'pending_review');
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'pending_review');
+    assert.equal(db.prepare('SELECT price FROM listings WHERE id=?').get(listingId).price, 97000);
+    assert.equal(db.prepare('SELECT known_faults FROM listing_disclosures WHERE listing_id=?').get(listingId).known_faults, 'שריטה קלה בדלת');
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listing_activity WHERE listing_id=? AND action='listing_edited'").get(listingId).n, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listing_activity WHERE listing_id=? AND action='price'").get(listingId).n, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listing_review_history WHERE listing_id=? AND decision='resubmitted'").get(listingId).n, 1);
+    const publicSearch = await fetch(`${base}/api/listings?q=Corolla`);
+    assert.equal((await publicSearch.json()).items.some(x => x.id === listingId), false);
+    const own = await fetch(`${base}/api/me/listings`, { headers });
+    const ownItem = (await own.json()).items.find(x => x.id === listingId);
+    assert.equal(ownItem.status, 'pending_review'); assert.equal(ownItem.disclosure.known_faults, 'שריטה קלה בדלת');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
+
+test('seller corrections stay private until admin republishes the resubmitted listing', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url'), tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(userId, 'Correction Seller', `correction-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash, userId, new Date(Date.now()+86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,correction_reason,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'needs_changes',?,?,?)").run(listingId,'Honda','Civic',2021,85000,43000,1,'נתניה','רכב שמור, יש להוסיף פירוט טיפולים','0501234567','נא להוסיף פירוט טיפולים ולחדד את הצהרת התאונות.',now,userId);
+  const headers = { cookie: `am_session=${token}`, 'content-type': 'application/json' };
+  const payload = { make:'Honda',model:'Civic',year:2021,price:84000,mileage:43500,owners:1,city:'נתניה',description:'רכב שמור, טיפולים מתועדים, ללא תאונות לפי הצהרת המוכר',phone:'0501234567',disclosure:{accident_history:'none',service_history:'documented',test_until:'2027-05-31',known_faults:'אין פגמים ידועים לפי הצהרת המוכר'} };
+  try {
+    const before = await fetch(`${base}/api/listings?q=Civic`);
+    assert.equal((await before.json()).items.some(x => x.id === listingId), false);
+    const edit = await fetch(`${base}/api/me/listings/${listingId}`, { method:'PUT', headers, body:JSON.stringify(payload) });
+    assert.equal(edit.status, 200); assert.equal((await edit.json()).status, 'pending_review');
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'pending_review');
+    assert.equal(db.prepare('SELECT correction_reason FROM listings WHERE id=?').get(listingId).correction_reason, '');
+    assert.equal(db.prepare('SELECT service_history FROM listing_disclosures WHERE listing_id=?').get(listingId).service_history, 'documented');
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listing_review_history WHERE listing_id=? AND decision='resubmitted'").get(listingId).n, 1);
+    const whilePending = await fetch(`${base}/api/listings?q=Civic`);
+    assert.equal((await whilePending.json()).items.some(x => x.id === listingId), false);
+    const approval = await fetch(`${base}/api/admin/listings/${listingId}/review`, { method:'POST', headers:{'content-type':'application/json','x-admin-token':'test-admin-token'}, body:JSON.stringify({decision:'publish'}) });
+    assert.equal(approval.status, 200); assert.equal((await approval.json()).status, 'published');
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'published');
+    const after = await fetch(`${base}/api/listings?q=Civic`);
+    assert.equal((await after.json()).items.some(x => x.id === listingId), true);
+    const history = db.prepare('SELECT decision FROM listing_review_history WHERE listing_id=? ORDER BY created_at').all(listingId).map(x => x.decision);
+    assert.deepEqual(history, ['resubmitted','publish']);
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
+test('seller status transitions are atomic and every return to market requires admin review', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url'), tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(userId, 'Status Seller', `status-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash, userId, new Date(Date.now()+86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)").run(listingId,'Mazda','3',2020,72000,60000,2,'נתניה','רכב שמור','0501234567',now,userId);
+  const headers = { cookie:`am_session=${token}`, 'content-type':'application/json' };
+  const act = async action => fetch(`${base}/api/me/listings/${listingId}/status`, { method:'PATCH', headers, body:JSON.stringify({action}) });
+  try {
+    let response = await act('pause'); assert.equal(response.status,200); assert.equal((await response.json()).status,'paused');
+    response = await act('pause'); assert.equal(response.status,409);
+    response = await act('resume'); assert.equal(response.status,200); assert.equal((await response.json()).status,'pending_review');
+    let search = await fetch(`${base}/api/listings?q=Mazda`); assert.equal((await search.json()).items.some(x=>x.id===listingId),false);
+    response = await fetch(`${base}/api/admin/listings/${listingId}/review`, { method:'POST', headers:{'content-type':'application/json','x-admin-token':'test-admin-token'}, body:JSON.stringify({decision:'publish'}) });
+    assert.equal(response.status,200);
+    response = await act('sold'); assert.equal(response.status,200); assert.equal((await response.json()).status,'sold');
+    search = await fetch(`${base}/api/listings?q=Mazda`); assert.equal((await search.json()).items.some(x=>x.id===listingId),false);
+    response = await act('reopen'); assert.equal(response.status,200); assert.equal((await response.json()).status,'pending_review');
+    search = await fetch(`${base}/api/listings?q=Mazda`); assert.equal((await search.json()).items.some(x=>x.id===listingId),false);
+    const events = db.prepare('SELECT old_value,new_value FROM listing_activity WHERE listing_id=? AND action=\'status\' ORDER BY created_at,id').all(listingId);
+    assert.deepEqual(events.map(x=>[x.old_value,x.new_value]),[['published','paused'],['paused','pending_review'],['published','sold'],['sold','pending_review']]);
+    const reviews = db.prepare('SELECT decision FROM listing_review_history WHERE listing_id=? ORDER BY created_at,id').all(listingId).map(x=>x.decision);
+    assert.deepEqual(reviews,['resubmitted','publish','reopened']);
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status,'pending_review');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
