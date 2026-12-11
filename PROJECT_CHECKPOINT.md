@@ -220,3 +220,7 @@
 - Git history is initialized for the actual source tree; each development batch must be committed before its durable Library backup is uploaded.
 - A workspace file under `/mnt/data` alone is not considered durable. The release is only considered backed up after ZIP and checksum are uploaded to the ChatGPT Library and the upload result is verified.
 - This protocol prevents unverified conversational claims from becoming project state. Any change without source, regression test where applicable, validation and archive is marked unverified.
+
+- Durable recovery archive uploaded and verified in ChatGPT Library at `/AutoMarket_v4_9_17_workspace.zip`; matching checksum at `/AutoMarket_v4_9_17_workspace.zip.sha256`.
+- Standalone recovery procedure is also stored at `/AutoMarket_CONTINUITY_PROTOCOL.md`.
+- Source-control commit for the continuity workflow: `0f829e33837acba88878aa9326447e19e476a3e8` (documentation/checkpoint-only follow-up commits may advance this hash).

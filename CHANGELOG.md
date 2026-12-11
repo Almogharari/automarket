@@ -443,3 +443,11 @@
 - Report partial success and identify failed filenames so sellers can complete uploads later.
 - Preserve supported image formats, non-empty file checks, 5MB per-image limit and six-image cap.
 - Add regression tests for upload-batch resilience and accurate status messages.
+
+
+## v4.9.17 — Durable cross-chat recovery safeguards
+- Added a mandatory continuity and recovery protocol so each new work session restores the newest verified Library archive rather than relying on temporary chat/runtime files.
+- Added `npm run backup`: it runs full validation, includes source/tests/docs/preview/Git history, writes a backup manifest, checks ZIP integrity and generates a SHA-256 checksum.
+- Added `npm run verify-backup` to validate archive checksum and ZIP integrity.
+- Added a Git repository and committed the recovery workflow. `.env`, runtime data and `node_modules` are intentionally excluded from archives.
+- Uploaded the verified workspace archive, checksum and standalone continuity protocol to the persistent ChatGPT Library.
