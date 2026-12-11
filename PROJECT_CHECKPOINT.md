@@ -5,6 +5,7 @@
 - Business user management is limited in the interface to seat usage, invite link creation/copy, member list/removal and pending invitation cancellation.
 - Package comparison now states the included user capacity: private 1, basic 2, advanced 5, premium 10; listing quotas remain 5/15/30/50.
 - Validation: `npm run validate` passed; 179 tests passed, 0 failed, 0 skipped. Doctor: 5 passed, 1 expected warning for missing local `.env`; UI check passed (3 inline scripts, 185 unique IDs).
+- Durable backup target: `/AutoMarket_v4_9_19_workspace.zip` in the ChatGPT Library, with the matching `.sha256` file; upload verification is performed after packaging.
 
 ## Latest checkpoint — v4.9.18
 
