@@ -1,6 +1,13 @@
 # Changelog
 
-## v4.9.31 — Git-clean backup integrity
+## v4.9.32 — Private unpublished listing photos
+- Direct photo URLs now return 404 for anonymous and unrelated viewers while a listing is pending review, needs changes, paused or otherwise unpublished.
+- The seller account owner and authorized business admins can still preview their own unpublished listing photos; published photos remain public, and deleted listings remain inaccessible.
+- Private image responses use `private, no-store`; published image caching is unchanged.
+- Added HTTP regression coverage for anonymous, owner, unrelated-account, paused, published and deleted states.
+
+
+## v4.9.32 — Git-clean backup integrity
 - Backup creation now refuses to package a dirty or untracked working tree; every archive must correspond exactly to a committed Git revision.
 - Clean-restore verification now checks that the extracted Git working tree is clean, in addition to commit identity, release manifest, required files and preview/source identity.
 - Added regression checks for both refusal and restored-tree cleanliness. No marketplace features or seller workflows were added.

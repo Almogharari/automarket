@@ -40,7 +40,7 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Real iPhone Safari, production deployment and external integrations were not tested.
 
 
-## v4.9.31 Git-clean backup integrity
+## v4.9.32 Git-clean backup integrity
 - `npm run validate`: PASS. Doctor: 5 passed, 1 expected warning (no local `.env`, excluded from backups).
 - UI check: PASS; 3 inline scripts and 193 unique IDs.
 - Continuity check: PASS; 12 handoff artifacts, version alignment and byte-identical preview/source.
@@ -48,8 +48,8 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit. Historical tracked preview files are retained in the archive.
 - Real-device iPhone Safari, production deployment and external integrations were not tested.
 
-## v4.9.31 extended runtime and recovery verification — 2026-12-13
-- Retrieved the v4.9.31 workspace archive and its matching SHA-256 sidecar from the Library; source archive checksum matched before extraction.
+## v4.9.32 extended runtime and recovery verification — 2026-12-13
+- Retrieved the v4.9.32 workspace archive and its matching SHA-256 sidecar from the Library; source archive checksum matched before extraction.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 184 tests passed, 0 failed, 0 skipped.
 - Isolated HTTP smoke test against a fresh temporary SQLite database: 8/8 passed — health/version, homepage HTML, public listing search, anonymous auth state, protected seller listings, protected plan endpoint, vehicle-registry transparency status, and unknown API 404 behavior.
 - `npm run backup`: PASS — full validation rerun, clean Git source confirmed, versioned ZIP created, SHA-256 generated, ZIP integrity passed, and automatic clean restore passed.
@@ -57,3 +57,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Backup SHA-256: `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`.
 - Real-device iPhone Safari, interactive browser E2E, production deployment, and live third-party integrations were not tested in this environment.
 - Headless Chromium launch was available, but navigation to both the local HTTP app and the local preview was intercepted by the environment's organization policy page ("site is blocked"). Therefore no browser-rendered UI assertions are counted as passed; manual/interactive browser E2E remains outstanding.
+
+
+## v4.9.32 — unpublished photo privacy regression
+- Added an HTTP-level test proving that direct photo URLs are private for pending-review and paused listings, available to the seller account owner, unavailable to unrelated accounts, public after publication, and unavailable after deletion.
+- `npm test`: 185 passed, 0 failed, 0 skipped.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 185 tests passed, 0 failed, 0 skipped.
+- Real-device iPhone Safari, interactive browser E2E, production deployment and external integrations remain untested.

@@ -1,4 +1,4 @@
-## v4.9.31 — Git-clean backup integrity
+## v4.9.32 — Private unpublished listing photos
 
 - Release backups are now refused if the working tree contains uncommitted or untracked changes.
 - Restored archives must have a clean Git status matching the embedded commit; all tracked release previews are retained to preserve that identity.
@@ -75,7 +75,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.31
+# AutoMarket v4.9.32
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 
