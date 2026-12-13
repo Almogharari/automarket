@@ -318,7 +318,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.19/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.27/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -352,8 +352,9 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="price" type="number" min="1000" max="10000000" step="1"/);
   assert.match(html, /name="mileage" type="number" min="0" max="1000000" step="1"/);
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
-  assert.match(html, /name="make" required minlength="2" maxlength="60"><\/label><label>דגם<input name="model" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.19/);
+  assert.match(html, /name="make" list="vehicleMakeOptions" required minlength="2" maxlength="60"/);
+  assert.match(html, /name="model" list="vehicleModelOptions" required maxlength="80"/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.27/);
 });
 
 
@@ -365,4 +366,15 @@ test('v4.5 seller live preview shows selected cover photo and clearly labeled se
   for (const id of ['previewAccidentDisclosure','previewServiceDisclosure','previewTestDisclosure','previewFaultDisclosure']) assert.match(html, new RegExp(`id=\"${id}\"`));
   assert.match(html, /אינם אימות עצמאי/);
   assert.match(html, /תמונת שער/);
+});
+
+test('v4.9.27 seller must review and explicitly confirm listing details before submission', () => {
+  assert.match(html, /listingReviewApproved=false,listingSubmissionInFlight=false/);
+  assert.match(html, /if\(listingSubmissionInFlight\)return/);
+  assert.match(html, /בדוק את פרטי המודעה/);
+  assert.match(html, /בדקתי — שליחת המודעה לבדיקה/);
+  assert.match(html, /חזרה לעריכה/);
+  assert.match(html, /ההצהרות נמסרו על ידי המוכר ולא אומתו באופן עצמאי/);
+  assert.match(html, /מחיר מבוקש/);
+  assert.match(html, /listingFormElement\.addEventListener\(eventName/);
 });

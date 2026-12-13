@@ -1,3 +1,8 @@
+## v4.9.27 — Recovered seller review and mobile marketplace UI
+
+- Restored the v4.9.27 frontend from the Library preview, including explicit seller review/confirmation before listing submission, compact mobile search, responsive comparison cards, detail quick navigation and managed-photo upload status.
+- Backend source remains the v4.9.19 implementation because no later complete source archive was available; this recovery does not claim unverified backend changes.
+
 ## v4.9.19 — Simplified seller account experience
 
 - Replaced the seller inquiry CRM-style workspace with a simple list of buyer messages and direct call/WhatsApp actions.
@@ -54,7 +59,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.19
+# AutoMarket v4.9.27
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 

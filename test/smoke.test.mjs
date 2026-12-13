@@ -25,7 +25,7 @@ after(async () => {
   if (temp) await rm(temp, { recursive: true, force: true });
 });
 
-test('v4.9.19 expired session tokens are rejected and removed when presented', async () => {
+test('v4.9.27 expired session tokens are rejected and removed when presented', async () => {
   const userId=randomUUID(),sessionToken=randomBytes(32).toString('base64url'),now=new Date().toISOString();
   const tokenHash=createHash('sha256').update(sessionToken).digest('hex');
   db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
@@ -53,7 +53,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.19');
+  assert.equal((await health.json()).version, '4.9.27');
 });
 
 
@@ -121,7 +121,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.19/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.27/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
@@ -215,7 +215,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.19');
+  assert.equal((await r.json()).version, '4.9.27');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -223,7 +223,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.19');
+  assert.equal(packageJson.version, '4.9.27');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
@@ -521,7 +521,7 @@ test('v3.31 lets sellers preview, remove and upload listing photos during the pu
   const html = await (await fetch(base + '/')).text();
   for (const marker of ['id="listingPhotos"','listingPhotoPreview','listingPhotoStatus','previewListingPhotos','removeListingPhoto','uploadPhotoFiles','תמונות הרכב','עד 5MB לתמונה']) assert.ok(html.includes(marker), `missing photo publishing feature: ${marker}`);
   assert.match(html, /selectedListingPhotos\.map\(item=>item\.file\)/);
-  assert.match(html, /await uploadPhotoFiles\(d\.id,pendingPhotos,status\)/);
+  assert.match(html, /await uploadPhotoFiles\(data\.id,pendingPhotos,status\)/);
 });
 
 
@@ -727,7 +727,7 @@ test('v3.40 sellers can batch-update inquiry status and priority atomically with
  r=await fetch(base+'/api/me/inquiries/bulk-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ids:[a],status:'closed'})});assert.equal(r.status,401);
 });
 
-test('v4.9.19 seller inquiry UI does not expose batch CRM controls',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['selectVisibleLeads','selectedLeadCount','bulkLeadStatus','bulkLeadPriority','applyBulkLeadUpdate','lead-select'])assert.ok(!html.includes(marker),`obsolete batch CRM control remains: ${marker}`);});
+test('v4.9.27 seller inquiry UI does not expose batch CRM controls',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['selectVisibleLeads','selectedLeadCount','bulkLeadStatus','bulkLeadPriority','applyBulkLeadUpdate','lead-select'])assert.ok(!html.includes(marker),`obsolete batch CRM control remains: ${marker}`);});
 
 
 test('v3.41 bulk inquiry follow-up dates can be set or cleared atomically with ownership and date validation', async () => {
@@ -743,7 +743,7 @@ test('v3.41 bulk inquiry follow-up dates can be set or cleared atomically with o
  r=await fetch(base+'/api/me/inquiries/bulk-update',{method:'POST',headers:{cookie:seller.cookie,'content-type':'application/json'},body:JSON.stringify({ids:[a,b],follow_up_at:null})});assert.equal(r.status,200);for(const id of [a,b])assert.equal(db.prepare('SELECT follow_up_at FROM inquiries WHERE id=?').get(id).follow_up_at,null);
 });
 
-test('v4.9.19 seller UI does not expose CRM follow-up scheduling',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['bulkLeadFollowUp','clearBulkLeadFollowUp','תזכורת אחידה','הסרת תזכורת קיימת','follow_up_at:followUp'])assert.ok(!html.includes(marker),`obsolete CRM reminder control remains: ${marker}`);});
+test('v4.9.27 seller UI does not expose CRM follow-up scheduling',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['bulkLeadFollowUp','clearBulkLeadFollowUp','תזכורת אחידה','הסרת תזכורת קיימת','follow_up_at:followUp'])assert.ok(!html.includes(marker),`obsolete CRM reminder control remains: ${marker}`);});
 
 
 test('v3.43 buyers can track their sent inquiries without seeing seller-private CRM data', async () => {
@@ -776,7 +776,7 @@ test('v3.44 seller can publish a buyer-facing inquiry update without exposing pr
  const notice=await fetch(base+'/api/me/notifications',{headers:{cookie:buyer.cookie}});assert.equal(notice.status,200);const notices=await notice.json();assert.ok((notices.items||[]).some(n=>n.title==='עדכון מהמוכר לגבי הפנייה שלך'));
 });
 
-test('v4.9.19 seller inbox does not expose private notes or CRM buyer-update editors',async()=>{const html=await(await fetch(base+'/')).text();assert.ok(html.includes('simple-inquiries'));for(const marker of ['lead-buyer-update','עדכון שיוצג לקונה','buyer_update:card.querySelector'])assert.ok(!html.includes(marker),`obsolete CRM editor remains: ${marker}`);});
+test('v4.9.27 seller inbox does not expose private notes or CRM buyer-update editors',async()=>{const html=await(await fetch(base+'/')).text();assert.ok(html.includes('simple-inquiries'));for(const marker of ['lead-buyer-update','עדכון שיוצג לקונה','buyer_update:card.querySelector'])assert.ok(!html.includes(marker),`obsolete CRM editor remains: ${marker}`);});
 
 test('v3.45 seller work queue aggregates only actionable owned records and excludes private CRM data', async () => {
   const now=new Date().toISOString(),today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
@@ -992,7 +992,7 @@ test('v3.56 inquiry activity history is seller-private and records meaningful fi
  } finally {db.prepare('DELETE FROM inquiries WHERE id=?').run(inquiryId);db.prepare('DELETE FROM listings WHERE id=?').run(listingId);db.prepare('DELETE FROM users WHERE id IN (?,?)').run(seller.id,outsider.id);}
 });
 
-test('v4.9.19 seller inbox does not expose inquiry audit history controls', async()=>{const html=await(await fetch(base+'/')).text();assert.ok(html.includes('simple-inquiries'));assert.doesNotMatch(html,/lead-activity-toggle/);});
+test('v4.9.27 seller inbox does not expose inquiry audit history controls', async()=>{const html=await(await fetch(base+'/')).text();assert.ok(html.includes('simple-inquiries'));assert.doesNotMatch(html,/lead-activity-toggle/);});
 
 
 test('v3.57 seller contact logs are explicit, atomic, private and validated', async()=>{
@@ -1010,7 +1010,7 @@ test('v3.57 seller contact logs are explicit, atomic, private and validated', as
   const unauth=await fetch(base+`/api/me/inquiries/${inquiryId}/contact-log`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'call'})});assert.equal(unauth.status,401);
  } finally {db.prepare('DELETE FROM inquiries WHERE id=?').run(inquiryId);db.prepare('DELETE FROM listings WHERE id=?').run(listingId);db.prepare('DELETE FROM users WHERE id IN (?,?)').run(seller.id,outsider.id);}
 });
-test('v4.9.19 seller inbox offers direct contact without contact-logging workflow',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiry-actions','tel:${esc(x.phone)}','https://wa.me/'])assert.ok(html.includes(marker),`missing direct contact action: ${marker}`);for(const marker of ['lead-log-contact','תיעוד שיחה שבוצעה','תיעוד WhatsApp שנשלח','contact_call','contact_whatsapp'])assert.ok(!html.includes(marker),`obsolete contact logging remains: ${marker}`);});
+test('v4.9.27 seller inbox offers direct contact without contact-logging workflow',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiry-actions','tel:${esc(x.phone)}','https://wa.me/'])assert.ok(html.includes(marker),`missing direct contact action: ${marker}`);for(const marker of ['lead-log-contact','תיעוד שיחה שבוצעה','תיעוד WhatsApp שנשלח','contact_call','contact_whatsapp'])assert.ok(!html.includes(marker),`obsolete contact logging remains: ${marker}`);});
 
 
 test('v3.58 inquiry performance metrics use recorded first-response events and validate range', async()=>{
@@ -1029,7 +1029,7 @@ test('v3.58 inquiry performance metrics use recorded first-response events and v
  } finally {db.prepare('DELETE FROM inquiries WHERE id IN (?,?)').run(i1,i2);db.prepare('DELETE FROM listings WHERE id=?').run(listingId);db.prepare('DELETE FROM users WHERE id=?').run(id);}
 });
 
-test('v4.9.19 seller inbox no longer exposes CRM performance metrics',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiries','הודעות מקונים','פתיחת WhatsApp'])assert.ok(html.includes(marker),`missing simple inbox feature: ${marker}`);for(const marker of ['leadPerformance','leadMetricsRange','זמן תגובה ראשון ממוצע','פניות ללא תגובה מתועדת','מודעות עם הכי הרבה פניות'])assert.ok(!html.includes(marker),`CRM metric UI remains: ${marker}`);});
+test('v4.9.27 seller inbox no longer exposes CRM performance metrics',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiries','הודעות מקונים','פתיחת WhatsApp'])assert.ok(html.includes(marker),`missing simple inbox feature: ${marker}`);for(const marker of ['leadPerformance','leadMetricsRange','זמן תגובה ראשון ממוצע','פניות ללא תגובה מתועדת','מודעות עם הכי הרבה פניות'])assert.ok(!html.includes(marker),`CRM metric UI remains: ${marker}`);});
 
 test('v3.59 business team invitations are single-use, email-bound and tenant-scoped; sales only access assigned inquiries', async () => {
  const now=new Date().toISOString();
@@ -1095,7 +1095,7 @@ test('v4.9.17 pending invitations continue reserving seats after a business plan
  }
 });
 
-test('v4.9.19 seller account keeps business users and buyer messages simple', async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiries','simple-team-panel','הודעות מקונים','מכסת משתמשים','הזמנת משתמש','העתקת קישור הזמנה','/api/me/team/accept'])assert.ok(html.includes(marker),`missing simple seller account feature: ${marker}`);for(const marker of ['lead-assignee','bulkLeadAssignee','applyBulkLeadAssignment','teamInventoryOverview','teamInventoryActions','ביצועי טיפול בפניות','יצירת משימת טיפול'])assert.ok(!html.includes(marker),`obsolete CRM UI remains: ${marker}`);});
+test('v4.9.27 seller account keeps business users and buyer messages simple', async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['simple-inquiries','simple-team-panel','הודעות מקונים','מכסת משתמשים','הזמנת משתמש','העתקת קישור הזמנה','/api/me/team/accept'])assert.ok(html.includes(marker),`missing simple seller account feature: ${marker}`);for(const marker of ['lead-assignee','bulkLeadAssignee','applyBulkLeadAssignment','teamInventoryOverview','teamInventoryActions','ביצועי טיפול בפניות','יצירת משימת טיפול'])assert.ok(!html.includes(marker),`obsolete CRM UI remains: ${marker}`);});
 
 
 test('v3.61 business team inventory overview is owner/admin-only and tenant-scoped', async()=>{
@@ -1119,7 +1119,7 @@ test('v3.61 business team inventory overview is owner/admin-only and tenant-scop
  }finally{db.prepare('DELETE FROM inquiries WHERE id=?').run(lead);db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listing,foreignListing);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.19 seller account does not expose a team inventory dashboard',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['teamInventoryOverview','teamInventoryStats','תמונת מצב של המלאי','פניות ששויכו לצוות','סך מחירים מבוקשים'])assert.ok(!html.includes(marker),`obsolete inventory dashboard remains: ${marker}`);assert.ok(html.includes('simple-team-panel'));});
+test('v4.9.27 seller account does not expose a team inventory dashboard',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['teamInventoryOverview','teamInventoryStats','תמונת מצב של המלאי','פניות ששויכו לצוות','סך מחירים מבוקשים'])assert.ok(!html.includes(marker),`obsolete inventory dashboard remains: ${marker}`);assert.ok(html.includes('simple-team-panel'));});
 
 test('v3.63 team admins can manage owner inventory with actor-attributed audit; sales and other tenants are blocked', async()=>{
  const now=new Date().toISOString();
@@ -1145,7 +1145,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.19 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.19/);});
+test('v4.9.27 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.27/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{
