@@ -18,3 +18,13 @@
 
 ## Next development focus
 - Continue from this recovered source tree only after validating it. Prioritize a complete seller listing lifecycle audit (draft/edit/resubmit/status/photo recovery) and strengthen end-to-end regression coverage without adding CRM workflows.
+
+## Latest checkpoint — v4.9.28
+- Source baseline: the complete `AutoMarket_v4_9_27_workspace.zip` retrieved from the ChatGPT Library and verified against its matching Library SHA-256 (`6cea79f4c746f9bf4414eaf467790caa1e7482e110073f69f15621009ca6f992`); ZIP integrity passed.
+- Baseline validation before changes: 180 tests passed, 0 failed; doctor 5 passed with one expected warning for missing local `.env`; UI check passed (3 inline scripts, 192 unique IDs).
+- Added the missing `scripts/continuity-check.mjs` and `npm run continuity-check`; `npm run validate` now runs it automatically.
+- Continuity check verifies all required handoff files, package/health/startup/footer version alignment, and byte-identical preview/source.
+- Added `test/continuity.test.mjs`; bumped the package, server, UI, preview and relevant release assertions to 4.9.28.
+- Real iPhone Safari, production integrations and deployment remain untested. The `.env` file is intentionally excluded from backups.
+- Library source archive used for this batch: `/AutoMarket_v4_9_27_workspace.zip`; its checksum file is `/AutoMarket_v4_9_27_workspace.zip(3).sha256`.
+- New release archive and Library read-back are pending final validation and packaging.

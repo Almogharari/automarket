@@ -13,3 +13,9 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Real iPhone Safari, production integrations and deployment were not run.
 
 - Library upload attempt: throttled by platform (retry available in approximately 9 hours); local ZIP and SHA-256 are retained and verified.
+
+## v4.9.28 continuity release
+- Added continuity check to the validation pipeline; results recorded after final run below.
+- Added regression coverage for release metadata, required handoff files and preview/source byte identity.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 192 unique IDs); continuity check passed (12 required handoff artifacts, version alignment and preview/source identity); 181 tests passed, 0 failed, 0 skipped.
+- Real iPhone Safari, production integrations and deployment were not run.

@@ -5,3 +5,9 @@
 - Restored explicit seller review and confirmation before listing submission, including invalidation after edits and duplicate-submit protection.
 - Restored responsive mobile search controls, mobile comparison cards, detail quick navigation and managed-photo upload status UI from the v4.9.27 preview.
 - Backend remains based on the latest complete source ZIP available in the Library (v4.9.19); no unverified backend changes are represented as completed.
+
+## v4.9.28 — executable continuity verification
+- Added `npm run continuity-check` and made it part of `npm run validate`.
+- The continuity check verifies required handoff artifacts, health/startup/footer version alignment, and byte-identical preview/source files.
+- Added a regression test so package scripts, release metadata and preview identity cannot silently drift.
+- Kept the seller lifecycle and marketplace scope unchanged; this release closes a recovery-process gap discovered during the v4.9.27 restore.

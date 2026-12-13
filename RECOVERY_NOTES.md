@@ -20,3 +20,10 @@ The later assistant-reported v4.9.16–v4.9.23 source revisions were not present
 - After each substantial development batch, update CHANGELOG, PROJECT_CHECKPOINT and TEST_REPORT.
 - Create and verify a workspace ZIP at every milestone.
 - Do not report a version or test count unless the corresponding source and test run exist.
+
+## 2026-12-13 — v4.9.28 continuity repair
+- Retrieved the complete v4.9.27 workspace ZIP from the Library (it was present; earlier listing/search attempts had missed it).
+- Verified the archive SHA-256 against the Library sidecar and verified ZIP integrity before extraction.
+- Revalidated the restored source: 180 tests passed, 0 failed.
+- Implemented the previously documented but missing `npm run continuity-check` command and included it in `npm run validate`.
+- No claims are made about real-device testing, external services or production deployment.

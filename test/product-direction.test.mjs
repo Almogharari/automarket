@@ -318,7 +318,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.27/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.28/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -354,7 +354,7 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
   assert.match(html, /name="make" list="vehicleMakeOptions" required minlength="2" maxlength="60"/);
   assert.match(html, /name="model" list="vehicleModelOptions" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.27/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.28/);
 });
 
 
@@ -368,7 +368,7 @@ test('v4.5 seller live preview shows selected cover photo and clearly labeled se
   assert.match(html, /תמונת שער/);
 });
 
-test('v4.9.27 seller must review and explicitly confirm listing details before submission', () => {
+test('v4.9.28 seller must review and explicitly confirm listing details before submission', () => {
   assert.match(html, /listingReviewApproved=false,listingSubmissionInFlight=false/);
   assert.match(html, /if\(listingSubmissionInFlight\)return/);
   assert.match(html, /בדוק את פרטי המודעה/);

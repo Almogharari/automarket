@@ -1,6 +1,6 @@
 {
   "name": "automarket",
-  "version": "4.9.27",
+  "version": "4.9.28",
   "private": true,
   "type": "module",
   "description": "Hebrew RTL used-car marketplace prototype",
@@ -14,8 +14,9 @@
     "doctor": "node scripts/doctor.mjs",
     "check": "node --check server.mjs && node scripts/check-ui.mjs",
     "test": "node --test",
-    "validate": "npm run doctor && npm run check && npm test",
+    "validate": "npm run doctor && npm run check && npm run continuity-check && npm test",
     "backup": "node scripts/create-backup.mjs",
-    "verify-backup": "node scripts/verify-backup.mjs"
+    "verify-backup": "node scripts/verify-backup.mjs",
+    "continuity-check": "node scripts/continuity-check.mjs"
   }
 }
