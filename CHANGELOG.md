@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.9.33 — Seller tenant authorization audit
+- Added HTTP integration coverage across seller listing reads, edits, deletion, status changes, photo upload/order/removal and direct media URLs.
+- Verified owner/admin access within one business, sales-role restrictions, and denial of cross-business listing/photo access.
+- Added quota-isolation coverage proving listing usage is counted independently for each seller account.
+- No authorization defect was reproduced in the audited routes; this release strengthens regression protection without changing marketplace behavior.
+
+
 ## v4.9.32 — Private unpublished listing photos
 - Direct photo URLs now return 404 for anonymous and unrelated viewers while a listing is pending review, needs changes, paused or otherwise unpublished.
 - The seller account owner and authorized business admins can still preview their own unpublished listing photos; published photos remain public, and deleted listings remain inaccessible.

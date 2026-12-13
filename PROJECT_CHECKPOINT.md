@@ -1,17 +1,18 @@
 # AutoMarket project checkpoint — v4.9.32
 
-## Latest verified development batch — v4.9.32
-- Fixed direct media URL privacy: listing photos are public only while their listing is published. Pending-review, needs-changes and paused photos return 404 to anonymous and unrelated viewers.
-- The seller account owner and authorized business admins can still preview photos on their own unpublished listings. Deleted listings remain inaccessible, including to their owner.
-- Non-public photo responses are marked `private, no-store`; published photo caching remains public.
-- Added an HTTP regression test for anonymous, owner, unrelated-account, paused, published and deleted states.
-- Validation: `npm test` passed with 185 tests, 0 failures. `npm run validate` passed: doctor 5 pass / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 185 tests passed, 0 failed, 0 skipped. Backup creation and clean-restore verification are the next release gates; Library upload/read-back is separate.
+## Latest verified development batch — v4.9.33
+- Completed an HTTP authorization audit for seller listing and image APIs.
+- Added `test/listing-authorization.test.mjs` covering seller inventory reads, listing edits/deletion/status changes, photo upload/order/removal, direct private media access, owner/admin/sales roles, unrelated businesses and listing quota isolation.
+- Results: owner/admin can manage only their own business inventory; sales members cannot access listing-management or unpublished media; unrelated sellers cannot read, edit, delete, reorder or upload to another seller's listings; deleted-listing media remains inaccessible.
+- No authorization defect was reproduced in the tested routes. The change adds durable regression coverage and does not alter product behavior.
+- Full `npm run validate`: pending final release gate; exact results are recorded in `TEST_REPORT.md`.
+- Browser/device, production deployment, external provider and live database tests remain unperformed.
 
 
 ## Verified source of truth
-- The durable starting point for this work was the v4.9.30 workspace archive retrieved from the ChatGPT Library on 2026-12-13 and verified against its matching Library SHA-256 sidecar before extraction.
+- The durable source baseline verified at the start of the v4.9.32 recovery work was the v4.9.31 workspace archive retrieved from the ChatGPT Library and verified against its matching SHA-256 sidecar before extraction.
 - Starting archive SHA-256: `a9fa6cfc0a6fa5a138fb6bb6eb3b1766054b0ea4e89a73bcf115862f70d5cca4`; ZIP integrity passed before work began.
-- Current source tree is v4.9.32, developed from a fresh extraction of that archive. v4.9.29 introduced account-navigation simplification and corrected photo-upload progress/result interpolation.
+- Current source tree is v4.9.33, continued from the verified v4.9.32 working tree; the v4.9.31 Library archive was independently checksum-verified as the durable baseline during this session.
 - v4.9.32 prevents backups from being created from dirty/untracked source trees and verifies that a restored archive has a clean Git working tree matching the manifest commit. It retains clean extraction, manifest/version checks and preview/source byte identity.
 - Current preview is byte-identical to `public/index.html`.
 
@@ -43,13 +44,13 @@
 - `npm run validate` is the required release gate; v4.9.32 passes with 184 tests, 0 failures, and one expected missing-`.env` warning. Full results are recorded in `TEST_REPORT.md`.
 - No real-device iPhone Safari test, production deployment or external integration test has been performed.
 - The `.env` file is intentionally excluded from backups. No external Git remote is configured.
-- The v4.9.32 ZIP and SHA-256 are generated after commit. The backup command performs clean extraction and checks manifest/version, Git commit, clean restored Git status, required files and preview/source identity. Library upload/read-back is still required before calling the release a durable cross-chat recovery point.
+- The v4.9.32 ZIP and SHA-256 were generated after commit and subsequently uploaded to the Library. On 2026-12-13, the Library ZIP and sidecar were materialized again; SHA-256 `4e723c0d38a93485dcb9988716ca9f3005f63f46417bb8e049a81c9f4f47042f` matched and ZIP integrity passed. v4.9.32 is therefore the last read-back-verified durable Library recovery point before v4.9.33.
 
 ## Next focus
-- Continue with an end-to-end seller listing lifecycle audit only after the v4.9.30 backup is verified. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.
+- After the v4.9.33 archive passes Library upload/read-back, continue with real-browser/mobile acceptance and production readiness gates. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.
 
 ## Extended verification — 2026-12-13
-- Revalidated the v4.9.32 Library archive against its SHA-256 sidecar before extraction.
+- Revalidated the v4.9.32 Library archive and SHA-256 sidecar by materializing both from Library; the sidecar matched the archive bytes and ZIP integrity passed.
 - Full validation: doctor 5 pass / 1 expected missing-`.env` warning; UI and continuity checks pass; 184 tests pass, 0 fail, 0 skipped.
 - Runtime HTTP smoke: 8/8 pass against an isolated temporary SQLite database, covering health/version, homepage, public search, anonymous auth, protected seller/plan routes, registry status transparency and unknown-route handling.
 - Backup and restore: `npm run backup` and `npm run verify-backup` pass; archive SHA-256 `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`; clean restore, manifest, Git commit/tree and preview/source identity verified.

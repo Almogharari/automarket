@@ -64,3 +64,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - `npm test`: 185 passed, 0 failed, 0 skipped.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 185 tests passed, 0 failed, 0 skipped.
 - Real-device iPhone Safari, interactive browser E2E, production deployment and external integrations remain untested.
+
+
+## v4.9.33 seller authorization and tenant-isolation audit
+- Added two HTTP integration tests in `test/listing-authorization.test.mjs`.
+- Covered: owner/admin seller inventory reads; sales-role denial; cross-tenant read isolation; private media access for admin vs sales/outsider/anonymous; listing edit authorization; photo upload/order/delete authorization; status changes; listing deletion; deleted-listing media denial; and per-tenant plan quota accounting.
+- Targeted test run: 2 passed, 0 failed, 0 skipped.
+- Existing baseline before the new tests: `npm run validate` passed with 185 tests, 0 failed, 0 skipped.
+- No authorization flaw was reproduced in the tested routes. This is a regression-coverage release; no production authorization behavior was changed.
+- Real iPhone Safari, interactive browser E2E, production deployment, live database concurrency and external integrations remain untested.

@@ -1,4 +1,9 @@
-## v4.9.32 — Private unpublished listing photos
+## v4.9.33 — Seller tenant authorization audit
+
+- Added security regression tests for owner/admin/sales roles, cross-business access denial, private photo access, listing lifecycle endpoints and per-tenant quotas.
+- No code-level authorization flaw was reproduced in the audited routes.
+
+
 
 - Release backups are now refused if the working tree contains uncommitted or untracked changes.
 - Restored archives must have a clean Git status matching the embedded commit; all tracked release previews are retained to preserve that identity.
@@ -75,7 +80,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.32
+# AutoMarket v4.9.33
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 
