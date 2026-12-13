@@ -318,7 +318,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.28/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.29/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -354,7 +354,7 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
   assert.match(html, /name="make" list="vehicleMakeOptions" required minlength="2" maxlength="60"/);
   assert.match(html, /name="model" list="vehicleModelOptions" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.28/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.29/);
 });
 
 
@@ -368,7 +368,7 @@ test('v4.5 seller live preview shows selected cover photo and clearly labeled se
   assert.match(html, /תמונת שער/);
 });
 
-test('v4.9.28 seller must review and explicitly confirm listing details before submission', () => {
+test('v4.9.29 seller must review and explicitly confirm listing details before submission', () => {
   assert.match(html, /listingReviewApproved=false,listingSubmissionInFlight=false/);
   assert.match(html, /if\(listingSubmissionInFlight\)return/);
   assert.match(html, /בדוק את פרטי המודעה/);
@@ -377,4 +377,21 @@ test('v4.9.28 seller must review and explicitly confirm listing details before s
   assert.match(html, /ההצהרות נמסרו על ידי המוכר ולא אומתו באופן עצמאי/);
   assert.match(html, /מחיר מבוקש/);
   assert.match(html, /listingFormElement\.addEventListener\(eventName/);
+});
+
+
+test('account navigation keeps core seller actions visible and groups secondary account tools', () => {
+  assert.match(html, /class="tabs account-primary-nav"[\s\S]*?id="myListings"[\s\S]*?id="myInquiries"[\s\S]*?id="mySellerProfile"/);
+  assert.match(html, /<details class="account-secondary"><summary>עוד באזור האישי<\/summary>/);
+  for (const id of ['mySentInquiries','myFavorites','mySavedSearches','myNotifications','logout','logoutAll']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
+});
+
+test('new-listing photo upload progress and partial-success messages interpolate real counts', () => {
+  assert.match(html, /status\.textContent=`מעלה תמונה \${index\+1} מתוך \${eligible\.length}…`/);
+  assert.match(html, /showToast\(`\${uploaded} תמונות נוספו למודעה\.`\)/);
+  assert.match(html, /status\.textContent=`הועלו \${uploaded} מתוך \${eligible\.length} תמונות\. \${failures\.length} נכשלו: \${names}\.`/);
+  assert.match(html, /status\.textContent=`כל \${uploaded} התמונות הועלו בהצלחה\. המודעה ממתינה לבדיקה\.`/);
+  assert.doesNotMatch(html, /status\.textContent='מעלה תמונה \${index\+1}/);
 });

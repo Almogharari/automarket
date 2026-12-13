@@ -27,3 +27,11 @@ The later assistant-reported v4.9.16–v4.9.23 source revisions were not present
 - Revalidated the restored source: 180 tests passed, 0 failed.
 - Implemented the previously documented but missing `npm run continuity-check` command and included it in `npm run validate`.
 - No claims are made about real-device testing, external services or production deployment.
+
+
+## 2026-12-13 — v4.9.29 product stabilization
+- Retrieved and verified the newest Library workspace archive (v4.9.28) by matching its SHA-256 sidecar and checking ZIP integrity.
+- Extracted into a fresh directory; baseline validation passed (181 tests, 0 failed).
+- Simplified the account navigation without removing functionality: three core seller actions stay visible and secondary account tools are collapsed.
+- Fixed photo-upload progress and partial-success messages that previously displayed literal `${...}` placeholders.
+- Added regression tests and updated the checkpoint/changelog/README/test report. Backup and final validation pending.

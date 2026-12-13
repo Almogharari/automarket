@@ -11,3 +11,10 @@
 - The continuity check verifies required handoff artifacts, health/startup/footer version alignment, and byte-identical preview/source files.
 - Added a regression test so package scripts, release metadata and preview identity cannot silently drift.
 - Kept the seller lifecycle and marketplace scope unchanged; this release closes a recovery-process gap discovered during the v4.9.27 restore.
+
+
+## v4.9.29 — product stabilization and account simplification
+- Grouped secondary buyer/account tools and session controls under a collapsed “עוד באזור האישי” section; kept the three primary seller actions visible.
+- Corrected new-listing photo upload progress and partial-success messages so uploaded/failed counts are interpolated instead of shown as literal placeholders.
+- Added regression coverage for the simplified account navigation and accurate upload feedback.
+- Synchronized release metadata, preview and handoff documents. No new CRM workflows or operational dashboards were added.

@@ -19,3 +19,13 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Added regression coverage for release metadata, required handoff files and preview/source byte identity.
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 192 unique IDs); continuity check passed (12 required handoff artifacts, version alignment and preview/source identity); 181 tests passed, 0 failed, 0 skipped.
 - Real iPhone Safari, production integrations and deployment were not run.
+
+
+## v4.9.29 product stabilization
+- Added focused account navigation: listings, buyer messages and seller profile remain visible; buyer-only tools and session controls are grouped under a collapsed secondary section.
+- Fixed literal `${...}` placeholders in new-listing photo upload progress, success and partial-failure messages.
+- Full validation results are recorded after the v4.9.29 run below.
+
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI syntax/structure check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, version alignment and preview/source identity); 183 tests passed, 0 failed, 0 skipped.
+- HTTP smoke check: `/api/health` returned `ok: true`, version `4.9.29`; `/` returned the Hebrew RTL app shell.
+- Real-device iPhone Safari and production integrations remain untested.

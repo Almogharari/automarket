@@ -1,30 +1,35 @@
-## Recovered source checkpoint — v4.9.27
+# AutoMarket project checkpoint — v4.9.29
 
-- Recovery source: newest complete AutoMarket workspace ZIP currently present in the ChatGPT Library was `AutoMarket_v4_9_19_workspace.zip` (the newest ZIP in the Library ZIP listing). The Library also contains `AutoMarket_v4_9_27_preview.html` and the matching SHA-256 text file, but no v4.9.27 workspace ZIP was available in the complete ZIP listing.
-- Restored the v4.9.19 source archive into a fresh directory, validated it (179 tests passed), then recovered the v4.9.27 frontend from the Library's v4.9.27 preview. This restores the v4.9.20–v4.9.27 frontend visible in that preview, including compact mobile search, responsive comparison cards, detail quick navigation, managed-photo upload status, and explicit seller review/confirmation before listing submission.
-- The seller submission review displays vehicle details, asking price, mileage, owners, city, selected photo count, completeness, seller declarations and quality warnings. Seller declarations are explicitly marked unverified; the price is explicitly an asking price. The seller must confirm before submission. Editing any field invalidates the approval, and an in-flight guard blocks duplicate submissions.
-- Backend source was recovered from v4.9.19 and remains the v4.9.19 backend implementation; no later backend changes are claimed because no corresponding source archive was available. Server/package/preview version strings are synchronized to 4.9.27 for this recovered build.
-- Added structural regression checks for the explicit seller confirmation and in-flight guard. Full validation results are recorded in TEST_REPORT.md after this recovery build.
-- No real-device iPhone Safari test or production integration test has been performed.
-- Backup package and checksum were generated locally and verified; Library upload was attempted but throttled by the platform until approximately 9 hours after 2026-12-13. The local archive is not described as a durable Library backup until a later upload and read-back succeed.
+## Verified source of truth
+- Current release source is the v4.9.28 workspace archive retrieved from the ChatGPT Library on 2026-12-13 and verified against its matching Library SHA-256 sidecar before extraction.
+- The archive SHA-256 was `c5707fd6ded2a442514f8b95dbd9e4a0a48c6aeef0388ef1df9073c1fecd2d66`; ZIP integrity passed before work began.
+- This v4.9.29 working tree is a fresh extraction of that archive. The v4.9.28 source was validated before modification: 181 tests passed, 0 failed; continuity check passed; one expected doctor warning reported the intentionally absent `.env` file.
+- v4.9.29 changes are limited to account-navigation simplification, correction of photo-upload progress/result interpolation, regression tests and synchronized release documentation/version artifacts.
+- Preview is byte-identical to `public/index.html`.
 
-## Product constraints
-- Keep AutoMarket a focused Israeli car classifieds marketplace, not a CRM.
+## Product direction and constraints
+- Focused Israeli vehicle classifieds marketplace; not a CRM.
+- Main journeys: browse/search/compare vehicles, inspect listing details, contact seller, publish a listing, and manage the seller's own listings.
+- Keep the seller account simple: listings, buyer messages, seller profile, business details and basic package-limited user seats.
+- Secondary buyer/account utilities remain available but are grouped under a collapsed “עוד באזור האישי” section.
+- No employee workflows, inquiry assignment, seller task queues, CRM dashboards or performance metrics in the seller-facing UI.
 - Buyer decides whether a vehicle suits them; do not score or judge the buyer's choice.
-- Distinguish seller declarations from independently verified facts. Never imply external verification without a working integration.
+- Clearly distinguish seller declarations from independently verified facts. Do not imply external verification without a working integration.
 - Reference-price comparisons based on AutoMarket listings must be labeled as asking prices, never completed sale prices.
-- Seller account remains simple: business details, listing management, basic user seats only.
-- Keep Hebrew RTL, mobile-first presentation and the personal area easy to find near the top.
+- Package limits: private 5 listings/1 user; basic 15/2; advanced 30/5; premium 50/10.
+- Hebrew RTL and mobile-first presentation; keep the personal area easy to find near the top.
 
-## Next development focus
-- Continue from this recovered source tree only after validating it. Prioritize a complete seller listing lifecycle audit (draft/edit/resubmit/status/photo recovery) and strengthen end-to-end regression coverage without adding CRM workflows.
+## v4.9.29 stabilization work
+- Kept the three primary account actions visible: “המודעות שלי”, “הודעות מקונים” and “פרופיל המוכר”.
+- Grouped sent inquiries, favorites, saved searches, notifications and logout actions in a collapsed secondary account section.
+- Fixed the new-listing photo uploader to display real progress counts and accurate success/partial-failure counts rather than literal interpolation placeholders.
+- Added tests covering account grouping and dynamic photo upload messages.
 
-## Latest checkpoint — v4.9.28
-- Source baseline: the complete `AutoMarket_v4_9_27_workspace.zip` retrieved from the ChatGPT Library and verified against its matching Library SHA-256 (`6cea79f4c746f9bf4414eaf467790caa1e7482e110073f69f15621009ca6f992`); ZIP integrity passed.
-- Baseline validation before changes: 180 tests passed, 0 failed; doctor 5 passed with one expected warning for missing local `.env`; UI check passed (3 inline scripts, 192 unique IDs).
-- Added the missing `scripts/continuity-check.mjs` and `npm run continuity-check`; `npm run validate` now runs it automatically.
-- Continuity check verifies all required handoff files, package/health/startup/footer version alignment, and byte-identical preview/source.
-- Added `test/continuity.test.mjs`; bumped the package, server, UI, preview and relevant release assertions to 4.9.28.
-- Real iPhone Safari, production integrations and deployment remain untested. The `.env` file is intentionally excluded from backups.
-- Library source archive used for this batch: `/AutoMarket_v4_9_27_workspace.zip`; its checksum file is `/AutoMarket_v4_9_27_workspace.zip(3).sha256`.
-- New release archive and Library read-back are pending final validation and packaging.
+## Validation and known limitations
+- `npm run validate` is the required release gate; its exact v4.9.29 result is recorded in `TEST_REPORT.md`.
+- No real-device iPhone Safari test, production deployment or external integration test has been performed.
+- The `.env` file is intentionally excluded from backups. No external Git remote is configured.
+- The v4.9.29 ZIP and SHA-256 are generated after commit, then tested via clean extraction, uploaded to Library, and read back before calling the release a durable cross-chat recovery point.
+
+## Next focus
+- Continue with an end-to-end seller listing lifecycle audit only after the v4.9.29 backup is verified. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.
