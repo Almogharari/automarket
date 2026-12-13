@@ -56,3 +56,4 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - `npm run verify-backup`: PASS — checksum, ZIP integrity, manifest/version, recorded Git commit, clean restored worktree, required artifacts and byte-identical preview/source all verified.
 - Backup SHA-256: `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`.
 - Real-device iPhone Safari, interactive browser E2E, production deployment, and live third-party integrations were not tested in this environment.
+- Headless Chromium launch was available, but navigation to both the local HTTP app and the local preview was intercepted by the environment's organization policy page ("site is blocked"). Therefore no browser-rendered UI assertions are counted as passed; manual/interactive browser E2E remains outstanding.

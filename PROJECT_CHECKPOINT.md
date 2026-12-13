@@ -46,3 +46,4 @@
 - Runtime HTTP smoke: 8/8 pass against an isolated temporary SQLite database, covering health/version, homepage, public search, anonymous auth, protected seller/plan routes, registry status transparency and unknown-route handling.
 - Backup and restore: `npm run backup` and `npm run verify-backup` pass; archive SHA-256 `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`; clean restore, manifest, Git commit/tree and preview/source identity verified.
 - Still outstanding: real iPhone Safari and interactive browser E2E, live external integrations and production deployment. These are environment/provider-dependent and are not represented as passed.
+- Headless Chromium was attempted at mobile and desktop viewport sizes, but the environment's organization policy intercepted both localhost and `file:` navigation with a blocked-site page. No browser-rendered UI test is claimed; interactive browser E2E and real iPhone Safari remain outstanding.
