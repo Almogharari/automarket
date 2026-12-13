@@ -11,3 +11,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - `npm test`: 180 passed, 0 failed, 0 skipped.
 - Added regression coverage for seller review summary, explicit confirmation, editing/cancel path, seller-declaration disclaimer and in-flight submission guard.
 - Real iPhone Safari, production integrations and deployment were not run.
+
+- Library upload attempt: throttled by platform (retry available in approximately 9 hours); local ZIP and SHA-256 are retained and verified.

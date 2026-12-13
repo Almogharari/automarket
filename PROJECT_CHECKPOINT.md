@@ -6,6 +6,7 @@
 - Backend source was recovered from v4.9.19 and remains the v4.9.19 backend implementation; no later backend changes are claimed because no corresponding source archive was available. Server/package/preview version strings are synchronized to 4.9.27 for this recovered build.
 - Added structural regression checks for the explicit seller confirmation and in-flight guard. Full validation results are recorded in TEST_REPORT.md after this recovery build.
 - No real-device iPhone Safari test or production integration test has been performed.
+- Backup package and checksum were generated locally and verified; Library upload was attempted but throttled by the platform until approximately 9 hours after 2026-12-13. The local archive is not described as a durable Library backup until a later upload and read-back succeed.
 
 ## Product constraints
 - Keep AutoMarket a focused Israeli car classifieds marketplace, not a CRM.
