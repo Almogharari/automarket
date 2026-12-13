@@ -47,3 +47,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Automated tests: 184 passed, 0 failed, 0 skipped.
 - Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit. Historical tracked preview files are retained in the archive.
 - Real-device iPhone Safari, production deployment and external integrations were not tested.
+
+## v4.9.31 extended runtime and recovery verification — 2026-12-13
+- Retrieved the v4.9.31 workspace archive and its matching SHA-256 sidecar from the Library; source archive checksum matched before extraction.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 184 tests passed, 0 failed, 0 skipped.
+- Isolated HTTP smoke test against a fresh temporary SQLite database: 8/8 passed — health/version, homepage HTML, public listing search, anonymous auth state, protected seller listings, protected plan endpoint, vehicle-registry transparency status, and unknown API 404 behavior.
+- `npm run backup`: PASS — full validation rerun, clean Git source confirmed, versioned ZIP created, SHA-256 generated, ZIP integrity passed, and automatic clean restore passed.
+- `npm run verify-backup`: PASS — checksum, ZIP integrity, manifest/version, recorded Git commit, clean restored worktree, required artifacts and byte-identical preview/source all verified.
+- Backup SHA-256: `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`.
+- Real-device iPhone Safari, interactive browser E2E, production deployment, and live third-party integrations were not tested in this environment.

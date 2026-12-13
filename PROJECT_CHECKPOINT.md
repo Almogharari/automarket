@@ -39,3 +39,10 @@
 
 ## Next focus
 - Continue with an end-to-end seller listing lifecycle audit only after the v4.9.30 backup is verified. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.
+
+## Extended verification — 2026-12-13
+- Revalidated the v4.9.31 Library archive against its SHA-256 sidecar before extraction.
+- Full validation: doctor 5 pass / 1 expected missing-`.env` warning; UI and continuity checks pass; 184 tests pass, 0 fail, 0 skipped.
+- Runtime HTTP smoke: 8/8 pass against an isolated temporary SQLite database, covering health/version, homepage, public search, anonymous auth, protected seller/plan routes, registry status transparency and unknown-route handling.
+- Backup and restore: `npm run backup` and `npm run verify-backup` pass; archive SHA-256 `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`; clean restore, manifest, Git commit/tree and preview/source identity verified.
+- Still outstanding: real iPhone Safari and interactive browser E2E, live external integrations and production deployment. These are environment/provider-dependent and are not represented as passed.
