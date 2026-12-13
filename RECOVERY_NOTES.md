@@ -35,3 +35,12 @@ The later assistant-reported v4.9.16–v4.9.23 source revisions were not present
 - Simplified the account navigation without removing functionality: three core seller actions stay visible and secondary account tools are collapsed.
 - Fixed photo-upload progress and partial-success messages that previously displayed literal `${...}` placeholders.
 - Added regression tests and updated the checkpoint/changelog/README/test report. Backup and final validation pending.
+
+
+## 2026-12-14 — v4.9.44 recovery and development
+
+- The newest complete Library workspace archive found was v4.9.33. Its SHA-256 matched the available sidecar and `unzip -tq` passed.
+- Library also contained v4.9.43 preview and checksum artifacts, but no v4.9.43 workspace ZIP. The checksum alone cannot restore source bytes.
+- Restored v4.9.33 into a fresh directory and ran `npm run validate` before changes: 187 tests passed, 0 failed, 0 skipped; doctor 5 passed with one expected missing-`.env` warning; UI and continuity checks passed.
+- Rebuilt account-isolated seller draft autosave behavior from source and added regression tests.
+- This recovery does not claim that the missing v4.9.34–v4.9.43 source changes have been reconstructed.

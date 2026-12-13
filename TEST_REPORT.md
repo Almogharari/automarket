@@ -1,3 +1,15 @@
+# AutoMarket v4.9.44 — validation report
+
+Date: 2026-12-14
+
+- Source recovery: restored the v4.9.33 workspace archive from Library; its SHA-256 sidecar matched and ZIP integrity passed. This is the newest complete workspace ZIP found in Library. The v4.9.34–v4.9.43 ZIP files were not present, although later preview/checksum artifacts were visible; their source changes are therefore not treated as recovered.
+- Change: debounced local seller-draft saves now retain the originating account ID and draft snapshot. Account changes reset form values, local photo selections and wizard position before the next account draft is initialized.
+- Regression tests: account-bound delayed save behavior and account-switch cleanup.
+- `npm run validate`: passed — doctor 5 passed / 1 expected missing-`.env` warning; JavaScript syntax and UI integrity passed; continuity/version/preview identity passed; 189 tests passed, 0 failed, 0 skipped.
+- Real-browser, iPhone Safari, external-provider and production tests were not performed.
+
+---
+
 # AutoMarket — Test Report
 
 Recovery validation is run against the recovered source tree. The base v4.9.19 archive passed before frontend recovery: 179 tests passed, 0 failed, 0 skipped; UI structural check passed; doctor had one expected warning because `.env` is intentionally excluded from Library backups.

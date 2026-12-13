@@ -35,3 +35,18 @@ test('draft export remains text-only and uploaded photos are explicitly excluded
   assert.match(html, /תמונות צריך לבחור מחדש/);
   assert.match(html, /LISTING_DRAFT_FIELDS/);
 });
+
+test('debounced seller draft writes remain bound to the account that scheduled them', () => {
+  const source = between('function persistListingDraftForUser(userId,draft)', 'function saveListingDraft()');
+  assert.match(source, /\$\{LISTING_DRAFT_KEY\}:\$\{userId\}/);
+  assert.match(html, /const userId=currentUser\.id,draft=collectListingDraft\(\);[\s\S]*?setTimeout\(\(\)=>\{const saved=persistListingDraftForUser\(userId,draft\)/);
+});
+
+test('changing signed-in accounts resets the seller form and selected local photos', () => {
+  const source = between('async function refreshMe()', 'async function refreshSellerPlan()');
+  assert.match(source, /previousUserId=currentUser\?\.id\|\|null/);
+  assert.match(source, /previousUserId!==nextUserId/);
+  assert.match(source, /listingForm\?\.reset\(\)/);
+  assert.match(source, /clearListingPhotoPreview\(\)/);
+  assert.match(source, /setPublishStep\(1,\{skipValidation:true\}\)/);
+});

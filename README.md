@@ -1,3 +1,7 @@
+## v4.9.44 — Account-isolated seller draft autosave
+
+Debounced draft writes are pinned to the account that scheduled them. Account changes clear the previous seller form and local photo selection before loading the next account draft.
+
 ## v4.9.33 — Seller tenant authorization audit
 
 - Added security regression tests for owner/admin/sales roles, cross-business access denial, private photo access, listing lifecycle endpoints and per-tenant quotas.
@@ -80,7 +84,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.33
+# AutoMarket v4.9.44
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 

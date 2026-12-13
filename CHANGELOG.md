@@ -1,3 +1,10 @@
+## v4.9.44 — Account-isolated seller draft autosave
+
+- Debounced local draft saves now capture the originating account ID and form snapshot when scheduled; a delayed callback cannot write one seller’s data under another seller’s key.
+- Switching between signed-in accounts or logging out resets the seller form, local photo selections and wizard position before initializing the next account’s draft.
+- Added regression coverage for account-bound delayed saves and account-switch form/photo cleanup.
+- Recovery note: source was rebuilt from the newest complete Library workspace archive available (v4.9.33). Conversationally described v4.9.34–v4.9.43 source archives were not present; their changes are not represented as recovered unless independently present in this source tree.
+
 # Changelog
 
 ## v4.9.33 — Seller tenant authorization audit
