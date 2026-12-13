@@ -7,7 +7,7 @@
 - Account changes reset the seller form, selected local photos and wizard position before initializing the new account’s draft.
 - Regression tests cover delayed save account binding and account-switch cleanup.
 - `npm run validate`: passed — doctor 5 passed / 1 expected missing-`.env` warning; UI and continuity checks passed; 189 tests passed, 0 failed, 0 skipped. Preview is byte-identical to `public/index.html`.
-- Source change commit: `af0adc56ace555ae9868a9b23bc2955bce041c7c`.
+- Source change commit: `71933abab859183c1685734572ff9453abbf1d01`; subsequent release-documentation commits are captured in the archive Git manifest.
 - Validation: `npm run validate` passed with 189 tests, 0 failures, 0 skipped; one expected missing-`.env` warning.
 
 ## Product constraints

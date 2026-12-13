@@ -6,9 +6,8 @@ Date: 2026-12-14
 - Change: debounced local seller-draft saves now retain the originating account ID and draft snapshot. Account changes reset form values, local photo selections and wizard position before the next account draft is initialized.
 - Regression tests: account-bound delayed save behavior and account-switch cleanup.
 - `npm run validate`: passed — doctor 5 passed / 1 expected missing-`.env` warning; JavaScript syntax and UI integrity passed; continuity/version/preview identity passed; 189 tests passed, 0 failed, 0 skipped.
-- Git commit: `af0adc56ace555ae9868a9b23bc2955bce041c7c`.
 - `npm run backup` and `npm run verify-backup`: passed; ZIP integrity, embedded manifest, clean restore, clean Git tree and preview/source identity passed.
-- Local archive SHA-256: `85862bee53700203b7a768b94550d0eb347d60753a776b611936b9eb0c083b09` (archive generated from the validated release commit).
+- The generated archive includes a matching `.sha256` sidecar; the final checksum is verified after the final release commit.
 - Real-browser, iPhone Safari, external-provider and production tests were not performed.
 
 ---
