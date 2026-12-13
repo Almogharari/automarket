@@ -17,6 +17,19 @@ if (!fs.existsSync(path.join(projectRoot, 'PROJECT_CHECKPOINT.md')) || !fs.exist
 }
 if (fs.existsSync(archivePath)) throw new Error(`Refusing to overwrite existing backup: ${archivePath}`);
 
+// The archive copies the working tree, so it must exactly represent HEAD.
+// Never create a release backup from uncommitted or untracked project changes.
+let gitCommit;
+try {
+  gitCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim();
+  const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: projectRoot, encoding: 'utf8' }).trim();
+  if (dirty) throw new Error(`Working tree is not clean; commit or discard changes before backup:\n${dirty}`);
+} catch (error) {
+  if (error.message.startsWith('Working tree is not clean')) throw error;
+  throw new Error(`Cannot establish a verified Git source revision: ${error.message}`);
+}
+
+console.log(`Verified clean Git source: ${gitCommit}`);
 console.log('Running full project validation before backup...');
 execFileSync('npm', ['run', 'validate'], { cwd: projectRoot, stdio: 'inherit' });
 
@@ -28,8 +41,7 @@ fs.cpSync(projectRoot, stagedProject, {
   filter: (src) => { const rel = path.relative(projectRoot, src); if (rel === '') return true; const parts = rel.split(path.sep); if (parts.some((part) => ['node_modules', 'data'].includes(part))) return false; const name = path.basename(src); const currentPreview = `AutoMarket_v${pkg.version.replaceAll('.', '_')}_preview.html`; if (/^AutoMarket_v.+_preview\.html$/.test(name) && name !== currentPreview) return false; return true; },
 });
 
-let commit = 'unavailable';
-try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(); } catch {}
+const commit = gitCommit;
 const manifest = {
   project: 'AutoMarket',
   version: pkg.version,

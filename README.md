@@ -1,3 +1,8 @@
+## v4.9.31 — Git-clean backup integrity
+
+- Release backups are now refused if the working tree contains uncommitted or untracked changes.
+- Restored archives must have a clean Git status matching the embedded commit.
+
 ## v4.9.30 — Verifiable clean-restore backups
 
 - Backup verification now extracts the generated ZIP into a fresh temporary directory and checks the embedded manifest, Git commit, required project files and preview/source identity.
@@ -70,7 +75,7 @@ See CHANGELOG.md for the latest changes.
 - Order updates validate the complete image set and are committed atomically.
 - New uploads append to the end; deletion compacts the remaining order.
 
-# AutoMarket v4.9.29
+# AutoMarket v4.9.31
 
 ## v4.8.0 — Saved vehicle availability and buyer updates
 

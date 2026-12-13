@@ -38,3 +38,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Automated tests: 184 passed, 0 failed, 0 skipped.
 - Added clean temporary extraction and validation of the embedded manifest, Git commit, required files and preview/source identity. Backup creation now runs the clean-restore verifier automatically.
 - Real iPhone Safari, production deployment and external integrations were not tested.
+
+
+## v4.9.31 Git-clean backup integrity
+- `npm run validate`: PASS. Doctor: 5 passed, 1 expected warning (no local `.env`, excluded from backups).
+- UI check: PASS; 3 inline scripts and 193 unique IDs.
+- Continuity check: PASS; 12 handoff artifacts, version alignment and byte-identical preview/source.
+- Automated tests: 184 passed, 0 failed, 0 skipped.
+- Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit.
+- Real-device iPhone Safari, production deployment and external integrations were not tested.

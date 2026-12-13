@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.9.31 — Git-clean backup integrity
+- Backup creation now refuses to package a dirty or untracked working tree; every archive must correspond exactly to a committed Git revision.
+- Clean-restore verification now checks that the extracted Git working tree is clean, in addition to commit identity, release manifest, required files and preview/source identity.
+- Added regression checks for both refusal and restored-tree cleanliness. No marketplace features or seller workflows were added.
+
+
 ## v4.9.30 — Clean-restore backup verification
 - Strengthened backup verification to extract into a fresh temporary directory and validate the embedded release manifest, restored Git commit, required source/docs/tests and preview/source identity.
 - Backup creation now invokes the restore verifier automatically; a ZIP is not reported as verified based on checksum and archive integrity alone.

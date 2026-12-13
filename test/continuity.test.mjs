@@ -28,6 +28,10 @@ test('backup verification performs a clean restore and validates the embedded re
   const creator = read('scripts/create-backup.mjs');
   assert.match(verifier, /unzip', \['-q', archive, '-d', restoreRoot\]/);
   assert.match(verifier, /manifest\.gitCommit !== restoredCommit/);
+  assert.match(verifier, /git', \['status', '--porcelain'\]/);
+  assert.match(verifier, /Restored archive contains changes outside its recorded Git commit/);
   assert.match(verifier, /sourceHtml\.equals\(previewHtml\)/);
   assert.match(creator, /scripts\/verify-backup\.mjs/);
+  assert.match(creator, /git', \['status', '--porcelain'\]/);
+  assert.match(creator, /Working tree is not clean/);
 });

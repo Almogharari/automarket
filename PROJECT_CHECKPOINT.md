@@ -1,10 +1,10 @@
-# AutoMarket project checkpoint — v4.9.30
+# AutoMarket project checkpoint — v4.9.31
 
 ## Verified source of truth
-- The durable starting point for this work was the v4.9.28 workspace archive retrieved from the ChatGPT Library on 2026-12-13 and verified against its matching Library SHA-256 sidecar before extraction.
-- Starting archive SHA-256: `c5707fd6ded2a442514f8b95dbd9e4a0a48c6aeef0388ef1df9073c1fecd2d66`; ZIP integrity passed before work began.
-- Current source tree is v4.9.30, developed from a fresh extraction of that archive. v4.9.29 introduced account-navigation simplification and corrected photo-upload progress/result interpolation.
-- v4.9.30 strengthens backup verification with clean extraction, manifest/version checks, Git commit identity and preview/source byte identity.
+- The durable starting point for this work was the v4.9.30 workspace archive retrieved from the ChatGPT Library on 2026-12-13 and verified against its matching Library SHA-256 sidecar before extraction.
+- Starting archive SHA-256: `a9fa6cfc0a6fa5a138fb6bb6eb3b1766054b0ea4e89a73bcf115862f70d5cca4`; ZIP integrity passed before work began.
+- Current source tree is v4.9.31, developed from a fresh extraction of that archive. v4.9.29 introduced account-navigation simplification and corrected photo-upload progress/result interpolation.
+- v4.9.31 prevents backups from being created from dirty/untracked source trees and verifies that a restored archive has a clean Git working tree matching the manifest commit. It retains clean extraction, manifest/version checks and preview/source byte identity.
 - Current preview is byte-identical to `public/index.html`.
 
 ## Product direction and constraints
@@ -19,9 +19,10 @@
 - Package limits: private 5 listings/1 user; basic 15/2; advanced 30/5; premium 50/10.
 - Hebrew RTL and mobile-first presentation; keep the personal area easy to find near the top.
 
-## v4.9.30 recovery hardening
-- Backup verification now checks SHA-256 and ZIP integrity, then extracts into a clean temporary directory.
-- The restored archive must contain the matching package/manifest version, the exact Git commit recorded in the manifest, required source/docs/tests, and a byte-identical preview.
+## v4.9.31 Git-clean backup integrity
+- Backup verification checks SHA-256 and ZIP integrity, then extracts into a clean temporary directory.
+- The restored archive must contain the matching package/manifest version, the exact Git commit recorded in the manifest, a clean Git worktree, required source/docs/tests, and a byte-identical preview.
+- Backup creation refuses to package a dirty or untracked working tree, ensuring the archive corresponds exactly to the recorded commit.
 - `npm run backup` now invokes this clean-restore verification automatically.
 
 ## v4.9.29 stabilization work
@@ -31,10 +32,10 @@
 - Added tests covering account grouping and dynamic photo upload messages.
 
 ## Validation and known limitations
-- `npm run validate` is the required release gate; v4.9.30 passes with 184 tests, 0 failures, and one expected missing-`.env` warning. Full results are recorded in `TEST_REPORT.md`.
+- `npm run validate` is the required release gate; v4.9.31 passes with 184 tests, 0 failures, and one expected missing-`.env` warning. Full results are recorded in `TEST_REPORT.md`.
 - No real-device iPhone Safari test, production deployment or external integration test has been performed.
 - The `.env` file is intentionally excluded from backups. No external Git remote is configured.
-- The v4.9.30 ZIP and SHA-256 are generated after commit. The backup command performs clean extraction and checks manifest/version, Git commit, required files and preview/source identity. Library upload/read-back is still required before calling the release a durable cross-chat recovery point.
+- The v4.9.31 ZIP and SHA-256 are generated after commit. The backup command performs clean extraction and checks manifest/version, Git commit, clean restored Git status, required files and preview/source identity. Library upload/read-back is still required before calling the release a durable cross-chat recovery point.
 
 ## Next focus
-- Continue with an end-to-end seller listing lifecycle audit only after the v4.9.29 backup is verified. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.
+- Continue with an end-to-end seller listing lifecycle audit only after the v4.9.30 backup is verified. Do not add features until the core browse, publish, edit, review and photo-management journeys are consistent.

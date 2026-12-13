@@ -15,8 +15,8 @@ Chat history and a working development filesystem are not a reliable source-cont
 3. Make changes in the restored source tree. Do not report a feature as done until its code and regression test exist.
 4. Run `npm run validate`; record the real output, including warnings and any tests not run.
 5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md`, `README.md` and version strings where applicable.
-6. Commit the source changes to Git.
-7. Run `npm run backup`. It validates again, creates a versioned archive, embeds a SHA-256 manifest and checks archive integrity.
+6. Commit the source changes to Git and confirm `git status --porcelain` is empty.
+7. Run `npm run backup`; backup creation refuses dirty or untracked changes and embeds the exact clean HEAD commit. It validates again, creates a versioned archive, embeds a SHA-256 manifest and checks archive integrity.
 8. Upload the resulting ZIP and `.sha256` file to the ChatGPT Library. This is essential: a file left only in `/mnt/data` is not a durable cross-chat backup.
 9. Verify the Library upload result and record its exact path/version in the checkpoint. Only then report the backup as durable.
 

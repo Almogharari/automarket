@@ -35,9 +35,12 @@ try {
     if (!fs.existsSync(path.join(restoredRoot, required))) throw new Error(`Restored archive is missing ${required}.`);
   }
   const restoredCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: restoredRoot, encoding: 'utf8' }).trim();
-  if (manifest.gitCommit !== restoredCommit) throw new Error('Embedded Git commit does not match restored Git history.');
+  if (!manifest.gitCommit || manifest.gitCommit === 'unavailable' || manifest.gitCommit !== restoredCommit) throw new Error('Embedded Git commit does not match restored Git history.');
+  const restoredDirty = execFileSync('git', ['status', '--porcelain'], { cwd: restoredRoot, encoding: 'utf8' }).trim();
+  if (restoredDirty) throw new Error(`Restored archive contains changes outside its recorded Git commit:\n${restoredDirty}`);
   console.log(`PASS clean restore — ${entries[0].name}`);
   console.log(`PASS release manifest — AutoMarket ${pkg.version}, commit ${restoredCommit.slice(0, 12)}`);
+  console.log('PASS restored Git tree — clean and identical to recorded commit');
   console.log(`PASS preview/source identity — ${previewName}`);
   console.log(`Verified ${name}: SHA-256, ZIP integrity and clean-restore contents are valid.`);
 } finally {
