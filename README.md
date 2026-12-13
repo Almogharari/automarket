@@ -1,7 +1,7 @@
 ## v4.9.31 — Git-clean backup integrity
 
 - Release backups are now refused if the working tree contains uncommitted or untracked changes.
-- Restored archives must have a clean Git status matching the embedded commit.
+- Restored archives must have a clean Git status matching the embedded commit; all tracked release previews are retained to preserve that identity.
 
 ## v4.9.30 — Verifiable clean-restore backups
 

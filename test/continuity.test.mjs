@@ -34,4 +34,6 @@ test('backup verification performs a clean restore and validates the embedded re
   assert.match(creator, /scripts\/verify-backup\.mjs/);
   assert.match(creator, /git', \['status', '--porcelain'\]/);
   assert.match(creator, /Working tree is not clean/);
+  assert.match(creator, /Keep every Git-tracked release artifact/);
+  assert.doesNotMatch(creator, /name !== currentPreview/);
 });

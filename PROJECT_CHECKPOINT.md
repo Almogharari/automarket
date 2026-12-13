@@ -22,7 +22,7 @@
 ## v4.9.31 Git-clean backup integrity
 - Backup verification checks SHA-256 and ZIP integrity, then extracts into a clean temporary directory.
 - The restored archive must contain the matching package/manifest version, the exact Git commit recorded in the manifest, a clean Git worktree, required source/docs/tests, and a byte-identical preview.
-- Backup creation refuses to package a dirty or untracked working tree, ensuring the archive corresponds exactly to the recorded commit.
+- Backup creation refuses to package a dirty or untracked working tree, ensuring the archive corresponds exactly to the recorded commit. All tracked historical previews are included so the extracted Git tree remains clean.
 - `npm run backup` now invokes this clean-restore verification automatically.
 
 ## v4.9.29 stabilization work

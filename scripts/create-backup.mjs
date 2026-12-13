@@ -38,7 +38,9 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'automarket-backup-'));
 const stagedProject = path.join(tempRoot, `AutoMarket_v${pkg.version.replaceAll('.', '_')}`);
 fs.cpSync(projectRoot, stagedProject, {
   recursive: true,
-  filter: (src) => { const rel = path.relative(projectRoot, src); if (rel === '') return true; const parts = rel.split(path.sep); if (parts.some((part) => ['node_modules', 'data'].includes(part))) return false; const name = path.basename(src); const currentPreview = `AutoMarket_v${pkg.version.replaceAll('.', '_')}_preview.html`; if (/^AutoMarket_v.+_preview\.html$/.test(name) && name !== currentPreview) return false; return true; },
+  // Keep every Git-tracked release artifact, including historical previews:
+  // excluding tracked files would make the restored archive's Git tree dirty.
+  filter: (src) => { const rel = path.relative(projectRoot, src); if (rel === '') return true; const parts = rel.split(path.sep); return !parts.some((part) => ['node_modules', 'data'].includes(part)); },
 });
 
 const commit = gitCommit;

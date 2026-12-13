@@ -45,5 +45,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - UI check: PASS; 3 inline scripts and 193 unique IDs.
 - Continuity check: PASS; 12 handoff artifacts, version alignment and byte-identical preview/source.
 - Automated tests: 184 passed, 0 failed, 0 skipped.
-- Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit.
+- Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit. Historical tracked preview files are retained in the archive.
 - Real-device iPhone Safari, production deployment and external integrations were not tested.
