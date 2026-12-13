@@ -1,3 +1,8 @@
+## v4.9.30 — Verifiable clean-restore backups
+
+- Backup verification now extracts the generated ZIP into a fresh temporary directory and checks the embedded manifest, Git commit, required project files and preview/source identity.
+- Backup creation automatically runs the clean-restore verifier before reporting success.
+
 ## v4.9.29 — Product stabilization and account simplification
 
 - Grouped secondary account actions to keep the main seller workflow focused.

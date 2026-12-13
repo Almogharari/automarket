@@ -1,4 +1,4 @@
-# AutoMarket v4.9.27 — Test report
+# AutoMarket — Test Report
 
 Recovery validation is run against the recovered source tree. The base v4.9.19 archive passed before frontend recovery: 179 tests passed, 0 failed, 0 skipped; UI structural check passed; doctor had one expected warning because `.env` is intentionally excluded from Library backups.
 
@@ -29,3 +29,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI syntax/structure check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, version alignment and preview/source identity); 183 tests passed, 0 failed, 0 skipped.
 - HTTP smoke check: `/api/health` returned `ok: true`, version `4.9.29`; `/` returned the Hebrew RTL app shell.
 - Real-device iPhone Safari and production integrations remain untested.
+
+
+## v4.9.30 backup recovery verification
+- `npm run validate`: PASS. Doctor: 5 passed, 1 expected warning (no local `.env`, excluded from backups).
+- UI check: PASS; 3 inline scripts and 193 unique IDs.
+- Continuity check: PASS; 12 handoff artifacts, health/startup/footer version alignment and byte-identical preview/source.
+- Automated tests: 184 passed, 0 failed, 0 skipped.
+- Added clean temporary extraction and validation of the embedded manifest, Git commit, required files and preview/source identity. Backup creation now runs the clean-restore verifier automatically.
+- Real iPhone Safari, production deployment and external integrations were not tested.

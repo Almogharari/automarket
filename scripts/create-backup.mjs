@@ -48,6 +48,7 @@ try {
   fs.writeFileSync(shaPath, `${digest}  ${archiveName}\n`);
   console.log(`Backup created and verified: ${archivePath}`);
   console.log(`SHA-256: ${digest}`);
+  execFileSync(process.execPath, ['scripts/verify-backup.mjs'], { cwd: projectRoot, stdio: 'inherit' });
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }

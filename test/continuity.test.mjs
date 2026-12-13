@@ -22,3 +22,12 @@ test('release metadata, preview and continuity handoff remain synchronized', () 
   assert.equal(pkg.scripts['continuity-check'], 'node scripts/continuity-check.mjs');
   assert.match(pkg.scripts.validate, /continuity-check/);
 });
+
+test('backup verification performs a clean restore and validates the embedded release identity', () => {
+  const verifier = read('scripts/verify-backup.mjs');
+  const creator = read('scripts/create-backup.mjs');
+  assert.match(verifier, /unzip', \['-q', archive, '-d', restoreRoot\]/);
+  assert.match(verifier, /manifest\.gitCommit !== restoredCommit/);
+  assert.match(verifier, /sourceHtml\.equals\(previewHtml\)/);
+  assert.match(creator, /scripts\/verify-backup\.mjs/);
+});

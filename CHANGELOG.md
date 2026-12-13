@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.9.30 — Clean-restore backup verification
+- Strengthened backup verification to extract into a fresh temporary directory and validate the embedded release manifest, restored Git commit, required source/docs/tests and preview/source identity.
+- Backup creation now invokes the restore verifier automatically; a ZIP is not reported as verified based on checksum and archive integrity alone.
+
+
 ## v4.9.27 — Recovered seller review and mobile marketplace UI
 - Recovered the v4.9.27 frontend from the Library preview and synchronized it into the source workspace.
 - Restored explicit seller review and confirmation before listing submission, including invalidation after edits and duplicate-submit protection.
