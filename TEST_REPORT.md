@@ -100,3 +100,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Existing baseline before the new tests: `npm run validate` passed with 185 tests, 0 failed, 0 skipped.
 - No authorization flaw was reproduced in the tested routes. This is a regression-coverage release; no production authorization behavior was changed.
 - Real iPhone Safari, interactive browser E2E, production deployment, live database concurrency and external integrations remain untested.
+
+## AutoMarket v4.9.46 — concurrent quota regression
+- Added an HTTP concurrency test for two simultaneous listing submissions competing for the final private-plan slot.
+- Assertions cover one successful creation, one quota rejection, and exact persisted/server-reported usage of five listings.
+- Full validation results are recorded below after the final run.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, version alignment and byte-identical preview/source); 191 tests passed, 0 failed, 0 skipped.
+- Real browser, iPhone Safari, production deployment and live third-party integrations were not run.

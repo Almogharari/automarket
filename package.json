@@ -1,6 +1,6 @@
 {
   "name": "automarket",
-  "version": "4.9.45",
+  "version": "4.9.46",
   "private": true,
   "type": "module",
   "description": "Hebrew RTL used-car marketplace prototype",

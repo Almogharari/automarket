@@ -56,3 +56,8 @@
 - Corrected new-listing photo upload progress and partial-success messages so uploaded/failed counts are interpolated instead of shown as literal placeholders.
 - Added regression coverage for the simplified account navigation and accurate upload feedback.
 - Synchronized release metadata, preview and handoff documents. No new CRM workflows or operational dashboards were added.
+
+## v4.9.46 — Concurrent listing quota protection
+- Added an HTTP concurrency regression test that submits two listing creations simultaneously when a private seller has one remaining slot.
+- Confirms exactly one request succeeds, the other receives `listing_quota_reached`, and the persisted inventory remains exactly at the five-listing quota.
+- No package limits or seller workflows changed.

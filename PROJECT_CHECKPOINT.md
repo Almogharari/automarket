@@ -53,3 +53,12 @@
 - Restored archive: AutoMarket_v4_9_33_workspace.zip. SHA-256: b7b9c7b842c433afc0dbfc7009c940e4a10d12ca646ab0bf9cea096c77b767a1.
 - Baseline Git HEAD: 5b2e3fa (clean).
 - Previous claims for versions v4.9.34–v4.9.43 are retained as conversational history only, not verified implementation.
+
+# AutoMarket project checkpoint — v4.9.46
+
+## Latest development batch — v4.9.46
+- Added a real concurrent HTTP regression test for private seller listing quotas: after four active/pending listings, two simultaneous creation requests race for the final slot.
+- Verified exactly one request returns 201 and one returns 409 `listing_quota_reached`; persisted inventory and server-reported usage remain exactly five.
+- The test uses a unique registered account and deletes it after completion.
+- Product scope and package quotas remain unchanged.
+- Browser-rendered UI, real iPhone Safari, production deployment and live third-party integrations remain unverified.
