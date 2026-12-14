@@ -1,3 +1,15 @@
+# AutoMarket project checkpoint — v4.9.47
+
+## Latest development batch — v4.9.47
+- Made seller listing deletion transactional. The current listing status is read under `BEGIN IMMEDIATE`; the status tombstone, accurate audit event and image-record cleanup commit atomically. Physical image files are unlinked after commit.
+- Fixed deletion audit accuracy: `old_value` now contains the actual prior status (for example `published`) rather than the incorrect constant `active`.
+- Added an HTTP lifecycle regression test covering public visibility before and after deletion, private detail denial, accurate audit values and repeat deletion returning 404.
+- Product scope and seller package quotas remain unchanged.
+- Browser-rendered UI, real iPhone Safari, production deployment and live third-party integrations remain unverified.
+- Updated stale release-version assertions in legacy test suites; historical test names were retained.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; 192 tests passed, 0 failed, 0 skipped.
+- Backup and clean-restore results are recorded below after packaging.
+
 # AutoMarket project checkpoint — v4.9.45
 
 ## Latest development batch — v4.9.45

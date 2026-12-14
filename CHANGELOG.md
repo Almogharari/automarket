@@ -1,3 +1,10 @@
+## v4.9.47 — Transactional seller listing deletion and audit accuracy
+
+- Seller deletion now runs as one SQLite write transaction: the current status is read under the write lock, the tombstone and audit event are committed together, and attached image records are removed in the same transaction.
+- The deletion audit records the real prior listing status instead of the misleading generic value `active`.
+- Added HTTP lifecycle coverage for public visibility before/after deletion, private detail denial, accurate audit values and repeat-delete behavior.
+- Uploaded image files are removed only after the database transaction commits, avoiding file cleanup when the database operation rolls back.
+
 ## v4.9.45 — Buyer-to-seller journey integration coverage
 
 - Added a complete HTTP integration journey: seller creates a vehicle listing, admin review publishes it, the public buyer search and detail endpoints expose it, a buyer sends an inquiry, and the seller receives it in the simple inbox and notification feed.

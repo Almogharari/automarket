@@ -103,3 +103,29 @@ test('seller status transitions are atomic and every return to market requires a
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
   }
 });
+
+test('seller deletion records the actual prior state and removes the listing from public and private workflows', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url'), tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(userId, 'Delete Lifecycle Seller', `delete-life-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash, userId, new Date(Date.now()+86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)").run(listingId,'Kia','Niro',2023,112000,18000,1,'חיפה','מודעת בדיקה למחיקה','0501234567',now,userId);
+  const headers = { cookie:`am_session=${token}` };
+  try {
+    const before = await fetch(`${base}/api/listings?q=Niro`);
+    assert.equal((await before.json()).items.some(x=>x.id===listingId), true);
+    const deleted = await fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers });
+    assert.equal(deleted.status, 200); assert.equal((await deleted.json()).ok, true);
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'deleted');
+    const audit = db.prepare("SELECT old_value,new_value FROM listing_activity WHERE listing_id=? AND action='deleted'").get(listingId);
+    assert.equal(audit.old_value, 'published'); assert.equal(audit.new_value, 'deleted');
+    const after = await fetch(`${base}/api/listings?q=Niro`);
+    assert.equal((await after.json()).items.some(x=>x.id===listingId), false);
+    const repeated = await fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers });
+    assert.equal(repeated.status, 404);
+    const privateDetail = await fetch(`${base}/api/me/listings/${listingId}`, { headers });
+    assert.equal(privateDetail.status, 404);
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
