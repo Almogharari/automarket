@@ -62,3 +62,8 @@
 - The test uses a unique registered account and deletes it after completion.
 - Product scope and package quotas remain unchanged.
 - Browser-rendered UI, real iPhone Safari, production deployment and live third-party integrations remain unverified.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 191 tests passed, 0 failed, 0 skipped.
+- Source commit: `84448dd2d542ceaf154e0d4dde41ca123390a35e`.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256 and ZIP integrity verified; clean extraction passed; embedded release manifest matches the Git commit; restored Git tree is clean; preview is byte-identical to `public/index.html`.
+- Local archive: `backups/AutoMarket_v4_9_46_workspace.zip`; SHA-256 `2e9498893c5fa4b50be885a9995cc3a573e85eaf2475dbff2046c067a2b95f7d`.
+- Library upload has not been verified for this release. The previous ZIP upload was rejected by the Library storage limit; the v4.9.46 archive must not be described as a durable Library recovery point until uploaded and read back.

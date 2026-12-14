@@ -107,3 +107,7 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Full validation results are recorded below after the final run.
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, version alignment and byte-identical preview/source); 191 tests passed, 0 failed, 0 skipped.
 - Real browser, iPhone Safari, production deployment and live third-party integrations were not run.
+- `npm run backup`: PASS — validation rerun, clean Git source, versioned ZIP, embedded manifest, SHA-256, ZIP integrity and automatic clean restore all passed.
+- `npm run verify-backup`: PASS — SHA-256, ZIP integrity, release manifest, Git commit, restored clean tree and preview/source identity all verified.
+- Backup SHA-256: `2e9498893c5fa4b50be885a9995cc3a573e85eaf2475dbff2046c067a2b95f7d`.
+- Library ZIP upload/read-back is pending because the Library storage limit rejected the previous release upload. This archive is local until verified in Library.
