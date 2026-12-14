@@ -69,7 +69,7 @@ Partial photo-upload failures now expose an immediate retry action. Failed files
 
 ## v4.9.7 — Atomic seller status transitions
 
-Current release: **v4.9.47**. The latest integration coverage verifies the complete buyer-to-seller inquiry journey over HTTP, including tenant isolation. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
+Current release: **v4.9.48**. The latest integration coverage verifies the complete buyer-to-seller inquiry journey over HTTP, including tenant isolation. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
 
 ## v4.9.7 — Atomic admin listing review decisions
 
@@ -152,4 +152,4 @@ Business package limits include the account owner: private 1, basic 2, advanced 
 - Run `npm run verify-backup` to verify the latest matching archive.
 - Upload both files to the persistent ChatGPT Library after each completed development batch; a temporary `/mnt/data` file alone is not a durable cross-chat backup.
 
-Current verified development release: **v4.9.47**. The latest regression batch makes seller listing deletion transactional and verifies accurate audit history, public removal, private access denial and repeat-delete behavior. Run `npm run validate` before packaging.
+Current verified development release: **v4.9.48**. The latest regression batch makes seller listing deletion transactional and verifies accurate audit history, public removal, private access denial and repeat-delete behavior. Run `npm run validate` before packaging.

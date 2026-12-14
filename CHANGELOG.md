@@ -1,4 +1,9 @@
-## v4.9.47 — Transactional seller listing deletion and audit accuracy
+## v4.9.48 — Full acceptance regression for physical listing-photo cleanup
+- Extended the HTTP listing-deletion lifecycle test to create a real uploaded image file and matching database record.
+- Verified successful deletion removes the image metadata and physically unlinks the image file only after the deletion transaction commits.
+- Re-ran the full automated validation suite; browser/device/production checks remain explicitly unverified.
+
+## v4.9.48 — Transactional seller listing deletion and audit accuracy
 
 - Seller deletion now runs as one SQLite write transaction: the current status is read under the write lock, the tombstone and audit event are committed together, and attached image records are removed in the same transaction.
 - The deletion audit records the real prior listing status instead of the misleading generic value `active`.

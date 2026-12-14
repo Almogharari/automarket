@@ -1,6 +1,6 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, mkdir, writeFile, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -105,18 +105,25 @@ test('seller status transitions are atomic and every return to market requires a
 });
 
 test('seller deletion records the actual prior state and removes the listing from public and private workflows', async () => {
-  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const userId = randomUUID(), listingId = randomUUID(), imageId = randomUUID(), now = new Date().toISOString();
   const token = randomBytes(32).toString('base64url'), tokenHash = createHash('sha256').update(token).digest('hex');
   db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(userId, 'Delete Lifecycle Seller', `delete-life-${userId}@example.test`, '0501234567', 'test-only', now);
   db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash, userId, new Date(Date.now()+86400000).toISOString(), now);
   db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)").run(listingId,'Kia','Niro',2023,112000,18000,1,'חיפה','מודעת בדיקה למחיקה','0501234567',now,userId);
   const headers = { cookie:`am_session=${token}` };
+  const imageBytes = Buffer.alloc(128); Buffer.from([137,80,78,71,13,10,26,10]).copy(imageBytes);
+  await mkdir(join(temp, 'uploads'), { recursive: true });
+  await writeFile(join(temp, 'uploads', imageId + '.png'), imageBytes);
+  db.prepare('INSERT INTO listing_images(id,listing_id,owner_id,mime,ext,size,created_at,content_hash,sort_order) VALUES(?,?,?,?,?,?,?,?,?)').run(imageId,listingId,userId,'image/png','.png',imageBytes.length,now,`delete-${imageId}`,0);
   try {
+    await access(join(temp, 'uploads', imageId + '.png'));
     const before = await fetch(`${base}/api/listings?q=Niro`);
     assert.equal((await before.json()).items.some(x=>x.id===listingId), true);
     const deleted = await fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers });
     assert.equal(deleted.status, 200); assert.equal((await deleted.json()).ok, true);
     assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'deleted');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_images WHERE listing_id=?').get(listingId).n, 0);
+    await assert.rejects(access(join(temp, 'uploads', imageId + '.png')), { code: 'ENOENT' }, 'physical image file is removed after committed listing deletion');
     const audit = db.prepare("SELECT old_value,new_value FROM listing_activity WHERE listing_id=? AND action='deleted'").get(listingId);
     assert.equal(audit.old_value, 'published'); assert.equal(audit.new_value, 'deleted');
     const after = await fetch(`${base}/api/listings?q=Niro`);

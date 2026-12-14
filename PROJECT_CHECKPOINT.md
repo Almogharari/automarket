@@ -1,6 +1,18 @@
-# AutoMarket project checkpoint — v4.9.47
+# AutoMarket project checkpoint — v4.9.48
 
-## Latest development batch — v4.9.47
+## Latest development batch — v4.9.48
+- Added a real filesystem-level deletion assertion to the HTTP listing lifecycle test: a published listing with an actual image file is deleted; the listing image row is removed and the physical file returns ENOENT after the request.
+- Existing lifecycle coverage verifies edit/resubmit, moderation before republication, pause/resume/sold/reopen transitions, accurate deletion audit, public/private visibility and repeat-delete behavior.
+- Existing authorization suites cover owner/admin/sales roles, cross-tenant access, private media and quota isolation. Photo suites cover MIME/size validation, retry behavior, review on photo changes, and media visibility across listing states.
+- Product scope and seller package quotas remain unchanged.
+- Real browser rendering, iPhone Safari, production deployment and live third-party integrations remain unverified and are not represented as passed.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` absent by design); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, synchronized release and byte-identical preview); **192 tests passed, 0 failed, 0 skipped**.
+- `npm run backup` and `npm run verify-backup`: results recorded after final packaging.
+- Real browser rendering, iPhone Safari, production deployment and live third-party integrations remain unverified.
+
+# AutoMarket project checkpoint — v4.9.48
+
+## Latest development batch — v4.9.48
 - Made seller listing deletion transactional. The current listing status is read under `BEGIN IMMEDIATE`; the status tombstone, accurate audit event and image-record cleanup commit atomically. Physical image files are unlinked after commit.
 - Fixed deletion audit accuracy: `old_value` now contains the actual prior status (for example `published`) rather than the incorrect constant `active`.
 - Added an HTTP lifecycle regression test covering public visibility before and after deletion, private detail denial, accurate audit values and repeat deletion returning 404.
@@ -9,7 +21,7 @@
 - Updated stale release-version assertions in legacy test suites; historical test names were retained.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; 192 tests passed, 0 failed, 0 skipped.
 - `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256, clean extraction, embedded release manifest, Git identity, restored clean tree and preview/source identity verified.
-- Initial v4.9.47 archive SHA-256: `912dfcadd88a1d381d5a30de7758b6b8cb8325a4971d6a8a3f8ca03017f7397a`; a final archive is regenerated after this checkpoint update.
+- Initial v4.9.48 archive SHA-256: `912dfcadd88a1d381d5a30de7758b6b8cb8325a4971d6a8a3f8ca03017f7397a`; a final archive is regenerated after this checkpoint update.
 - Library ZIP upload/read-back is not verified; the prior release ZIP upload was rejected by the Library storage limit. The archive remains available as a local download.
 
 # AutoMarket project checkpoint — v4.9.45

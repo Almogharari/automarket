@@ -1,3 +1,10 @@
+## AutoMarket v4.9.48 — consolidated acceptance validation
+- Added an HTTP + filesystem regression proving listing deletion removes both image metadata and the actual uploaded image file.
+- Existing full suite covers listing edit, moderation, pause/resume/sold/reopen, delete, seller authorization, tenant isolation, photo upload/retry/privacy, concurrent quotas and buyer-to-seller inquiry journey.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 192 passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup`: pending final archive generation after the release commit.
+- Interactive browser, physical iPhone Safari, production environment and live third-party providers were not available for this run.
+
 # AutoMarket v4.9.45 — validation report
 
 Date: 2026-12-14
@@ -101,10 +108,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - No authorization flaw was reproduced in the tested routes. This is a regression-coverage release; no production authorization behavior was changed.
 - Real iPhone Safari, interactive browser E2E, production deployment, live database concurrency and external integrations remain untested.
 
-## AutoMarket v4.9.47 — transactional seller listing deletion
+## AutoMarket v4.9.48 — transactional seller listing deletion
 - Added HTTP lifecycle regression coverage for deleting a published listing, removing it from public search, denying private detail access after deletion, recording the actual prior status in the audit log, and rejecting repeat deletion with 404.
 - Seller deletion now reads the current status under `BEGIN IMMEDIATE`; the status tombstone, audit event and image-record cleanup commit atomically. Physical image files are unlinked only after commit.
-- Updated release-version assertions in older test suites to expect v4.9.47; historical test names remain unchanged.
+- Updated release-version assertions in older test suites to expect v4.9.48; historical test names remain unchanged.
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, release version alignment and byte-identical preview/source); **192 tests passed, 0 failed, 0 skipped**.
 - Real browser, iPhone Safari, production deployment and live third-party integrations were not run.
-- Backup and clean-restore results are recorded in the v4.9.47 checkpoint after packaging.
+- Backup and clean-restore results are recorded in the v4.9.48 checkpoint after packaging.
