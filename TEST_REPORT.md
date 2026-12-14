@@ -1,3 +1,16 @@
+# AutoMarket v4.9.45 — validation report
+
+Date: 2026-12-14
+
+- Source base: verified and revalidated v4.9.44 workspace (Git HEAD `1f63285`, package version `4.9.44`) restored in this working session.
+- Added one full HTTP integration journey across seller publishing, admin review, public search/detail, buyer inquiry submission, seller inbox and notifications.
+- Added cross-tenant and anonymous-access assertions for the seller inbox.
+- Targeted smoke suite: 115 passed, 0 failed, 0 skipped.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI structural check passed (3 inline scripts, 193 unique IDs); continuity/version/preview identity passed; 190 tests passed, 0 failed, 0 skipped.
+- Real browser, iPhone Safari, production deployment and live external integrations were not run.
+
+---
+
 # AutoMarket v4.9.44 — validation report
 
 Date: 2026-12-14

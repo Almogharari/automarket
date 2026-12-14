@@ -69,7 +69,7 @@ Partial photo-upload failures now expose an immediate retry action. Failed files
 
 ## v4.9.7 — Atomic seller status transitions
 
-See CHANGELOG.md for the latest changes.
+Current release: **v4.9.45**. The latest integration coverage verifies the complete buyer-to-seller inquiry journey over HTTP, including tenant isolation. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
 
 ## v4.9.7 — Atomic admin listing review decisions
 

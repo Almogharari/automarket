@@ -53,7 +53,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.44');
+  assert.equal((await health.json()).version, '4.9.45');
 });
 
 
@@ -121,7 +121,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.44/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.45/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
@@ -215,7 +215,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.44');
+  assert.equal((await r.json()).version, '4.9.45');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -223,7 +223,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.44');
+  assert.equal(packageJson.version, '4.9.45');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
@@ -1145,7 +1145,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.44/);});
+test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.45/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{
@@ -1537,5 +1537,87 @@ test('bulk listing status and price operations roll back every earlier row when 
   } finally {
     try{db.exec('DROP TRIGGER IF EXISTS fail_second_bulk_status; DROP TRIGGER IF EXISTS fail_second_bulk_price;')}catch{}
     db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(a,b);db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
+test('v4.9.45 complete buyer-to-seller marketplace journey stays tenant-isolated', async () => {
+  const now = new Date().toISOString();
+  const account = (name, email) => {
+    const id = randomUUID(), token = randomBytes(32).toString('base64url');
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(id, name, email, '0501234567', 'test-only', now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(createHash('sha256').update(token).digest('hex'), id, new Date(Date.now() + 86400000).toISOString(), now);
+    return { id, cookie: `am_session=${token}` };
+  };
+  const seller = account('Journey Seller', `journey-seller-${randomUUID()}@example.test`);
+  const buyer = account('Journey Buyer', `journey-buyer-${randomUUID()}@example.test`);
+  const unrelatedSeller = account('Unrelated Seller', `journey-other-${randomUUID()}@example.test`);
+  let listingId;
+  try {
+    const created = await fetch(base + '/api/listings', {
+      method: 'POST', headers: { cookie: seller.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        make: 'Subaru', model: 'Impreza', year: 2021, price: 86500,
+        mileage: 48000, owners: 1, city: 'Haifa', phone: '0501234567',
+        description: 'רכב שמור, מטופל בזמן, עם היסטוריית טיפולים',
+        accident_history: 'unknown', service_history: 'unknown'
+      })
+    });
+    assert.equal(created.status, 201);
+    listingId = (await created.json()).id;
+
+    const review = await fetch(base + `/api/admin/listings/${listingId}/review`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-token': 'test-admin-token' },
+      body: JSON.stringify({ decision: 'publish' })
+    });
+    assert.equal(review.status, 200);
+
+    const search = await fetch(base + '/api/listings?make=Subaru&city=Haifa');
+    assert.equal(search.status, 200);
+    const results = await search.json();
+    const result = results.items.find(item => item.id === listingId);
+    assert.ok(result, 'published seller listing should appear in public search');
+    assert.equal(result.seller_id, seller.id);
+
+    const detail = await fetch(base + `/api/listings/${listingId}`);
+    assert.equal(detail.status, 200);
+    assert.equal((await detail.json()).item.id, listingId);
+
+    const inquiry = await fetch(base + '/api/inquiries', {
+      method: 'POST', headers: { cookie: buyer.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ listing_id: listingId, message: 'אפשר לתאם בדיקה ולקבל פרטים נוספים?' })
+    });
+    assert.equal(inquiry.status, 201);
+    const inquiryId = (await inquiry.json()).id;
+
+    const sellerInbox = await fetch(base + '/api/me/inquiries', { headers: { cookie: seller.cookie } });
+    assert.equal(sellerInbox.status, 200);
+    const inboxItems = (await sellerInbox.json()).items;
+    assert.ok(inboxItems.some(item => item.id === inquiryId && item.listing_id === listingId));
+
+    const unrelatedInbox = await fetch(base + '/api/me/inquiries', { headers: { cookie: unrelatedSeller.cookie } });
+    assert.equal(unrelatedInbox.status, 200);
+    assert.equal((await unrelatedInbox.json()).items.some(item => item.id === inquiryId), false);
+
+    const anonymousInbox = await fetch(base + '/api/me/inquiries');
+    assert.equal(anonymousInbox.status, 401);
+
+    const sellerNotice = await fetch(base + '/api/me/notifications', { headers: { cookie: seller.cookie } });
+    assert.equal(sellerNotice.status, 200);
+    assert.ok((await sellerNotice.json()).items.some(item => item.type === 'inquiry' && item.listing_id === listingId));
+  } finally {
+    if (listingId) {
+      db.prepare('DELETE FROM inquiry_activity WHERE inquiry_id IN (SELECT id FROM inquiries WHERE listing_id=?)').run(listingId);
+      db.prepare('DELETE FROM inquiries WHERE listing_id=?').run(listingId);
+      db.prepare('DELETE FROM notifications WHERE listing_id=?').run(listingId);
+      db.prepare('DELETE FROM listing_activity WHERE listing_id=?').run(listingId);
+      db.prepare('DELETE FROM listing_price_history WHERE listing_id=?').run(listingId);
+      db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    }
+    for (const user of [seller, buyer, unrelatedSeller]) {
+      db.prepare('DELETE FROM sessions WHERE user_id=?').run(user.id);
+      db.prepare('DELETE FROM users WHERE id=?').run(user.id);
+    }
   }
 });

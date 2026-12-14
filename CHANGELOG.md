@@ -1,3 +1,9 @@
+## v4.9.45 — Buyer-to-seller journey integration coverage
+
+- Added a complete HTTP integration journey: seller creates a vehicle listing, admin review publishes it, the public buyer search and detail endpoints expose it, a buyer sends an inquiry, and the seller receives it in the simple inbox and notification feed.
+- Added cross-account assertions: unrelated sellers cannot see another seller’s inquiry, and anonymous users cannot access the seller inbox.
+- The test uses isolated test accounts and cleans up inquiry, notification, listing and session records after execution. No new CRM workflow or external integration was introduced.
+
 ## v4.9.44 — Account-isolated seller draft autosave
 
 - Debounced local draft saves now capture the originating account ID and form snapshot when scheduled; a delayed callback cannot write one seller’s data under another seller’s key.
