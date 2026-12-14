@@ -7,7 +7,7 @@
 - Product scope and seller package quotas remain unchanged.
 - Real browser rendering, iPhone Safari, production deployment and live third-party integrations remain unverified and are not represented as passed.
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` absent by design); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, synchronized release and byte-identical preview); **192 tests passed, 0 failed, 0 skipped**.
-- `npm run backup` and `npm run verify-backup`: results recorded after final packaging.
+- `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256, clean extraction, embedded manifest/Git identity, restored clean tree and preview/source byte identity verified. Final archive is generated from the release commit.
 - Real browser rendering, iPhone Safari, production deployment and live third-party integrations remain unverified.
 
 # AutoMarket project checkpoint — v4.9.48

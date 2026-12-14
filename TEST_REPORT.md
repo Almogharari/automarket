@@ -2,7 +2,7 @@
 - Added an HTTP + filesystem regression proving listing deletion removes both image metadata and the actual uploaded image file.
 - Existing full suite covers listing edit, moderation, pause/resume/sold/reopen, delete, seller authorization, tenant isolation, photo upload/retry/privacy, concurrent quotas and buyer-to-seller inquiry journey.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 192 passed, 0 failed, 0 skipped.
-- `npm run backup` and `npm run verify-backup`: pending final archive generation after the release commit.
+- `npm run backup` and `npm run verify-backup`: PASS — archive integrity, SHA-256, clean restore, embedded release manifest/Git identity, restored clean Git tree and preview/source identity verified.
 - Interactive browser, physical iPhone Safari, production environment and live third-party providers were not available for this run.
 
 # AutoMarket v4.9.45 — validation report
