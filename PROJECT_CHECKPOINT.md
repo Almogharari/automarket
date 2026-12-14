@@ -8,7 +8,9 @@
 - Browser-rendered UI, real iPhone Safari, production deployment and live third-party integrations remain unverified.
 - Updated stale release-version assertions in legacy test suites; historical test names were retained.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; 192 tests passed, 0 failed, 0 skipped.
-- Backup and clean-restore results are recorded below after packaging.
+- `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256, clean extraction, embedded release manifest, Git identity, restored clean tree and preview/source identity verified.
+- Initial v4.9.47 archive SHA-256: `912dfcadd88a1d381d5a30de7758b6b8cb8325a4971d6a8a3f8ca03017f7397a`; a final archive is regenerated after this checkpoint update.
+- Library ZIP upload/read-back is not verified; the prior release ZIP upload was rejected by the Library storage limit. The archive remains available as a local download.
 
 # AutoMarket project checkpoint — v4.9.45
 
