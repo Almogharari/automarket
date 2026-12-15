@@ -5,15 +5,22 @@ Repository: https://github.com/Almogharari/automarket
 Default branch: main
 Visibility: public
 
-## Current verified recovery
-- The complete v4.9.48 workspace ZIP is preserved in this repository.
-- The exact v4.9.52 standalone UI preview was recovered from ChatGPT Library and is stored in this repository.
-- scripts/recover-v4-9-52.mjs overlays that UI on the v4.9.48 workspace, synchronizes version metadata and tests, and prepares a clean v4.9.52 workspace.
-- Local validation of the reconstructed workspace passed: 194 tests, 0 failures, 0 skipped; UI and continuity checks passed. One expected warning is the absence of a local .env file.
-- Important boundary: backend/server source remains the v4.9.48 baseline. No intermediate backend changes from v4.9.49–v4.9.52 are claimed.
+## Current verified source
+- Complete AutoMarket v4.9.52 workspace is committed under workspace/ (51 project files).
+- The source was reconstructed from the verified v4.9.48 workspace archive plus the exact v4.9.52 standalone preview recovered from ChatGPT Library.
+- public/index.html and AutoMarket_v4_9_52_preview.html are byte-identical in the workspace.
+- Important recovery boundary: backend/server source is the v4.9.48 baseline with release metadata synchronized to 4.9.52. No unobserved backend changes from intermediate versions are claimed.
+- Local and GitHub Actions validation both passed: 194 tests, 0 failures, 0 skipped; UI and continuity checks passed. One expected warning: no local .env file is present.
+
+## Latest permanent GitHub backup
+- Release: backup-6-c2a633a
+- Workspace ZIP: AutoMarket_v4_9_52_workspace.zip
+- SHA-256: 9ea4489c79560d2cbe32c113daf41771893ddce426db676888641fa928f29169
+- GitHub Actions run: https://github.com/Almogharari/automarket/actions/runs/49590243669
+- Release page: https://github.com/Almogharari/automarket/releases/tag/backup-6-c2a633a
 
 ## Automatic backup
-Every push to main runs GitHub Actions. It reconstructs the full workspace, runs validation and backup verification, then publishes a permanent GitHub Release with the workspace ZIP and SHA-256 checksum. A 90-day Actions artifact is also retained. No repeated manual ZIP upload is required.
+Every push to main validates the current workspace, creates a versioned ZIP and SHA-256 checksum, and publishes a permanent GitHub Release. A 90-day Actions artifact is also retained. Future source changes should be committed under workspace/; no repeated manual ZIP upload is required.
 
 ## Product constraints
 Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first. Not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability; seller declarations remain distinct from independently verified facts.

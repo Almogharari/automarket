@@ -1,14 +1,24 @@
 # AutoMarket recovery status — 2026-12-15
 
-## Current recovered source
-- Workspace baseline: complete v4.9.48 archive already stored in this repository.
-- Recovered UI: exact v4.9.52 preview from ChatGPT Library.
-- Recovery script overlays the 4.9.52 UI, synchronizes release metadata and tests, validates the workspace, and creates a versioned ZIP plus SHA-256.
-- Validation: 194 tests passed, 0 failed, 0 skipped; UI and continuity checks passed. One expected warning: local .env is not present in the clean workspace.
-- Recovery boundary: backend/server code is the v4.9.48 source baseline. No later backend changes are claimed.
+## Current source and recovery boundary
+- The complete v4.9.52 workspace is committed under workspace/ in the public GitHub repository.
+- Recovery source: complete v4.9.48 workspace archive plus the exact v4.9.52 preview recovered from ChatGPT Library.
+- UI source and standalone preview are byte-identical. Searchable make/model/city pickers are attached to seller edit, and year maximum is current year + 1.
+- Backend/server remains the verified v4.9.48 baseline; no later backend changes are claimed.
 
-## GitHub automation
-- Every push to main runs the recovery and validation workflow.
-- The workflow publishes a permanent GitHub Release containing the assembled full workspace ZIP and SHA-256 checksum.
-- A 90-day Actions artifact is also retained as a secondary copy.
-- The user does not need to upload each new ZIP manually. Future source changes should be committed to this repository; the workflow rebuilds and publishes the backup.
+## Verified validation
+- GitHub Actions completed successfully.
+- npm run validate: 194 tests passed, 0 failed, 0 skipped; UI check and continuity check passed.
+- npm run backup and npm run verify-backup passed; ZIP integrity and clean restore passed.
+- SHA-256: 9ea4489c79560d2cbe32c113daf41771893ddce426db676888641fa928f29169.
+
+## Latest GitHub backup
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-6-c2a633a
+- ZIP: https://github.com/Almogharari/automarket/releases/download/backup-6-c2a633a/AutoMarket_v4_9_52_workspace.zip
+- Checksum: https://github.com/Almogharari/automarket/releases/download/backup-6-c2a633a/AutoMarket_v4_9_52_workspace.zip.sha256
+- Workflow run: https://github.com/Almogharari/automarket/actions/runs/49590243669.
+
+## Ongoing process
+- Every push to main validates workspace/, creates a new ZIP and SHA-256, and publishes a permanent GitHub Release.
+- Future code changes belong under workspace/ and are committed directly to GitHub. The user does not need to upload each version manually.
+- A 90-day Actions artifact is a secondary copy; GitHub Release assets are the durable backup.
