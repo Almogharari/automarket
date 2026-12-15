@@ -20,26 +20,41 @@ jobs:
       - name: Check out the recovery sources
         uses: actions/checkout@v4
 
-      - name: Reconstruct, validate and package the full workspace
+      - name: Prepare the current workspace
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/automarket"
-          unzip -q AutoMarket_v4_9_48_workspace.zip -d "$RUNNER_TEMP/automarket"
-          WORKSPACE="$RUNNER_TEMP/automarket/AutoMarket_v4_9_48"
-          node scripts/recover-v4-9-52.mjs "$WORKSPACE"
+          WORKSPACE="$RUNNER_TEMP/automarket/AutoMarket_v4_9_52"
+          if [ -f workspace/package.json ]; then
+            cp -a workspace "$WORKSPACE"
+          else
+            unzip -q AutoMarket_v4_9_48_workspace.zip -d "$RUNNER_TEMP/automarket"
+            WORKSPACE="$RUNNER_TEMP/automarket/AutoMarket_v4_9_48"
+            node scripts/recover-v4-9-52.mjs "$WORKSPACE"
+          fi
+          rm -rf "$WORKSPACE/.git" "$WORKSPACE/node_modules" "$WORKSPACE/backups"
           cd "$WORKSPACE"
+          git init -q
           git config user.name "AutoMarket Recovery"
           git config user.email "automarket-recovery@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Recover AutoMarket v4.9.52 UI and synchronize release"
-          fi
+          git commit -m "AutoMarket v4.9.52 validated workspace snapshot"
           npm run validate
           npm run backup
           npm run verify-backup
           ARCHIVE="$RUNNER_TEMP/automarket/backups/AutoMarket_v4_9_52_workspace.zip"
           cp "$ARCHIVE" "$GITHUB_WORKSPACE/"
           cp "$ARCHIVE.sha256" "$GITHUB_WORKSPACE/"
+          rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='backups' "$WORKSPACE/" "$GITHUB_WORKSPACE/workspace/"
+
+      - name: Persist source files in the repository
+        shell: bash
+        run: |
+          git add workspace/
+          if ! git diff --cached --quiet; then
+            git commit -m "[skip ci] Persist validated AutoMarket source workspace"
+            git push origin HEAD:main
+          fi
 
       - name: Set backup release metadata
         shell: bash
@@ -55,7 +70,7 @@ jobs:
           gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
             --repo "$GITHUB_REPOSITORY" \
             --title "AutoMarket $VERSION" \
-            --notes "Validated AutoMarket v4.9.52 workspace. Backend baseline v4.9.48 plus recovered v4.9.52 UI. Trigger commit: $GITHUB_SHA." \
+            --notes "Validated AutoMarket v4.9.52 full workspace. Recovery baseline v4.9.48 plus the recovered v4.9.52 UI. Trigger commit: $GITHUB_SHA." \
             --prerelease
 
       - name: Keep a downloadable Actions artifact as a secondary copy
