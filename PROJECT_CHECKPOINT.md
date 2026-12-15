@@ -3,43 +3,50 @@
 Last verified: 2026-12-15
 Repository: https://github.com/Almogharari/automarket
 Default branch: main
+Visibility: public
 
-## Verified state
+## Current verified workspace
 
-- The connected GitHub account is `Almogharari`; the private repository is accessible with read/write permissions.
-- GitHub `main` contains continuity/product documentation and the file `AutoMarket_v4_9_48_workspace.zip` (5,183,041 bytes; Git blob SHA `d73d511c5cdeb5003a8f390a847985cd6cad6aa5`).
-- The GitHub archive file is present, but its binary contents have not yet been downloaded and checked. Its SHA-256, ZIP integrity, embedded version, Git state and tests are therefore **not yet verified**.
-- A v4.9.48 SHA-256 sidecar exists in the ChatGPT Library with expected hash `f517cb39e0edcce823d0e97223c20741b917504617f3b4afd499f78310df6087`; it has not yet been compared with the GitHub archive bytes.
-- The latest full archive actually present in the ChatGPT Library and fully verified is v4.9.43. Its matching SHA-256 was `03438ab10532feb50e8ee043aca9ea6debdebcc9041ad54199d95adef2afe7fa`, its ZIP integrity passed, and its baseline validation passed with 202 tests.
-- A separate local continuation from v4.9.43 produced v4.9.44, commit `2d238cd772d20f12e23f3e5478e09e4f1c2ab0c4`. Its validation passed with 204 tests and its local backup passed clean-restore verification (SHA-256 `3ae924959c0dc95aabbc02e43c8fdbbca10908a3070c8001d8dab8946ad1a343`). This v4.9.44 work is based on the older v4.9.43 source and must **not** be merged into or treated as a replacement for v4.9.48 until v4.9.48 has been recovered and compared.
-- The v4.9.44 ZIP upload to ChatGPT Library failed because the Library storage limit was reached. Its checksum, preview and handoff documents were uploaded, but the ZIP itself was not. No old Library files were deleted or overwritten.
-- GitHub `main` currently contains documentation and the v4.9.48 archive, not the complete extracted application source tree. A temporary verification workflow was added; no Actions run was returned, so it has not verified the archive.
+- Latest source workspace recovered and verified in this continuation: AutoMarket_v4_9_49_workspace.zip.
+- Library SHA-256 matched exactly: e2093780a35740c28b038f5918a8ebc7f4450db620373b3f5c6991adc0085746.
+- ZIP integrity passed; restored Git tree was clean at dd1e1acd4c9f725146983a1e0a863a0afadffcc8.
+- v4.9.49 baseline validation passed: 192 tests, 0 failed.
+- v4.9.50 has a checksum sidecar in Library (0109b97f987b0e2ed30bd2a6fcd36b2547e1c5e9117db4c097a877555b0ea3f1) but the matching ZIP was not available. Do not infer or restore its source from the sidecar.
 
-## Product requirements to preserve
+## Latest verified development batch — v4.9.51
 
-1. Build a professional Israeli vehicle classifieds marketplace, not a CRM.
+- Fixed the stale hard-coded 2027 maximum in both new-listing and seller-edit year inputs. Both now set the browser-side maximum to the current calendar year plus one, matching server validation.
+- Added a regression test that executes the actual page script with a simulated 2027 date and verifies both forms set max=2028.
+- npm run validate: PASS — doctor 5 passed / 1 expected missing-local-.env warning; UI check passed (4 inline scripts, 194 unique IDs); continuity check passed (12 handoff artifacts and byte-identical preview); 193 tests passed, 0 failed, 0 skipped.
+- Release commit: 4aadf437d3d454fa8b895490cff70436e54ce53a.
+- Backup ZIP SHA-256: d1c251ea24d4513b2ca81350b546533631cca5697f54089f4e85dfc1e10e1e41.
+- ZIP integrity, clean extraction, embedded manifest, Git commit identity, clean restored tree and preview/source identity all passed.
+- Uploading the v4.9.51 ZIP, checksum and preview to ChatGPT Library was rate-limited (upload limit; retry available after 19 hours). The generated ZIP and preview remain available in the continuation workspace; they are not yet a durable Library upload.
+
+## GitHub repository status
+
+- Repository is public and the connected account has read/write permissions.
+- GitHub main still contains the older v4.9.48 recovery archive and documentation, not the complete extracted v4.9.51 source tree.
+- The v4.9.48 GitHub Actions verification workflow completed successfully. It verifies only the v4.9.48 archive; it is not evidence for v4.9.51.
+- Do not claim v4.9.51 has been pushed to GitHub until its actual source/archive is present there and verified.
+
+## Product constraints
+
+1. Focused Israeli vehicle classifieds marketplace, not a CRM.
 2. Hebrew-first, RTL, mobile-first, polished and simple UX.
-3. Support vehicle discovery, filters, listing details, seller contact, account area, and listing management.
-4. Dealer accounts manage business details and vehicle ads only; avoid complex employee management.
-5. Package quotas:
-   - Private: 5 listings, 1 user.
-   - Basic business: 15 listings, 2 users.
-   - Advanced business: 30 listings, 5 users.
-   - Premium business: 50 listings, 10 users.
-6. Revenue options: advertising and promoted listings.
+3. Main flows: browse/search, listing details, seller contact, publish and manage own listings.
+4. Dealer accounts manage business details and vehicle ads; no complex employee-management or CRM workflows.
+5. Package quotas: private 5 listings/1 user; basic 15/2; advanced 30/5; premium 50/10.
+6. Revenue: advertising and promoted listings.
 7. Nearby vehicle inspection centers are a future location-based feature.
-8. Levy Yitzhak valuation may be used only with a lawful, reliable data source or permission.
-9. Do not present asking prices as completed sale prices or seller claims as verified facts.
-10. After the website is complete, plan iOS/Android apps reusing the backend/API where practical. Do not divert current work from completing the website.
+8. Levy Yitzhak valuation only with lawful, reliable access or permission.
+9. Asking prices are not completed sale prices; seller declarations are not independently verified facts.
+10. After the website is complete, plan iOS/Android apps reusing the backend/API where practical.
 
-## Recovery blocker
+## Remaining acceptance and launch gates
 
-Recover the actual v4.9.48 ZIP bytes from the GitHub repository, compare them with the Library sidecar SHA-256, inspect the embedded manifest and Git history, extract into a fresh directory, and run the project's own validation. Do not continue product feature work from v4.9.43/v4.9.44 while the newer archive remains unverified.
-
-## Required verification after source import
-
-- Verify archive SHA-256 and ZIP integrity before extraction.
-- Inspect package scripts, manifest, project structure, checkpoint, changelog, test report and Git history.
-- Run the full validation/test/build commands defined by the imported workspace.
-- Record exact command results, commit SHA, workspace version, backup filename and SHA-256.
-- Do not claim tests passed unless their output was observed.
+- Complete interactive browser and real iPhone Safari acceptance for browse, publish, edit, moderation, photo upload/retry and account flows.
+- Configure production secrets, persistent hosting, backups, monitoring and deployment pipeline.
+- Integrate approved vehicle data/valuation and inspection-center/map sources only where access and licensing permit.
+- Implement payment/subscription and promoted-ad billing after provider selection and compliance review.
+- Complete privacy, consumer-protection, accessibility and security review before public launch.
