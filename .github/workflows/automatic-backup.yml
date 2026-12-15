@@ -1,0 +1,55 @@
+name: AutoMarket automatic backup
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: automarket-backup-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact committed version
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create versioned workspace archive and checksum
+        shell: bash
+        run: |
+          VERSION="backup-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
+          ARCHIVE="AutoMarket_${VERSION}.zip"
+          git archive --format=zip --prefix="AutoMarket/" HEAD -o "$ARCHIVE"
+          sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
+          unzip -t "$ARCHIVE"
+          echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Publish permanent versioned GitHub backup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "AutoMarket ${VERSION}" \
+            --notes "Automatic source snapshot for commit ${GITHUB_SHA}. Includes SHA-256 checksum." \
+            --prerelease \
+            --target "$GITHUB_SHA"
+
+      - name: Keep a downloadable Actions artifact as a secondary copy
+        uses: actions/upload-artifact@v4
+        with:
+          name: "AutoMarket-${{ github.run_number }}-${{ github.sha }}"
+          path: |
+            ${{ env.ARCHIVE }}
+            ${{ env.ARCHIVE }}.sha256
+          if-no-files-found: error
+          retention-days: 90
