@@ -10,13 +10,13 @@
 - GitHub Actions completed successfully.
 - npm run validate: 194 tests passed, 0 failed, 0 skipped; UI check and continuity check passed.
 - npm run backup and npm run verify-backup passed; ZIP integrity and clean restore passed.
-- SHA-256: 9ea4489c79560d2cbe32c113daf41771893ddce426db676888641fa928f29169.
+- SHA-256: 117d2a5a0fa765653dabcc21e4aff96cca2a299ae9ad2630fcad9da96dc693f1.
 
 ## Latest GitHub backup
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-6-c2a633a
-- ZIP: https://github.com/Almogharari/automarket/releases/download/backup-6-c2a633a/AutoMarket_v4_9_52_workspace.zip
-- Checksum: https://github.com/Almogharari/automarket/releases/download/backup-6-c2a633a/AutoMarket_v4_9_52_workspace.zip.sha256
-- Workflow run: https://github.com/Almogharari/automarket/actions/runs/49590243669.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-7-5cf89db
+- ZIP: https://github.com/Almogharari/automarket/releases/download/backup-7-5cf89db/AutoMarket_v4_9_52_workspace.zip
+- Checksum: https://github.com/Almogharari/automarket/releases/download/backup-7-5cf89db/AutoMarket_v4_9_52_workspace.zip.sha256
+- Workflow run: https://github.com/Almogharari/automarket/actions/runs/49590442402.
 
 ## Ongoing process
 - Every push to main validates workspace/, creates a new ZIP and SHA-256, and publishes a permanent GitHub Release.
