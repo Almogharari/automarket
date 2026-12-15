@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: automarket-backup-\${{ github.ref }}
+  group: automarket-backup-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -44,13 +44,13 @@ jobs:
       - name: Set backup release metadata
         shell: bash
         run: |
-          VERSION="backup-\${GITHUB_RUN_NUMBER}-\${GITHUB_SHA::7}"
+          VERSION="backup-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "ARCHIVE=AutoMarket_v4_9_52_workspace.zip" >> "$GITHUB_ENV"
 
       - name: Publish permanent versioned GitHub backup
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
             --repo "$GITHUB_REPOSITORY" \
@@ -61,7 +61,7 @@ jobs:
       - name: Keep a downloadable Actions artifact as a secondary copy
         uses: actions/upload-artifact@v4
         with:
-          name: "AutoMarket-\${{ github.run_number }}-\${{ github.sha }}"
+          name: "AutoMarket-${{ github.run_number }}-${{ github.sha }}"
           path: |
             AutoMarket_v4_9_52_workspace.zip
             AutoMarket_v4_9_52_workspace.zip.sha256
