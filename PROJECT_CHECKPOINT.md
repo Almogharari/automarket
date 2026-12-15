@@ -13,11 +13,11 @@ Visibility: public
 - Local and GitHub Actions validation both passed: 194 tests, 0 failures, 0 skipped; UI and continuity checks passed. One expected warning: no local .env file is present.
 
 ## Latest permanent GitHub backup
-- Release: backup-6-c2a633a
+- Release: backup-7-5cf89db
 - Workspace ZIP: AutoMarket_v4_9_52_workspace.zip
-- SHA-256: 9ea4489c79560d2cbe32c113daf41771893ddce426db676888641fa928f29169
-- GitHub Actions run: https://github.com/Almogharari/automarket/actions/runs/49590243669
-- Release page: https://github.com/Almogharari/automarket/releases/tag/backup-6-c2a633a
+- SHA-256: 117d2a5a0fa765653dabcc21e4aff96cca2a299ae9ad2630fcad9da96dc693f1
+- GitHub Actions run: https://github.com/Almogharari/automarket/actions/runs/49590442402
+- Release page: https://github.com/Almogharari/automarket/releases/tag/backup-7-5cf89db
 
 ## Automatic backup
 Every push to main validates the current workspace, creates a versioned ZIP and SHA-256 checksum, and publishes a permanent GitHub Release. A 90-day Actions artifact is also retained. Future source changes should be committed under workspace/; no repeated manual ZIP upload is required.
