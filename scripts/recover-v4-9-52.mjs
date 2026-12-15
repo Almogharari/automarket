@@ -11,7 +11,7 @@ write('public/index.html', html);
 write('AutoMarket_v4_9_52_preview.html', html);
 const pkg = JSON.parse(read('package.json')); pkg.version = '4.9.52'; write('package.json', JSON.stringify(pkg, null, 2) + '\n');
 write('server.mjs', read('server.mjs').replace("version:'4.9.48'", "version:'4.9.52'").replace('AutoMarket v4.9.48 on http://localhost:', 'AutoMarket v4.9.52 on http://localhost:'));
-for (const file of ['test/smoke.test.mjs', 'test/product-direction.test.mjs']) write(file, read(file).replaceAll('4\\.9\\.48', '4\\.9\\.52'));
+for (const file of ['test/smoke.test.mjs', 'test/product-direction.test.mjs']) write(file, read(file).replaceAll('4\\.9\\.48', '4\\.9\\.52').replaceAll("'4.9.48'", "'4.9.52'"));
 const pickerPath = path.join(workspace, 'test/searchable-vehicle-pickers.test.mjs');
 let pickerTests = fs.readFileSync(pickerPath, 'utf8');
 if (!pickerTests.includes('seller edit form uses the same searchable')) {
