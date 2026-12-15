@@ -1,35 +1,34 @@
-# AutoMarket recovery status — 2026-12-14
+# AutoMarket recovery status — 2026-12-15
 
-## Verified source baseline
+## Verified Library baseline
 
-- Source archive: `AutoMarket_v4_9_43_workspace.zip`
-- Source archive size: 6,607,144 bytes
+- Latest full workspace ZIP in ChatGPT Library: `AutoMarket_v4_9_43_workspace.zip`.
+- Size: 6,607,144 bytes.
+- Matching Library SHA-256: `03438ab10532feb50e8ee043aca9ea6debdebcc9041ad54199d95adef2afe7fa`; matched the archive bytes.
 - ZIP integrity: PASS.
 - Embedded package version: 4.9.43.
 - Embedded source Git commit: `388f31b71fa5dbedc2d52d1923e2075a9fb26942`.
-- Clean extracted workspace: `npm run validate` PASS.
-  - Doctor: 5 passed, 1 expected warning (local `.env` absent).
-  - Syntax/UI check: PASS; 3 inline scripts, 194 unique IDs.
-  - Continuity check: PASS; 12 handoff artifacts, version and preview/source identity aligned.
-  - Automated tests: 202 passed, 0 failed, 0 skipped.
-- `npm run backup`: PASS; validation rerun, archive created and ZIP integrity passed.
-- `npm run verify-backup`: PASS; clean restore, release manifest, Git tree identity and preview/source identity verified.
-- Recovery archive SHA-256: `08e8a81ab16d92f3988c797e4fbcd06121a86a79849fc91effaef8a00d477530`.
+- Baseline `npm run validate`: PASS; 202 tests passed, 0 failed, 0 skipped; one expected warning because local `.env` is excluded.
 
-## Durable storage status
+## Newer v4.9.48 archive discovered in GitHub
 
-- The full archive upload to ChatGPT Library was rejected because the Library storage limit was reached.
-- The matching checksum sidecar upload succeeded under the duplicate-safe name `/AutoMarket_v4_9_43_workspace.zip(2).sha256`; this is not sufficient to call the archive durably backed up.
-- No existing Library files were deleted or overwritten to make room.
-- GitHub repository `Almogharari/automarket` contains the continuity documents and this recovery report. The full application source has not yet been imported into GitHub.
+- Private repository: `Almogharari/automarket`, default branch `main`.
+- Exact file: `AutoMarket_v4_9_48_workspace.zip`.
+- GitHub reports size 5,183,041 bytes and blob SHA `d73d511c5cdeb5003a8f390a847985cd6cad6aa5`.
+- ChatGPT Library contains a same-name SHA-256 sidecar with expected value `f517cb39e0edcce823d0e97223c20741b917504617f3b4afd499f78310df6087`.
+- The binary archive has not yet been materialized locally; SHA-256 comparison, ZIP integrity, embedded manifest, clean restore and tests remain pending.
+- The connected GitHub file-fetch actions can read text and metadata but did not provide the binary ZIP bytes. A temporary GitHub Actions verification workflow was added, but the repository returned no workflow runs. No validation is claimed for v4.9.48.
 
-## Newer version gap
+## Separate v4.9.44 continuation from the older baseline
 
-Library metadata previously showed v4.9.48 preview and checksum artifacts, but no corresponding full workspace ZIP. A preview and checksum cannot reconstruct the complete source tree. v4.9.43 is therefore a verified recovery baseline, not a claim that this is the latest project version.
+- A small fix was implemented on the verified v4.9.43 source: new-listing and seller-edit year limits now advance automatically to the current calendar year plus one, matching server validation.
+- Local commit: `2d238cd772d20f12e23f3e5478e09e4f1c2ab0c4`.
+- `npm run validate`: PASS; 204 tests passed, 0 failed, 0 skipped; one expected missing-`.env` warning.
+- `npm run backup` and `npm run verify-backup`: PASS; clean restore, manifest, Git tree and preview/source identity passed.
+- Local archive SHA-256: `3ae924959c0dc95aabbc02e43c8fdbbca10908a3070c8001d8dab8946ad1a343`.
+- ChatGPT Library rejected the v4.9.44 ZIP upload due to storage quota. Its checksum, preview and handoff documents were uploaded, but not the ZIP.
+- This v4.9.44 work is not merged into GitHub and must not replace the newer v4.9.48 source.
 
-## Next safe steps
+## Current safe next step
 
-1. Recover the complete v4.9.48 workspace archive if it exists.
-2. If unavailable, preserve v4.9.43 as a clearly labeled older recovery baseline and import it to GitHub without replacing newer work.
-3. Free Library storage only with an explicit file-retention decision, then upload the full archive and verify read-back.
-4. Continue feature development only after the full source tree is durably available and synchronized to GitHub.
+Obtain the exact v4.9.48 ZIP bytes from the GitHub repository, verify against the sidecar, restore into a fresh directory, inspect its own checkpoint and Git history, then run its validation. Only after that comparison should the v4.9.44 fix be cherry-picked or reimplemented if it is still needed.
