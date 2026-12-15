@@ -43,3 +43,21 @@ Recover the actual v4.9.48 ZIP bytes from the GitHub repository, compare them wi
 - Run the full validation/test/build commands defined by the imported workspace.
 - Record exact command results, commit SHA, workspace version, backup filename and SHA-256.
 - Do not claim tests passed unless their output was observed.
+
+
+## Recovery verification update — 2026-12-15 (authoritative latest check)
+
+The older recovery notes above describe an earlier checkpoint and are superseded by this dated update where they conflict.
+
+- The newest complete workspace archive found in the ChatGPT Library is `AutoMarket_v4_9_49_workspace.zip` (5,524,503 bytes).
+- Its SHA-256 was independently computed as `e2093780a35740c28b038f5918a8ebc7f4450db620373b3f5c6991adc0085746` and matched the Library checksum sidecar.
+- ZIP integrity passed; the archive was extracted into a clean working directory. The extracted Git worktree reported clean status at commit `dd1e1ac` (`Record v4.9.49 validation and backup status`).
+- A fresh `npm run validate` was executed on Node.js v22.16.0: doctor 5 pass / 1 expected warning (.env absent by design), UI check passed (3 inline scripts, 193 unique IDs), continuity check passed (12 handoff artifacts), and tests passed (192 passed, 0 failed, 0 skipped).
+- The expected warning is that a local `.env` file is absent; create it from `.env.example` only when configuring a local runtime. No secrets are included in the archive.
+- The ChatGPT Library also contains a v4.9.50 checksum sidecar, but no matching v4.9.50 ZIP was found. v4.9.50 is therefore not a recovered or verified workspace.
+- GitHub `main` remains at the earlier repository state and its archive/source have not been validated as v4.9.49. This recovery branch records the verified state; it does not claim that the full v4.9.49 source archive has been uploaded to GitHub.
+- No production deployment, live integrations, or real iPhone/Safari browser test was performed as part of this verification.
+
+### Next required action
+
+Import the complete v4.9.49 source tree and its tests into GitHub from the verified ZIP, preserving the existing repository history. Until that import is completed and read back, the Library ZIP remains the verified full-workspace backup and GitHub is not yet a complete v4.9.49 source backup.
