@@ -2,7 +2,7 @@
 - The HTTP lifecycle test now races two DELETE requests for the same published listing.
 - Expected and verified outcome: one 200 and one 404; exactly one deletion audit row; image metadata and physical file removed; listing absent from public search and private detail.
 - `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; 192 tests passed, 0 failed, 0 skipped.
-- `npm run backup` and `npm run verify-backup` are run after the final Git commit.
+- `npm run backup`: PASS — validation rerun, clean Git source, ZIP integrity, SHA-256, clean extraction, manifest/Git identity, restored clean tree and preview/source identity all verified.
 
 ## AutoMarket v4.9.48 — consolidated acceptance validation
 - Added an HTTP + filesystem regression proving listing deletion removes both image metadata and the actual uploaded image file.
