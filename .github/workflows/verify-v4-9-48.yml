@@ -1,0 +1,42 @@
+name: Verify AutoMarket v4.9.48 recovery archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/verify-v4-9-48.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Verify archive checksum and ZIP integrity
+        shell: bash
+        run: |
+          echo "f517cb39e0edcce823d0e97223c20741b917504617f3b4afd499f78310df6087  AutoMarket_v4_9_48_workspace.zip" | sha256sum --check
+          unzip -t AutoMarket_v4_9_48_workspace.zip
+      - name: Restore and run project validation
+        shell: bash
+        run: |
+          TMP_DIR="$(mktemp -d)"
+          unzip -q AutoMarket_v4_9_48_workspace.zip -d "$TMP_DIR"
+          PACKAGE_FILE="$(find "$TMP_DIR" -maxdepth 4 -name package.json -print -quit)"
+          test -n "$PACKAGE_FILE"
+          PROJECT_DIR="$(dirname "$PACKAGE_FILE")"
+          cd "$PROJECT_DIR"
+          node --version
+          test "$(node -p "require('./package.json').version")" = "4.9.48"
+          npm run validate
+      - name: Export verified source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: automarket-v4.9.48-verified-workspace
+          path: AutoMarket_v4_9_48_workspace.zip
+          if-no-files-found: error
+          retention-days: 7
