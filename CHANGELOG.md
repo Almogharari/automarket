@@ -1,3 +1,8 @@
+## v4.9.49 — Race-safe concurrent seller listing deletion
+- Extended the real HTTP deletion lifecycle test to issue two simultaneous DELETE requests for the same published listing.
+- Verified exactly one request commits (200), the competing request receives 404, the audit event is written exactly once, and listing metadata plus the physical image file are removed.
+- No API contract or product-scope change.
+
 ## v4.9.48 — Full acceptance regression for physical listing-photo cleanup
 - Extended the HTTP listing-deletion lifecycle test to create a real uploaded image file and matching database record.
 - Verified successful deletion removes the image metadata and physically unlinks the image file only after the deletion transaction commits.

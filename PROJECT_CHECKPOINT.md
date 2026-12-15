@@ -1,3 +1,13 @@
+# AutoMarket project checkpoint — v4.9.49
+
+## Latest development batch — v4.9.49
+- Extended the seller deletion HTTP lifecycle regression to send two concurrent DELETE requests against the same published listing.
+- Verified SQLite write serialization permits exactly one successful deletion (200) and returns 404 to the competing request.
+- Verified exactly one deletion audit event is written, image metadata is removed, the physical image file is unlinked, public search no longer returns the listing, and private detail access is denied.
+- No API contract, database schema, package quota or product-scope change.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts and byte-identical preview); 192 tests passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup` are the remaining release gates for this batch.
+
 # AutoMarket project checkpoint — v4.9.48
 
 ## Latest development batch — v4.9.48

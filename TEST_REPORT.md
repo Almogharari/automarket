@@ -1,3 +1,9 @@
+## AutoMarket v4.9.49 — concurrent seller deletion regression
+- The HTTP lifecycle test now races two DELETE requests for the same published listing.
+- Expected and verified outcome: one 200 and one 404; exactly one deletion audit row; image metadata and physical file removed; listing absent from public search and private detail.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; 192 tests passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup` are run after the final Git commit.
+
 ## AutoMarket v4.9.48 — consolidated acceptance validation
 - Added an HTTP + filesystem regression proving listing deletion removes both image metadata and the actual uploaded image file.
 - Existing full suite covers listing edit, moderation, pause/resume/sold/reopen, delete, seller authorization, tenant isolation, photo upload/retry/privacy, concurrent quotas and buyer-to-seller inquiry journey.

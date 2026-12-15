@@ -119,13 +119,19 @@ test('seller deletion records the actual prior state and removes the listing fro
     await access(join(temp, 'uploads', imageId + '.png'));
     const before = await fetch(`${base}/api/listings?q=Niro`);
     assert.equal((await before.json()).items.some(x=>x.id===listingId), true);
-    const deleted = await fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers });
-    assert.equal(deleted.status, 200); assert.equal((await deleted.json()).ok, true);
+    const concurrentDeletes = await Promise.all([
+      fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers }),
+      fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers }),
+    ]);
+    assert.deepEqual(concurrentDeletes.map(response => response.status).sort((a,b)=>a-b), [200,404], 'only one concurrent deletion may commit');
+    const successfulDelete = concurrentDeletes.find(response => response.status === 200);
+    assert.equal((await successfulDelete.json()).ok, true);
     assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'deleted');
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_images WHERE listing_id=?').get(listingId).n, 0);
     await assert.rejects(access(join(temp, 'uploads', imageId + '.png')), { code: 'ENOENT' }, 'physical image file is removed after committed listing deletion');
-    const audit = db.prepare("SELECT old_value,new_value FROM listing_activity WHERE listing_id=? AND action='deleted'").get(listingId);
-    assert.equal(audit.old_value, 'published'); assert.equal(audit.new_value, 'deleted');
+    const audits = db.prepare("SELECT old_value,new_value FROM listing_activity WHERE listing_id=? AND action='deleted'").all(listingId);
+    assert.equal(audits.length, 1, 'concurrent deletion creates exactly one audit event');
+    assert.equal(audits[0].old_value, 'published'); assert.equal(audits[0].new_value, 'deleted');
     const after = await fetch(`${base}/api/listings?q=Niro`);
     assert.equal((await after.json()).items.some(x=>x.id===listingId), false);
     const repeated = await fetch(`${base}/api/me/listings/${listingId}`, { method:'DELETE', headers });
