@@ -1,0 +1,126 @@
+## AutoMarket v4.9.52 — recovered source validation
+
+- Source basis: complete v4.9.48 workspace archive plus the v4.9.52 standalone preview recovered from the Library.
+- Restored UI source and preview are byte-identical.
+- Added static regression coverage for searchable make/model/city pickers in the seller edit form and the dynamic year maximum.
+- Backend source is inherited from v4.9.48; no later backend modifications are represented as verified.
+- npm run validate: PASS — doctor 5 passed / 1 expected missing-local-.env warning; UI check passed (4 inline scripts, 194 unique IDs); continuity check passed; 194 tests passed, 0 failed, 0 skipped.
+- Browser rendering, physical iPhone Safari, production deployment and live third-party integrations are not claimed.
+
+## AutoMarket v4.9.48 — consolidated acceptance validation
+- Added an HTTP + filesystem regression proving listing deletion removes both image metadata and the actual uploaded image file.
+- Existing full suite covers listing edit, moderation, pause/resume/sold/reopen, delete, seller authorization, tenant isolation, photo upload/retry/privacy, concurrent quotas and buyer-to-seller inquiry journey.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-local-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 192 passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup`: PASS — archive integrity, SHA-256, clean restore, embedded release manifest/Git identity, restored clean Git tree and preview/source identity verified.
+- Interactive browser, physical iPhone Safari, production environment and live third-party providers were not available for this run.
+
+# AutoMarket v4.9.45 — validation report
+
+Date: 2026-12-14
+
+- Source base: verified and revalidated v4.9.44 workspace (Git HEAD `1f63285`, package version `4.9.44`) restored in this working session.
+- Added one full HTTP integration journey across seller publishing, admin review, public search/detail, buyer inquiry submission, seller inbox and notifications.
+- Added cross-tenant and anonymous-access assertions for the seller inbox.
+- Targeted smoke suite: 115 passed, 0 failed, 0 skipped.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI structural check passed (3 inline scripts, 193 unique IDs); continuity/version/preview identity passed; 190 tests passed, 0 failed, 0 skipped.
+- Real browser, iPhone Safari, production deployment and live external integrations were not run.
+
+---
+
+# AutoMarket v4.9.44 — validation report
+
+Date: 2026-12-14
+
+- Source recovery: restored the v4.9.33 workspace archive from Library; its SHA-256 sidecar matched and ZIP integrity passed. This is the newest complete workspace ZIP found in Library. The v4.9.34–v4.9.43 ZIP files were not present, although later preview/checksum artifacts were visible; their source changes are therefore not treated as recovered.
+- Change: debounced local seller-draft saves now retain the originating account ID and draft snapshot. Account changes reset form values, local photo selections and wizard position before the next account draft is initialized.
+- Regression tests: account-bound delayed save behavior and account-switch cleanup.
+- `npm run validate`: passed — doctor 5 passed / 1 expected missing-`.env` warning; JavaScript syntax and UI integrity passed; continuity/version/preview identity passed; 189 tests passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup`: passed; ZIP integrity, embedded manifest, clean restore, clean Git tree and preview/source identity passed.
+- The generated archive includes a matching `.sha256` sidecar; the final checksum is verified after the final release commit.
+- Real-browser, iPhone Safari, external-provider and production tests were not performed.
+
+---
+
+# AutoMarket — Test Report
+
+Recovery validation is run against the recovered source tree. The base v4.9.19 archive passed before frontend recovery: 179 tests passed, 0 failed, 0 skipped; UI structural check passed; doctor had one expected warning because `.env` is intentionally excluded from Library backups.
+
+The v4.9.27 recovered build validation results are appended after `npm run validate`.
+
+## v4.9.27 recovered build validation
+- `npm run validate`: PASS.
+- Doctor: 5 passed, 1 expected warning (no local `.env`; secrets are excluded from backups).
+- `npm run check`: PASS; 3 inline scripts, 192 unique IDs.
+- `npm test`: 180 passed, 0 failed, 0 skipped.
+- Added regression coverage for seller review summary, explicit confirmation, editing/cancel path, seller-declaration disclaimer and in-flight submission guard.
+- Real iPhone Safari, production integrations and deployment were not run.
+
+- Library upload attempt: throttled by platform (retry available in approximately 9 hours); local ZIP and SHA-256 are retained and verified.
+
+## v4.9.28 continuity release
+- Added continuity check to the validation pipeline; results recorded after final run below.
+- Added regression coverage for release metadata, required handoff files and preview/source byte identity.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 192 unique IDs); continuity check passed (12 required handoff artifacts, version alignment and preview/source identity); 181 tests passed, 0 failed, 0 skipped.
+- Real iPhone Safari, production integrations and deployment were not run.
+
+
+## v4.9.29 product stabilization
+- Added focused account navigation: listings, buyer messages and seller profile remain visible; buyer-only tools and session controls are grouped under a collapsed secondary section.
+- Fixed literal `${...}` placeholders in new-listing photo upload progress, success and partial-failure messages.
+- Full validation results are recorded after the v4.9.29 run below.
+
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI syntax/structure check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, version alignment and preview/source identity); 183 tests passed, 0 failed, 0 skipped.
+- HTTP smoke check: `/api/health` returned `ok: true`, version `4.9.29`; `/` returned the Hebrew RTL app shell.
+- Real-device iPhone Safari and production integrations remain untested.
+
+
+## v4.9.30 backup recovery verification
+- `npm run validate`: PASS. Doctor: 5 passed, 1 expected warning (no local `.env`, excluded from backups).
+- UI check: PASS; 3 inline scripts and 193 unique IDs.
+- Continuity check: PASS; 12 handoff artifacts, health/startup/footer version alignment and byte-identical preview/source.
+- Automated tests: 184 passed, 0 failed, 0 skipped.
+- Added clean temporary extraction and validation of the embedded manifest, Git commit, required files and preview/source identity. Backup creation now runs the clean-restore verifier automatically.
+- Real iPhone Safari, production deployment and external integrations were not tested.
+
+
+## v4.9.32 Git-clean backup integrity
+- `npm run validate`: PASS. Doctor: 5 passed, 1 expected warning (no local `.env`, excluded from backups).
+- UI check: PASS; 3 inline scripts and 193 unique IDs.
+- Continuity check: PASS; 12 handoff artifacts, version alignment and byte-identical preview/source.
+- Automated tests: 184 passed, 0 failed, 0 skipped.
+- Backup creation now refuses a dirty or untracked Git working tree; clean-restore verification rejects archives whose extracted tree differs from the embedded commit. Historical tracked preview files are retained in the archive.
+- Real-device iPhone Safari, production deployment and external integrations were not tested.
+
+## v4.9.32 extended runtime and recovery verification — 2026-12-13
+- Retrieved the v4.9.32 workspace archive and its matching SHA-256 sidecar from the Library; source archive checksum matched before extraction.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 184 tests passed, 0 failed, 0 skipped.
+- Isolated HTTP smoke test against a fresh temporary SQLite database: 8/8 passed — health/version, homepage HTML, public listing search, anonymous auth state, protected seller listings, protected plan endpoint, vehicle-registry transparency status, and unknown API 404 behavior.
+- `npm run backup`: PASS — full validation rerun, clean Git source confirmed, versioned ZIP created, SHA-256 generated, ZIP integrity passed, and automatic clean restore passed.
+- `npm run verify-backup`: PASS — checksum, ZIP integrity, manifest/version, recorded Git commit, clean restored worktree, required artifacts and byte-identical preview/source all verified.
+- Backup SHA-256: `2ab0779d8f2f1de18a2a81652837502dc7864b05c4b9fb18c051cf37c3d51e35`.
+- Real-device iPhone Safari, interactive browser E2E, production deployment, and live third-party integrations were not tested in this environment.
+- Headless Chromium launch was available, but navigation to both the local HTTP app and the local preview was intercepted by the environment's organization policy page ("site is blocked"). Therefore no browser-rendered UI assertions are counted as passed; manual/interactive browser E2E remains outstanding.
+
+
+## v4.9.32 — unpublished photo privacy regression
+- Added an HTTP-level test proving that direct photo URLs are private for pending-review and paused listings, available to the seller account owner, unavailable to unrelated accounts, public after publication, and unavailable after deletion.
+- `npm test`: 185 passed, 0 failed, 0 skipped.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected missing-`.env` warning; UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts); 185 tests passed, 0 failed, 0 skipped.
+- Real-device iPhone Safari, interactive browser E2E, production deployment and external integrations remain untested.
+
+
+## v4.9.33 seller authorization and tenant-isolation audit
+- Added two HTTP integration tests in `test/listing-authorization.test.mjs`.
+- Covered: owner/admin seller inventory reads; sales-role denial; cross-tenant read isolation; private media access for admin vs sales/outsider/anonymous; listing edit authorization; photo upload/order/delete authorization; status changes; listing deletion; deleted-listing media denial; and per-tenant plan quota accounting.
+- Targeted test run: 2 passed, 0 failed, 0 skipped.
+- Existing baseline before the new tests: `npm run validate` passed with 185 tests, 0 failed, 0 skipped.
+- No authorization flaw was reproduced in the tested routes. This is a regression-coverage release; no production authorization behavior was changed.
+- Real iPhone Safari, interactive browser E2E, production deployment, live database concurrency and external integrations remain untested.
+
+## AutoMarket v4.9.48 — transactional seller listing deletion
+- Added HTTP lifecycle regression coverage for deleting a published listing, removing it from public search, denying private detail access after deletion, recording the actual prior status in the audit log, and rejecting repeat deletion with 404.
+- Seller deletion now reads the current status under `BEGIN IMMEDIATE`; the status tombstone, audit event and image-record cleanup commit atomically. Physical image files are unlinked only after commit.
+- Updated release-version assertions in older test suites to expect v4.9.48; historical test names remain unchanged.
+- Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, release version alignment and byte-identical preview/source); **192 tests passed, 0 failed, 0 skipped**.
+- Real browser, iPhone Safari, production deployment and live third-party integrations were not run.
+- Backup and clean-restore results are recorded in the v4.9.48 checkpoint after packaging.

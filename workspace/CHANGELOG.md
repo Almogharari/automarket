@@ -1,0 +1,82 @@
+## v4.9.52 — Restore latest searchable seller-edit UI and dynamic year limits
+- Restored public/index.html from the v4.9.52 standalone preview preserved in the Library; served source and versioned preview are byte-identical.
+- Seller edit form uses searchable make, model and city pickers, matching the listing form and retaining free-text values.
+- Year input maximum is set dynamically to the current year plus one across listing forms.
+- Added regression assertions for seller-edit pickers and dynamic year limits; synchronized package, server health/startup and smoke-test version assertions.
+- Recovery boundary: the only complete source workspace available was v4.9.48. This release restores the 4.9.52 UI artifact onto that verified backend/source baseline; intermediate backend changes from 4.9.49–4.9.52 are not claimed.
+
+## v4.9.48 — Full acceptance regression for physical listing-photo cleanup
+- Extended the HTTP listing-deletion lifecycle test to create a real uploaded image file and matching database record.
+- Verified successful deletion removes the image metadata and physically unlinks the image file only after the deletion transaction commits.
+- Re-ran the full automated validation suite; browser/device/production checks remain explicitly unverified.
+
+## v4.9.48 — Transactional seller listing deletion and audit accuracy
+
+- Seller deletion now runs as one SQLite write transaction: the current status is read under the write lock, the tombstone and audit event are committed together, and attached image records are removed in the same transaction.
+- The deletion audit records the real prior listing status instead of the misleading generic value `active`.
+- Added HTTP lifecycle coverage for public visibility before/after deletion, private detail denial, accurate audit values and repeat-delete behavior.
+- Uploaded image files are removed only after the database transaction commits, avoiding file cleanup when the database operation rolls back.
+
+## v4.9.45 — Buyer-to-seller journey integration coverage
+
+- Added a complete HTTP integration journey: seller creates a vehicle listing, admin review publishes it, the public buyer search and detail endpoints expose it, a buyer sends an inquiry, and the seller receives it in the simple inbox and notification feed.
+- Added cross-account assertions: unrelated sellers cannot see another seller’s inquiry, and anonymous users cannot access the seller inbox.
+- The test uses isolated test accounts and cleans up inquiry, notification, listing and session records after execution. No new CRM workflow or external integration was introduced.
+
+## v4.9.44 — Account-isolated seller draft autosave
+
+- Debounced local draft saves now capture the originating account ID and form snapshot when scheduled; a delayed callback cannot write one seller’s data under another seller’s key.
+- Switching between signed-in accounts or logging out resets the seller form, local photo selections and wizard position before initializing the next account’s draft.
+- Added regression coverage for account-bound delayed saves and account-switch form/photo cleanup.
+- Recovery note: source was rebuilt from the newest complete Library workspace archive available (v4.9.33). Conversationally described v4.9.34–v4.9.43 source archives were not present; their changes are not represented as recovered unless independently present in this source tree.
+
+# Changelog
+
+## v4.9.33 — Seller tenant authorization audit
+- Added HTTP integration coverage across seller listing reads, edits, deletion, status changes, photo upload/order/removal and direct media URLs.
+- Verified owner/admin access within one business, sales-role restrictions, and denial of cross-business listing/photo access.
+- Added quota-isolation coverage proving listing usage is counted independently for each seller account.
+- No authorization defect was reproduced in the audited routes; this release strengthens regression protection without changing marketplace behavior.
+
+
+## v4.9.32 — Private unpublished listing photos
+- Direct photo URLs now return 404 for anonymous and unrelated viewers while a listing is pending review, needs changes, paused or otherwise unpublished.
+- The seller account owner and authorized business admins can still preview their own unpublished listing photos; published photos remain public, and deleted listings remain inaccessible.
+- Private image responses use `private, no-store`; published image caching is unchanged.
+- Added HTTP regression coverage for anonymous, owner, unrelated-account, paused, published and deleted states.
+
+
+## v4.9.32 — Git-clean backup integrity
+- Backup creation now refuses to package a dirty or untracked working tree; every archive must correspond exactly to a committed Git revision.
+- Clean-restore verification now checks that the extracted Git working tree is clean, in addition to commit identity, release manifest, required files and preview/source identity.
+- Added regression checks for both refusal and restored-tree cleanliness. No marketplace features or seller workflows were added.
+
+
+## v4.9.30 — Clean-restore backup verification
+- Strengthened backup verification to extract into a fresh temporary directory and validate the embedded release manifest, restored Git commit, required source/docs/tests and preview/source identity.
+- Backup creation now invokes the restore verifier automatically; a ZIP is not reported as verified based on checksum and archive integrity alone.
+
+
+## v4.9.27 — Recovered seller review and mobile marketplace UI
+- Recovered the v4.9.27 frontend from the Library preview and synchronized it into the source workspace.
+- Restored explicit seller review and confirmation before listing submission, including invalidation after edits and duplicate-submit protection.
+- Restored responsive mobile search controls, mobile comparison cards, detail quick navigation and managed-photo upload status UI from the v4.9.27 preview.
+- Backend remains based on the latest complete source ZIP available in the Library (v4.9.19); no unverified backend changes are represented as completed.
+
+## v4.9.28 — executable continuity verification
+- Added `npm run continuity-check` and made it part of `npm run validate`.
+- The continuity check verifies required handoff artifacts, health/startup/footer version alignment, and byte-identical preview/source files.
+- Added a regression test so package scripts, release metadata and preview identity cannot silently drift.
+- Kept the seller lifecycle and marketplace scope unchanged; this release closes a recovery-process gap discovered during the v4.9.27 restore.
+
+
+## v4.9.29 — product stabilization and account simplification
+- Grouped secondary buyer/account tools and session controls under a collapsed “עוד באזור האישי” section; kept the three primary seller actions visible.
+- Corrected new-listing photo upload progress and partial-success messages so uploaded/failed counts are interpolated instead of shown as literal placeholders.
+- Added regression coverage for the simplified account navigation and accurate upload feedback.
+- Synchronized release metadata, preview and handoff documents. No new CRM workflows or operational dashboards were added.
+
+## v4.9.46 — Concurrent listing quota protection
+- Added an HTTP concurrency regression test that submits two listing creations simultaneously when a private seller has one remaining slot.
+- Confirms exactly one request succeeds, the other receives `listing_quota_reached`, and the persisted inventory remains exactly at the five-listing quota.
+- No package limits or seller workflows changed.
