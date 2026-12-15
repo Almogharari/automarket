@@ -10,46 +10,60 @@ permissions:
   contents: write
 
 concurrency:
-  group: automarket-backup-${{ github.ref }}
+  group: automarket-backup-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the exact committed version
+      - name: Check out the recovery sources
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Create versioned workspace archive and checksum
+      - name: Reconstruct, validate and package the full workspace
         shell: bash
         run: |
-          VERSION="backup-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
-          ARCHIVE="AutoMarket_${VERSION}.zip"
-          git archive --format=zip --prefix="AutoMarket/" HEAD -o "$ARCHIVE"
-          sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
-          unzip -t "$ARCHIVE"
-          echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/automarket"
+          unzip -q AutoMarket_v4_9_48_workspace.zip -d "$RUNNER_TEMP/automarket"
+          WORKSPACE="$RUNNER_TEMP/automarket/AutoMarket_v4_9_48"
+          node scripts/recover-v4-9-52.mjs "$WORKSPACE"
+          cd "$WORKSPACE"
+          git config user.name "AutoMarket Recovery"
+          git config user.email "automarket-recovery@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Recover AutoMarket v4.9.52 UI and synchronize release"
+          fi
+          npm run validate
+          npm run backup
+          npm run verify-backup
+          ARCHIVE="$RUNNER_TEMP/automarket/backups/AutoMarket_v4_9_52_workspace.zip"
+          cp "$ARCHIVE" "$GITHUB_WORKSPACE/"
+          cp "$ARCHIVE.sha256" "$GITHUB_WORKSPACE/"
+
+      - name: Set backup release metadata
+        shell: bash
+        run: |
+          VERSION="backup-\${GITHUB_RUN_NUMBER}-\${GITHUB_SHA::7}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "ARCHIVE=AutoMarket_v4_9_52_workspace.zip" >> "$GITHUB_ENV"
 
       - name: Publish permanent versioned GitHub backup
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$VERSION" "$ARCHIVE" "$ARCHIVE.sha256" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "AutoMarket ${VERSION}" \
-            --notes "Automatic source snapshot for commit ${GITHUB_SHA}. Includes SHA-256 checksum." \
-            --prerelease \
-            --target "$GITHUB_SHA"
+            --title "AutoMarket $VERSION" \
+            --notes "Validated AutoMarket v4.9.52 workspace. Backend baseline v4.9.48 plus recovered v4.9.52 UI. Trigger commit: $GITHUB_SHA." \
+            --prerelease
 
       - name: Keep a downloadable Actions artifact as a secondary copy
         uses: actions/upload-artifact@v4
         with:
-          name: "AutoMarket-${{ github.run_number }}-${{ github.sha }}"
+          name: "AutoMarket-\${{ github.run_number }}-\${{ github.sha }}"
           path: |
-            ${{ env.ARCHIVE }}
-            ${{ env.ARCHIVE }}.sha256
+            AutoMarket_v4_9_52_workspace.zip
+            AutoMarket_v4_9_52_workspace.zip.sha256
           if-no-files-found: error
           retention-days: 90
