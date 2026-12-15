@@ -1,0 +1,20 @@
+AutoMarket v4.9.49 verified workspace archive
+File: AutoMarket_v4_9_49_workspace.zip
+Size: 5524503 bytes
+SHA-256: e2093780a35740c28b038f5918a8ebc7f4450db620373b3f5c6991adc0085746
+
+Verification:
+- ZIP integrity: PASS
+- Extracted Git worktree: clean
+- Workspace version: 4.9.49
+- Node.js: v22.16.0
+- npm run validate: PASS
+- UI check: PASS (3 inline scripts; 193 unique IDs)
+- Continuity check: PASS (12 handoff artifacts)
+- Tests: 192 passed, 0 failed, 0 skipped
+- Doctor: 5 pass, 1 expected warning (.env absent by design)
+
+Storage status:
+- Verified full ZIP is in the ChatGPT Library.
+- This GitHub branch currently contains verification metadata only; the full application source tree and ZIP bytes have NOT yet been imported here.
+- A v4.9.50 checksum sidecar was found without its corresponding ZIP; v4.9.50 is not verified.
