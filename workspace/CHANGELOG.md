@@ -1,5 +1,10 @@
 ## v4.9.54 — Government market-price reference
 - Added a direct link to the Ministry of Transport's public "מחירון העם" service beside the vehicle-registry lookup.
+- Added clear disclosure that the reference is based on reported transactions and may be incomplete or unverified; it is a comparison aid, not an AutoMarket valuation or guaranteed transaction price.
+- Added regression coverage for the official link and disclosure.
+
+## v4.9.54 — Government market-price reference
+- Added a direct link to the Ministry of Transport's public "מחירון העם" service beside the vehicle-registry lookup.
 - Added concise disclosure that the public price reference is based on reported transactions and may be incomplete or unverified; it is a comparison aid, not an AutoMarket valuation or a guaranteed transaction price.
 - Added regression coverage for the link and disclosure.
 
