@@ -1,3 +1,7 @@
+## v4.9.54 — duplicate price-reference card fix
+- Removed the duplicate Ministry of Transport public price-reference card from the vehicle registry section.
+- Strengthened regression coverage to require exactly one card and one link.
+
 ## v4.9.54 — Government market-price reference
 - Added a direct link to the Ministry of Transport's public "מחירון העם" service beside the vehicle-registry lookup.
 - Added clear disclosure that the reference is based on reported transactions and may be incomplete or unverified; it is a comparison aid, not an AutoMarket valuation or guaranteed transaction price.
