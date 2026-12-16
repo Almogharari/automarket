@@ -69,7 +69,7 @@ Partial photo-upload failures now expose an immediate retry action. Failed files
 
 ## v4.9.7 — Atomic seller status transitions
 
-Current release: **v4.9.52**. The latest integration coverage verifies the complete buyer-to-seller inquiry journey over HTTP, including tenant isolation. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
+Current release: **v4.9.54**. The latest integration coverage verifies the complete buyer-to-seller inquiry journey over HTTP, including tenant isolation. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
 
 ## v4.9.7 — Atomic admin listing review decisions
 
@@ -150,6 +150,6 @@ Business package limits include the account owner: private 1, basic 2, advanced 
 - Run `npm run validate` before considering a batch complete.
 - Run `npm run backup` to create a validated, versioned ZIP and SHA-256 file in the sibling `backups/` folder (or `AUTOMARKET_BACKUP_DIR`).
 - Run `npm run verify-backup` to verify the latest matching archive.
-- Upload both files to the persistent ChatGPT Library after each completed development batch; a temporary `/mnt/data` file alone is not a durable cross-chat backup.
+- GitHub Actions automatically validates each committed development batch and publishes a versioned recovery release; no manual Library upload is required.
 
-Current verified development release: **v4.9.52**. The latest regression batch makes seller listing deletion transactional and verifies accurate audit history, public removal, private access denial and repeat-delete behavior. Run `npm run validate` before packaging.
+Current verified development release: **v4.9.54**. The latest regression batch makes seller listing deletion transactional and verifies accurate audit history, public removal, private access denial and repeat-delete behavior. Run `npm run validate` before packaging.
