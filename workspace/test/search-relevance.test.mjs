@@ -75,6 +75,7 @@ test('public search prioritizes only a current recorded price reduction', async 
 test('listing cards explain a real price reduction as an asking-price change', async () => {
   const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
   assert.match(html,/value="price_drop">ירידות מחיר משמעותיות/);
+  assert.match(html,/sort:\['newest','price_asc','price_desc','mileage_asc','year_desc','price_drop','info_desc'\]/);
   assert.match(html,/הוזלה של ₪\$\{fmt\(priceDrop\)\}/);
   assert.match(html,/מחיר מבוקש/);
 });
