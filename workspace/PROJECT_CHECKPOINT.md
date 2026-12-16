@@ -37,3 +37,10 @@
 - The same run verified ZIP integrity, SHA-256 and clean-restore contents. GitHub Actions artifact is retained for 90 days as a secondary copy.
 - A separate recovery branch `safety/checkpoint-4.9.53-after-smoke-fix` preserves the validated source commit.
 - Branch protection on main is not enabled; current connector permissions do not expose the administrative operation. The automatic release backup remains active and is verified independently.
+
+
+## v4.9.54 — Government market-price reference
+- Added a clearly labeled link from the vehicle-registry area to the Ministry of Transport's public "מחירון העם" service.
+- Explained that the service is based on reported transactions and may have incomplete or unverified data; AutoMarket does not fabricate or claim an independently verified valuation.
+- Preserved the existing vehicle-registry lookup and privacy behavior.
+- Validation result: pending GitHub Actions.
