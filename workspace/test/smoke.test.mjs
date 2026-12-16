@@ -56,7 +56,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.52');
+  assert.equal((await health.json()).version, '4.9.53');
 });
 
 
@@ -218,7 +218,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.52');
+  assert.equal((await r.json()).version, '4.9.53');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -226,7 +226,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.52');
+  assert.equal(packageJson.version, '4.9.53');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
