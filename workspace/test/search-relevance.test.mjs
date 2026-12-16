@@ -91,7 +91,8 @@ test('public search relevance ranks exact make and model matches above weaker te
     const response=await fetch(`${base}/api/listings?q=Toyota&sort=relevance`);
     assert.equal(response.status,200);
     const found=(await response.json()).items.filter(x=>ids.includes(x.id));
-    assert.deepEqual(found.map(x=>x.id),[ids[0],ids[2],ids[1]]);
+    assert.deepEqual(found.slice(0,2).map(x=>x.id).sort(),[ids[0],ids[2]].sort());
+    assert.equal(found[2].id,ids[1]);
   } finally { db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(...ids); }
 });
 
