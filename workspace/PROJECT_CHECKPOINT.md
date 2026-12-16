@@ -1,3 +1,9 @@
+## v4.9.56 — Unicode-aware search normalization
+- Search queries now normalize Unicode and remove Hebrew niqqud before token matching and relevance scoring.
+- Preserves case-insensitive matching while improving Hebrew input tolerance.
+- Added API regression tests for pointed Hebrew city names and case-insensitive Latin make names.
+- Validation status: pending GitHub Actions.
+
 ## v4.9.55 — relevance-ranked search
 - Added a "most relevant" search sort option in the results sorter and shareable search URLs.
 - Ranking prioritizes exact and prefix matches in make/model, then city, then description; all query terms must still match and ties remain deterministic by newest listing.
