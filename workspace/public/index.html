@@ -756,7 +756,7 @@ function parseShareableSearchParams(search){
  const source=new URLSearchParams(search),out={},textLimits={q:120,make:80,city:80,fuelType:80},numericRules={minPrice:[0,50000000],maxPrice:[0,50000000],minYear:[1980,new Date().getFullYear()+1],maxYear:[1980,new Date().getFullYear()+1],minMileage:[0,2000000],maxMileage:[0,2000000],maxOwners:[0,100]};
  for(const [key,max] of Object.entries(textLimits)){const value=(source.get(key)||'').trim();if(value&&value.length<=max&&!/[<>\u0000-\u001f]/.test(value))out[key]=value;}
  for(const [key,[min,max]] of Object.entries(numericRules)){const raw=source.get(key);if(raw===null||raw==='')continue;if(/^\d{1,8}$/.test(raw)){const value=Number(raw);if(Number.isSafeInteger(value)&&value>=min&&value<=max)out[key]=String(value);}}
- const enums={sellerType:['private','business'],bodyType:['SUV','sedan','hatchback','station','coupe','minivan','pickup'],transmission:['automatic','manual','robotic','cvt'],sort:['newest','price_asc','price_desc','mileage_asc','year_desc','info_desc']};
+ const enums={sellerType:['private','business'],bodyType:['SUV','sedan','hatchback','station','coupe','minivan','pickup'],transmission:['automatic','manual','robotic','cvt'],sort:['newest','price_asc','price_desc','mileage_asc','year_desc','price_drop','info_desc']};
  for(const [key,allowed] of Object.entries(enums)){const value=source.get(key);if(allowed.includes(value))out[key]=value;}
  if(source.get('withPhotos')==='1')out.withPhotos='1';return out;
 }
