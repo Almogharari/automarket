@@ -1,3 +1,10 @@
+## AutoMarket v4.9.54 — duplicate price-reference card fix
+- Removed the duplicated government price-reference card from the vehicle registry UI.
+- Added assertions that the card ID and link ID each occur exactly once.
+- Automated validation: pending GitHub Actions.
+
+---
+
 ## AutoMarket v4.9.54 — validation pending
 
 - Added a Ministry of Transport public price-list reference beside the vehicle-registry lookup.
