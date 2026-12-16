@@ -1,4 +1,4 @@
-# AutoMarket recovery status — 2026-12-15
+# AutoMarket recovery status — 2026-12-16
 
 ## Current source and recovery boundary
 - The complete v4.9.52 workspace is committed under workspace/ in the public GitHub repository.
@@ -19,6 +19,6 @@
 - Workflow run: https://github.com/Almogharari/automarket/actions/runs/49590442402.
 
 ## Ongoing process
-- Every push to main validates workspace/, creates a new ZIP and SHA-256, and publishes a permanent GitHub Release.
+- GitHub main/workspace is the canonical editable source. Every push to main validates workspace/, persists the validated source, creates a new ZIP and SHA-256, and publishes a permanent GitHub Release.
 - Future code changes belong under workspace/ and are committed directly to GitHub. The user does not need to upload each version manually.
 - A 90-day Actions artifact is a secondary copy; GitHub Release assets are the durable backup.

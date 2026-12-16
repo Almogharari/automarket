@@ -1,4 +1,5 @@
 ## v4.9.52 — Restore latest searchable seller-edit UI and dynamic year limits
+- Updated continuity and backup operations: GitHub main/workspace is the canonical source; Library ZIP copies are secondary. GitHub Actions validates, persists and publishes versioned backups automatically.
 - Restored public/index.html from the v4.9.52 standalone preview preserved in the Library; served source and versioned preview are byte-identical.
 - Seller edit form uses searchable make, model and city pickers, matching the listing form and retaining free-text values.
 - Year input maximum is set dynamically to the current year plus one across listing forms.

@@ -1,27 +1,34 @@
-# AutoMarket Continuity Protocol
+# AutoMarket — continuity and recovery protocol
 
-## Start of every development session
+## Single source of truth
+- The public GitHub repository `Almogharari/automarket`, branch `main`, and its `workspace/` directory are the canonical source of truth.
+- The latest successful GitHub Release backup is the durable, versioned recovery archive. Its ZIP and SHA-256 sidecar must match the workspace validated in that run.
+- ChatGPT Library copies are optional secondary copies, not the canonical source. Temporary runtime files and chat history are never authoritative.
+- `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md`, `package.json`, server version strings, preview and tests must describe the same actual source.
 
-1. Read this file and `PROJECT_CHECKPOINT.md`.
-2. Inspect the current GitHub repository state and latest commit before editing.
-3. Treat the repository as the source of truth only for content that is actually present and verified.
-4. Do not rely on temporary runtime files, old chat claims, preview HTML, or checksum sidecars as substitutes for a complete source workspace.
-5. If the complete source workspace is absent, state that blocker and recover/import the newest verified full workspace before feature work.
+## Mandatory workflow after every meaningful development batch
+1. Read the current `main/workspace/` source and checkpoint before changing code.
+2. Make changes only inside `workspace/` unless changing repository automation or root-level documentation.
+3. Add regression tests for changed behavior. Do not report a feature as complete until its code and tests exist.
+4. Run `npm run validate` from `workspace/` using Node.js 22 or newer. Record real output, warnings and anything not run.
+5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md`, and relevant README/version metadata when appropriate.
+6. Commit source changes to GitHub `main`. Do not ask the user to upload ZIP files.
+7. GitHub Actions automatically validates the workspace, runs `npm run backup` and `npm run verify-backup`, persists the validated workspace to `main/workspace/`, and publishes a permanent GitHub Release with the ZIP and SHA-256 sidecar.
+8. Verify the workflow run completed successfully and the Release contains both assets before reporting the backup as complete.
 
-## After each meaningful development batch
+## Recovery at the start of a new chat
+1. Read this protocol and the root `PROJECT_CHECKPOINT.md` from GitHub `main`.
+2. Inspect the latest successful GitHub Actions run and matching GitHub Release.
+3. Verify the release ZIP and SHA-256 asset exist; use repository `workspace/` as the editable source.
+4. Read `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md` and relevant Git history.
+5. Run `npm run validate` before continuing.
+6. If the latest source commit has no successful validation and backup, treat it as pending, not as a verified release.
 
-1. Update application source, tests, and relevant documentation together.
-2. Update `PROJECT_CHECKPOINT.md` with completed work, remaining work, and verification evidence.
-3. Commit the batch to Git with a descriptive message.
-4. Run the validation commands defined by the actual project package scripts.
-5. Run the project's documented backup command, if present, and calculate/record SHA-256.
-6. Upload the versioned workspace ZIP and checksum to the project Library when supported.
-7. Report only verified outcomes. Distinguish completed, failed, blocked, and not-run items.
+## Backup naming
+The workspace package version determines the archive name: `AutoMarket_v<version_with_underscores>_workspace.zip`. GitHub Release tags are unique run-based identifiers. Never overwrite an earlier release archive or reuse an existing release tag.
 
-## Safety rules
+## Product constraints
+AutoMarket remains a focused Israeli car classifieds marketplace, not a CRM. Preserve package limits and product constraints in `PROJECT_CHECKPOINT.md`. Seller claims must remain clearly distinct from independently verified information.
 
-- Never overwrite or replace a newer source tree with an older archive.
-- Never reconstruct source code from a visual preview and call it the original workspace.
-- Never invent test results, commit hashes, backup paths, or version numbers.
-- Keep secrets, API keys, credentials, and private customer data out of Git.
-- Keep the product a vehicle classifieds marketplace; do not expand it into a CRM.
+## Honest limitations
+The backup workflow preserves committed source and validates it, but does not deploy the site, provide production hosting, or prove real-device/browser acceptance. Secrets and local `.env` files are intentionally excluded from archives. No feature or backend change may be claimed unless it exists in the committed workspace and has supporting tests.

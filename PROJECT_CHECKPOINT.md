@@ -1,6 +1,6 @@
 # AutoMarket — Project Checkpoint
 
-Last verified: 2026-12-15
+Last verified: 2026-12-16
 Repository: https://github.com/Almogharari/automarket
 Default branch: main
 Visibility: public
@@ -20,7 +20,7 @@ Visibility: public
 - Release page: https://github.com/Almogharari/automarket/releases/tag/backup-7-5cf89db
 
 ## Automatic backup
-Every push to main validates the current workspace, creates a versioned ZIP and SHA-256 checksum, and publishes a permanent GitHub Release. A 90-day Actions artifact is also retained. Future source changes should be committed under workspace/; no repeated manual ZIP upload is required.
+GitHub main/workspace is the canonical editable source. Every push to main validates the workspace, persists the validated source, creates a versioned ZIP and SHA-256 checksum, and publishes a permanent GitHub Release. A 90-day Actions artifact is also retained. No repeated manual ZIP upload is required.
 
 ## Product constraints
 Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first. Not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability; seller declarations remain distinct from independently verified facts.

@@ -3,7 +3,7 @@
 Professional Israeli vehicle classifieds marketplace.
 
 ## Current source
-The complete current v4.9.52 workspace is stored in the workspace/ directory (51 project files). The original v4.9.48 workspace ZIP is retained as the recovery baseline, and AutoMarket_v4_9_52_preview.html preserves the recovered latest UI artifact.
+The workspace/ directory is the canonical editable source. GitHub Actions validates it, persists the validated source, creates a SHA-256-verified ZIP, and publishes it on every push to main.
 
 ## Automatic backups
 Every push to main runs GitHub Actions: it validates the workspace, creates a full workspace ZIP and SHA-256 checksum, and publishes both as permanent GitHub Release assets. A 90-day Actions artifact is also retained. No repeated manual ZIP upload is required.

@@ -1,6 +1,7 @@
 # AutoMarket project checkpoint — v4.9.52 (recovered)
 
 ## Recovery source and boundary
+- Canonical editable source: GitHub repository Almogharari/automarket, branch main, directory workspace/. ChatGPT Library copies are secondary only.
 - Restored the complete v4.9.48 workspace from the repository preserved workspace ZIP.
 - Recovered the v4.9.52 standalone preview from the Library and used its exact bytes for public/index.html and AutoMarket_v4_9_52_preview.html.
 - Served UI and standalone preview are byte-identical.

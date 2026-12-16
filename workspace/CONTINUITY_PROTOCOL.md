@@ -1,37 +1,34 @@
 # AutoMarket — continuity and recovery protocol
 
-## Why this exists
-Chat history and a working development filesystem are not a reliable source-control system. A new chat or a reset runtime can lose access to temporary working files. This protocol makes the project recoverable from persistent Library storage and a versioned archive.
-
 ## Single source of truth
-- The newest verified `AutoMarket_vX_Y_Z_workspace.zip` in the ChatGPT Library is the durable recovery point.
-- `PROJECT_CHECKPOINT.md` inside that archive is the handoff record. It must describe the actual code in that same archive, not intended or conversationally claimed work.
-- `CHANGELOG.md`, `TEST_REPORT.md`, `package.json`, server version strings, preview and tests must agree on the release version.
-- Git history inside the workspace records the actual code changes and commits.
+- The public GitHub repository `Almogharari/automarket`, branch `main`, and its `workspace/` directory are the canonical source of truth.
+- The latest successful GitHub Release backup is the durable, versioned recovery archive. Its ZIP and SHA-256 sidecar must match the workspace validated in that run.
+- ChatGPT Library copies are optional secondary copies, not the canonical source. Temporary runtime files and chat history are never authoritative.
+- `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md`, `package.json`, server version strings, preview and tests must describe the same actual source.
 
 ## Mandatory workflow after every meaningful development batch
-1. Start by opening the newest Library workspace archive and checking its version and manifest. Never assume a previous chat's temporary path still exists.
-2. Restore it into a fresh working directory; never overwrite the last verified archive.
-3. Make changes in the restored source tree. Do not report a feature as done until its code and regression test exist.
-4. Run `npm run validate`; record the real output, including warnings and any tests not run.
-5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md`, `README.md` and version strings where applicable.
-6. Commit the source changes to Git and confirm `git status --porcelain` is empty.
-7. Run `npm run backup`; backup creation refuses dirty or untracked changes and embeds the exact clean HEAD commit. It validates again, creates a versioned archive, embeds a SHA-256 manifest and checks archive integrity.
-8. Upload the resulting ZIP and `.sha256` file to the ChatGPT Library. This is essential: a file left only in `/mnt/data` is not a durable cross-chat backup.
-9. Verify the Library upload result and record its exact path/version in the checkpoint. Only then report the backup as durable.
+1. Read the current `main/workspace/` source and checkpoint before changing code.
+2. Make changes only inside `workspace/` unless changing repository automation or root-level documentation.
+3. Add regression tests for changed behavior. Do not report a feature as complete until its code and tests exist.
+4. Run `npm run validate` from `workspace/` using Node.js 22 or newer. Record real output, warnings and anything not run.
+5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md`, and relevant README/version metadata when appropriate.
+6. Commit source changes to GitHub `main`. Do not ask the user to upload ZIP files.
+7. GitHub Actions automatically validates the workspace, runs `npm run backup` and `npm run verify-backup`, persists the validated workspace to `main/workspace/`, and publishes a permanent GitHub Release with the ZIP and SHA-256 sidecar.
+8. Verify the workflow run completed successfully and the Release contains both assets before reporting the backup as complete.
 
 ## Recovery at the start of a new chat
-1. Search the Library for `AutoMarket_v*_workspace.zip` and `CONTINUITY_PROTOCOL.md`.
-2. Choose the newest archive whose embedded manifest and SHA-256 validate; do not choose based only on a filename.
-3. Extract to a new directory, inspect `PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md` and Git history.
-4. Run `npm run validate` before continuing.
-5. Continue from that exact commit and version. If a newer conversational claim has no source/test/archive evidence, treat it as unverified and do not silently invent it.
+1. Read this protocol and the root `PROJECT_CHECKPOINT.md` from GitHub `main`.
+2. Inspect the latest successful GitHub Actions run and matching GitHub Release.
+3. Verify the release ZIP and SHA-256 asset exist; use repository `workspace/` as the editable source.
+4. Read `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md` and relevant Git history.
+5. Run `npm run validate` before continuing.
+6. If the latest source commit has no successful validation and backup, treat it as pending, not as a verified release.
 
-## Release and backup naming
-`AutoMarket_v<package-version>_workspace.zip` and matching `.sha256`. Never overwrite an older release archive. A release number advances only when actual source changes are committed and validated.
+## Backup naming
+The workspace package version determines the archive name: `AutoMarket_v<version_with_underscores>_workspace.zip`. GitHub Release tags are unique run-based identifiers. Never overwrite an earlier release archive or reuse an existing release tag.
 
 ## Product constraints
-AutoMarket remains a focused Israeli car classifieds marketplace, not a CRM. Preserve the product constraints in `PROJECT_CHECKPOINT.md`.
+AutoMarket remains a focused Israeli car classifieds marketplace, not a CRM. Preserve package limits and product constraints in `PROJECT_CHECKPOINT.md`. Seller claims must remain clearly distinct from independently verified information.
 
-## Honest limitation
-This process greatly reduces loss risk, but cannot guarantee that a temporary runtime or chat transcript will always persist. The durable copy is the versioned archive uploaded to Library; for independent disaster recovery, the user should also download it or keep a copy in their own cloud/Git remote. No external Git remote is configured by this project.
+## Honest limitations
+The backup workflow preserves committed source and validates it, but does not deploy the site, provide production hosting, or prove real-device/browser acceptance. Secrets and local `.env` files are intentionally excluded from archives. No feature or backend change may be claimed unless it exists in the committed workspace and has supporting tests.
