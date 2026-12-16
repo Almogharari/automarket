@@ -2,7 +2,10 @@
 
 - Added an HTTP integration test that seeds a real reduction, an initial price record, and a price increase, then verifies only the current reduction is surfaced and prioritized.
 - Added UI assertions for the new sort option and transparent asking-price explanation.
-- `npm run validate` and backup verification are pending the GitHub Actions run triggered by the feature commits.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (4 inline scripts, 194 unique IDs); continuity check passed; 199 tests passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256 and clean-restore contents verified.
+- GitHub Actions run #35 completed successfully and published the permanent v4.9.53 release archive plus SHA-256 sidecar.
+- Branch protection on `main` remains unavailable through the current GitHub connection permissions; this does not affect the verified backup workflow.
 
 ---
 
