@@ -1,4 +1,4 @@
-# AutoMarket project checkpoint — v4.9.53 (recovered)
+# AutoMarket project checkpoint — v4.9.53 (validated and backed up)
 
 ## Recovery source and boundary
 - Canonical editable source: GitHub repository Almogharari/automarket, branch main, directory workspace/. ChatGPT Library copies are secondary only.
@@ -28,4 +28,12 @@
 - Public search adds sorting by significant current asking-price reductions.
 - Listing cards show the previous and current asking price plus absolute and percentage reduction.
 - Only the latest recorded price-history event is eligible; initial prices and increases are not presented as discounts.
-- Regression coverage was added for the API ordering and UI disclosure. GitHub Actions validation is pending.
+- Regression coverage was added for the API ordering and UI disclosure. GitHub Actions validation passed: 199 tests, 0 failures. Versioned ZIP, SHA-256, ZIP integrity and clean-restore verification passed.
+
+
+## Backup and recovery hardening — 2026-12-16
+- Every push to main triggers the automatic validate-and-backup workflow; a daily scheduled backup at 03:17 UTC and manual workflow dispatch are also enabled.
+- Successful run #35 validated commit `8ee2d65fd3cd0a9cde183199cda48db8e3e10850` and published release `backup-35-8ee2d65` with workspace ZIP and SHA-256 sidecar.
+- The same run verified ZIP integrity, SHA-256 and clean-restore contents. GitHub Actions artifact is retained for 90 days as a secondary copy.
+- A separate recovery branch `safety/checkpoint-4.9.53-after-smoke-fix` preserves the validated source commit.
+- Branch protection on main is not enabled; current connector permissions do not expose the administrative operation. The automatic release backup remains active and is verified independently.
