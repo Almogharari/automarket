@@ -1,3 +1,12 @@
+# AutoMarket changelog
+
+## v4.9.53 — price reduction discovery
+- Added public search sorting that prioritizes listings whose latest recorded price-history entry is a genuine reduction and still matches the current asking price.
+- Search results expose the previous asking price only when the latest history entry proves a current reduction; price increases and initial publication entries are not shown as discounts.
+- Listing cards display the previous asking price, current asking price, and absolute and percentage reduction, explicitly labeled as an asking-price change rather than a valuation.
+- Added HTTP regression coverage for sorting and false-positive prevention, plus UI assertions for transparent price-drop presentation.
+- Validation is pending the GitHub Actions run triggered by the feature commits.
+
 ## v4.9.52 — Restore latest searchable seller-edit UI and dynamic year limits
 - Updated continuity and backup operations: GitHub main/workspace is the canonical source; Library ZIP copies are secondary. GitHub Actions validates, persists and publishes versioned backups automatically.
 - Restored public/index.html from the v4.9.52 standalone preview preserved in the Library; served source and versioned preview are byte-identical.
