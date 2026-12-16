@@ -1,3 +1,11 @@
+## AutoMarket v4.9.53 — price reduction discovery
+
+- Added an HTTP integration test that seeds a real reduction, an initial price record, and a price increase, then verifies only the current reduction is surfaced and prioritized.
+- Added UI assertions for the new sort option and transparent asking-price explanation.
+- `npm run validate` and backup verification are pending the GitHub Actions run triggered by the feature commits.
+
+---
+
 ## AutoMarket v4.9.52 — recovered source validation
 
 - Source basis: complete v4.9.48 workspace archive plus the v4.9.52 standalone preview recovered from the Library.
