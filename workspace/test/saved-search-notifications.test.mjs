@@ -1,0 +1,57 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+
+let server, db, base, temp;
+before(async () => {
+  temp = await mkdtemp(join(tmpdir(), 'automarket-saved-search-notices-'));
+  process.env.NODE_ENV = 'test';
+  process.env.ADMIN_TOKEN = 'test-admin-token';
+  process.env.AUTOMARKET_DB = join(temp, 'test.sqlite');
+  process.env.AUTOMARKET_UPLOAD_DIR = join(temp, 'uploads');
+  const mod = await import('../server.mjs');
+  server = mod.server; db = mod.db;
+  server.listen(0, '127.0.0.1'); await once(server, 'listening');
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(async () => {
+  if (server?.listening) await new Promise(resolve => server.close(resolve));
+  if (temp) await rm(temp, { recursive: true, force: true });
+});
+
+test('new-listing alerts use the same all-token search semantics as public search', async () => {
+  const buyerId = randomUUID(), sellerId = randomUUID(), listingId = randomUUID(), searchId = randomUUID();
+  const now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  for (const [id,name] of [[buyerId,'Search Buyer'],[sellerId,'Search Seller']]) {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(id,name,`saved-search-${id}@example.test`,'0501234567','test-only',now);
+  }
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(tokenHash,buyerId,new Date(Date.now()+86400000).toISOString(),now);
+  db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)')
+    .run(searchId,buyerId,'טויוטה עם מצלמה',JSON.stringify({q:'Toyota מצלמת'}),now,now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
+    .run(listingId,'Toyota','Corolla',2022,99000,24000,1,'חיפה','רכב משפחתי שמור עם מצלמת רוורס','0501234567',now,sellerId);
+  try {
+    const response = await fetch(`${base}/api/admin/listings/${listingId}/review`, {
+      method:'POST',
+      headers:{'x-admin-token':'test-admin-token','content-type':'application/json'},
+      body:JSON.stringify({decision:'publish'})
+    });
+    assert.equal(response.status,200);
+    assert.equal((await response.json()).search_notified,1);
+    const notice=db.prepare("SELECT type,message FROM notifications WHERE user_id=? AND listing_id=?").get(buyerId,listingId);
+    assert.equal(notice.type,'new_listing');
+    assert.match(notice.message,/טויוטה עם מצלמה/);
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(buyerId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyerId,sellerId);
+  }
+});
