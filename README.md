@@ -15,3 +15,5 @@ See PROJECT_CHECKPOINT.md, RECOVERY_STATUS.md, and CONTINUITY_PROTOCOL.md.
 
 
 Canonical source: `workspace/` on the `main` branch. Every push is validated and backed up automatically by GitHub Actions.
+
+Last source checkpoint: 2026-12-16.
