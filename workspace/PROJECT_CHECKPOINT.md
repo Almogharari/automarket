@@ -1,13 +1,13 @@
-# AutoMarket project checkpoint — v4.9.52 (recovered)
+# AutoMarket project checkpoint — v4.9.53 (recovered)
 
 ## Recovery source and boundary
 - Canonical editable source: GitHub repository Almogharari/automarket, branch main, directory workspace/. ChatGPT Library copies are secondary only.
 - Restored the complete v4.9.48 workspace from the repository preserved workspace ZIP.
-- Recovered the v4.9.52 standalone preview from the Library and used its exact bytes for public/index.html and AutoMarket_v4_9_52_preview.html.
+- Recovered the v4.9.53 standalone preview from the Library and used its exact bytes for public/index.html and AutoMarket_v4_9_52_preview.html.
 - Served UI and standalone preview are byte-identical.
-- Backend/server source is the verified v4.9.48 baseline with release metadata synchronized to 4.9.52. This recovery does not claim unobserved backend changes from intermediate releases.
+- Backend/server source is the verified v4.9.48 baseline with release metadata synchronized to 4.9.53. This recovery does not claim unobserved backend changes from intermediate releases.
 
-## v4.9.52 UI changes present in recovered preview
+## v4.9.53 UI changes present in recovered preview
 - Searchable make, model and city pickers are attached to the seller edit form, matching the listing form.
 - Typed custom values remain supported by the searchable picker.
 - Maximum year is set to current year + 1 for all year inputs.
@@ -22,3 +22,10 @@
 ## Validation and limitations
 - npm run validate: PASS — doctor 5 passed / 1 expected missing-local-.env warning; UI check passed (4 inline scripts, 194 unique IDs); continuity check passed; 194 tests passed, 0 failed, 0 skipped.
 - Real browser rendering, iPhone Safari, production deployment and live third-party integrations remain unverified.
+
+
+## v4.9.53 — price reduction discovery
+- Public search adds sorting by significant current asking-price reductions.
+- Listing cards show the previous and current asking price plus absolute and percentage reduction.
+- Only the latest recorded price-history event is eligible; initial prices and increases are not presented as discounts.
+- Regression coverage was added for the API ordering and UI disclosure. GitHub Actions validation is pending.
