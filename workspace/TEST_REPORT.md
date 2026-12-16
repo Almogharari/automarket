@@ -1,3 +1,11 @@
+## AutoMarket v4.9.54 — validation pending
+
+- Added a Ministry of Transport public price-list reference beside the vehicle-registry lookup.
+- Added explicit limitations disclosure and regression coverage.
+- Automated validation: pending GitHub Actions.
+
+---
+
 ## AutoMarket v4.9.53 — price reduction discovery
 
 - Added an HTTP integration test that seeds a real reduction, an initial price record, and a price increase, then verifies only the current reduction is surfaced and prioritized.
