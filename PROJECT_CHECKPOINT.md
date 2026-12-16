@@ -25,3 +25,9 @@ Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first. No
 
 ## Remaining unverified
 Real-device browser acceptance, iPhone Safari, production deployment, live third-party integrations, and backend changes after v4.9.48.
+
+
+## v4.9.54 — Government market-price reference
+- Added a transparent link to the Ministry of Transport's public used-car price reference from the vehicle lookup area.
+- No automatic price value is presented until a documented, permitted data interface is verified.
+- Validation pending GitHub Actions.
