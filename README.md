@@ -12,3 +12,6 @@ Every push to main runs GitHub Actions: it validates the workspace, creates a fu
 Hebrew-first RTL marketplace for Israeli vehicles, not a CRM. Keep seller tools simple; distinguish seller claims from independently verified facts; asking prices are not transaction prices. Future iOS and Android apps should reuse the same backend/API where practical.
 
 See PROJECT_CHECKPOINT.md, RECOVERY_STATUS.md, and CONTINUITY_PROTOCOL.md.
+
+
+Canonical source: `workspace/` on the `main` branch. Every push is validated and backed up automatically by GitHub Actions.
