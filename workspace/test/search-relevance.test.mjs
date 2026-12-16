@@ -79,3 +79,30 @@ test('listing cards explain a real price reduction as an asking-price change', a
   assert.match(html,/הוזלה של ₪\$\{fmt\(priceDrop\)\}/);
   assert.match(html,/מחיר מבוקש/);
 });
+
+
+test('public search relevance ranks exact make and model matches above weaker text matches', async () => {
+  const ids=[randomUUID(),randomUUID(),randomUUID()], now=new Date().toISOString();
+  const insert=db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?)");
+  insert.run(ids[0],'Toyota','Corolla',2022,90000,30000,1,'חיפה','רכב משפחתי שמור','0501234567',now);
+  insert.run(ids[1],'Honda','Civic',2021,85000,40000,1,'Toyota','Toyota ברכב שמור','0501234567',now);
+  insert.run(ids[2],'Toyota','Yaris',2020,70000,50000,1,'עפולה','רכב שמור','0501234567',now);
+  try {
+    const response=await fetch(`${base}/api/listings?q=Toyota&sort=relevance`);
+    assert.equal(response.status,200);
+    const found=(await response.json()).items.filter(x=>ids.includes(x.id));
+    assert.deepEqual(found.map(x=>x.id),[ids[0],ids[2],ids[1]]);
+  } finally { db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(...ids); }
+});
+
+test('relevance sorting falls back to newest when the query is empty', async () => {
+  const ids=[randomUUID(),randomUUID()], dates=['2026-01-01T00:00:00.000Z','2026-02-01T00:00:00.000Z'];
+  const insert=db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?)");
+  insert.run(ids[0],'Toyota','Corolla',2022,90000,30000,1,'חיפה','רכב שמור','0501234567',dates[0]);
+  insert.run(ids[1],'Honda','Civic',2021,85000,40000,1,'נתניה','רכב שמור','0501234567',dates[1]);
+  try {
+    const response=await fetch(`${base}/api/listings?sort=relevance`);
+    const found=(await response.json()).items.filter(x=>ids.includes(x.id));
+    assert.deepEqual(found.map(x=>x.id),[ids[1],ids[0]]);
+  } finally { db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(...ids); }
+});
