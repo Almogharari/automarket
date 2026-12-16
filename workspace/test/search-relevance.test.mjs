@@ -107,3 +107,25 @@ test('relevance sorting falls back to newest when the query is empty', async () 
     assert.deepEqual(found.map(x=>x.id),[ids[1],ids[0]]);
   } finally { db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(...ids); }
 });
+
+
+test('public search normalizes Hebrew niqqud before matching listing text', async () => {
+  const id=randomUUID(), now=new Date().toISOString();
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?)")
+    .run(id,'Toyota','Corolla',2022,99000,24000,1,'תל אביב','רכב משפחתי שמור','0501234567',now);
+  try {
+    const response=await fetch(`${base}/api/listings?q=${encodeURIComponent('תֵּל אָבִיב')}`);
+    assert.equal(response.status,200);
+    assert.equal((await response.json()).items.some(x=>x.id===id),true);
+  } finally { db.prepare('DELETE FROM listings WHERE id=?').run(id); }
+});
+
+test('public search remains case-insensitive after Unicode normalization', async () => {
+  const id=randomUUID(), now=new Date().toISOString();
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?)")
+    .run(id,'Toyota','Corolla',2022,99000,24000,1,'Haifa','Family car','0501234567',now);
+  try {
+    const response=await fetch(`${base}/api/listings?q=TOYOTA`);
+    assert.equal((await response.json()).items.some(x=>x.id===id),true);
+  } finally { db.prepare('DELETE FROM listings WHERE id=?').run(id); }
+});
