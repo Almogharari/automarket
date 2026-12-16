@@ -1,3 +1,10 @@
+## v4.9.55 — relevance-ranked search
+- Added a "most relevant" search sort option in the results sorter and shareable search URLs.
+- Ranking prioritizes exact and prefix matches in make/model, then city, then description; all query terms must still match and ties remain deterministic by newest listing.
+- With no query, relevance sorting safely falls back to newest-first ordering.
+- Added API regression coverage for relevance ordering and empty-query fallback.
+- Validation status: pending GitHub Actions.
+
 
 
 ## v4.9.54 — duplicate price-reference card fix
