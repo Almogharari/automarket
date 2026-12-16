@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 let server, db, base, temp;
 before(async () => {
@@ -47,4 +48,33 @@ test('public search sorting is deterministic when primary sort values are equal'
     const items = (await response.json()).items.filter(x => ids.includes(x.id));
     assert.deepEqual(items.map(x => x.id), [...ids].sort().reverse());
   } finally { for (const id of ids) db.prepare('DELETE FROM listings WHERE id=?').run(id); }
+});
+
+
+test('public search prioritizes only a current recorded price reduction', async () => {
+  const ids=[randomUUID(),randomUUID(),randomUUID()], now=new Date().toISOString();
+  const insert=db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?)");
+  insert.run(ids[0],'Toyota','Corolla',2022,90000,30000,1,'חיפה','מחיר עודכן','0501234567',now);
+  insert.run(ids[1],'Honda','Civic',2021,85000,40000,1,'נתניה','ללא שינוי מחיר','0501234567',now);
+  insert.run(ids[2],'Mazda','3',2020,95000,50000,1,'עפולה','מחיר עלה','0501234567',now);
+  const history=db.prepare('INSERT INTO listing_price_history(id,listing_id,old_price,new_price,recorded_at) VALUES(?,?,?,?,?)');
+  history.run(randomUUID(),ids[0],100000,90000,now);
+  history.run(randomUUID(),ids[1],null,85000,now);
+  history.run(randomUUID(),ids[2],90000,95000,now);
+  try {
+    const response=await fetch(`${base}/api/listings?sort=price_drop&limit=48`);
+    assert.equal(response.status,200);
+    const data=await response.json(), found=data.items.filter(x=>ids.includes(x.id));
+    assert.equal(found[0].id,ids[0]);
+    assert.equal(found.find(x=>x.id===ids[0]).previous_price,100000);
+    assert.equal(found.find(x=>x.id===ids[1]).previous_price,null);
+    assert.equal(found.find(x=>x.id===ids[2]).previous_price,null);
+  } finally { db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(...ids); }
+});
+
+test('listing cards explain a real price reduction as an asking-price change', async () => {
+  const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
+  assert.match(html,/value="price_drop">ירידות מחיר משמעותיות/);
+  assert.match(html,/הוזלה של ₪\$\{fmt\(priceDrop\)\}/);
+  assert.match(html,/מחיר מבוקש/);
 });
