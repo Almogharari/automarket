@@ -1,3 +1,9 @@
+
+
+## v4.9.54 — Government market-price reference
+- Added a clearly labeled link from the vehicle-registry section to the Ministry of Transport's public "מחירון העם" service.
+- Disclosed that the service is based on reported transactions and may be incomplete or unverified; AutoMarket does not claim an independent valuation.
+- Added regression coverage; final validation pending GitHub Actions.
 # AutoMarket project checkpoint — v4.9.53 (validated and backed up)
 
 ## Recovery source and boundary
