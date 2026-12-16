@@ -5,7 +5,8 @@
 - Search results expose the previous asking price only when the latest history entry proves a current reduction; price increases and initial publication entries are not shown as discounts.
 - Listing cards display the previous asking price, current asking price, and absolute and percentage reduction, explicitly labeled as an asking-price change rather than a valuation.
 - Added HTTP regression coverage for sorting and false-positive prevention, plus UI assertions for transparent price-drop presentation.
-- Validation is pending the GitHub Actions run triggered by the feature commits.
+- GitHub Actions validation passed: 199 tests, 0 failed; UI and continuity checks passed (one expected missing-local-.env warning).
+- Versioned ZIP, SHA-256 sidecar, ZIP integrity and clean-restore verification passed. Every push to main triggers this backup workflow; a daily scheduled backup was added.
 
 ## v4.9.52 — Restore latest searchable seller-edit UI and dynamic year limits
 - Updated continuity and backup operations: GitHub main/workspace is the canonical source; Library ZIP copies are secondary. GitHub Actions validates, persists and publishes versioned backups automatically.
