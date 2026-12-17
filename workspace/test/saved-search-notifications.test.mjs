@@ -35,9 +35,12 @@ test('new-listing alerts use the same all-token search semantics as public searc
   db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
     .run(tokenHash,buyerId,new Date(Date.now()+86400000).toISOString(),now);
   db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)')
-    .run(searchId,buyerId,'טויוטה עם מצלמה',JSON.stringify({q:'Toyota מצלמת'}),now,now);
+    .run(searchId,buyerId,'טויוטה עם מצלמה',JSON.stringify({q:'Toyota חֵיפָה מצלמת'}),now,now);
   db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
     .run(listingId,'Toyota','Corolla',2022,99000,24000,1,'חיפה','רכב משפחתי שמור עם מצלמת רוורס','0501234567',now,sellerId);
+  const nonMatchId=randomUUID();
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
+    .run(nonMatchId,'Toyota','Yaris',2021,72000,50000,2,'תל אביב','רכב שמור ללא תוספות','0501234567',now,sellerId);
   try {
     const response = await fetch(`${base}/api/admin/listings/${listingId}/review`, {
       method:'POST',
@@ -49,8 +52,12 @@ test('new-listing alerts use the same all-token search semantics as public searc
     const notice=db.prepare("SELECT type,message FROM notifications WHERE user_id=? AND listing_id=?").get(buyerId,listingId);
     assert.equal(notice.type,'new_listing');
     assert.match(notice.message,/טויוטה עם מצלמה/);
+    const nonMatchResponse=await fetch(`${base}/api/admin/listings/${nonMatchId}/review`,{method:'POST',headers:{'x-admin-token':'test-admin-token','content-type':'application/json'},body:JSON.stringify({decision:'publish'})});
+    assert.equal(nonMatchResponse.status,200);
+    assert.equal((await nonMatchResponse.json()).search_notified,0);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND listing_id=? AND type='new_listing'").get(buyerId,nonMatchId).n,0);
   } finally {
-    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listingId,nonMatchId);
     db.prepare('DELETE FROM sessions WHERE user_id=?').run(buyerId);
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyerId,sellerId);
   }
