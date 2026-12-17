@@ -1,8 +1,8 @@
-## v4.9.58 — update saved searches from current filters
-- Added owner-scoped PATCH support to replace a saved search's filter set with the currently selected valid filters.
-- Added an account-area action to update an existing saved search without deleting/recreating it; confirmation prevents accidental replacement.
-- Reuses the saved-search filter validation rules, including allowed keys, ranges, enum values and empty-filter rejection.
-- Added API regression coverage for successful updates and invalid filter ranges.
+## v4.9.58 — saved-search management
+- Added owner-scoped PATCH support to update saved-search filters, rename a saved search and pause/resume its new-listing alerts.
+- The account area exposes update-from-current-search, rename and alert controls; filter replacement requires confirmation.
+- Validation rejects unknown fields, invalid ranges/enums, empty filter sets and non-boolean alert settings. Cross-account access returns not found; anonymous requests require login.
+- Regression coverage expanded for owner updates, invalid filters, empty filters, invalid alert values, anonymous access and cross-account isolation.
 - Validation status: pending GitHub Actions.
 
 ## v4.9.57 — one-step buyer saved searches
