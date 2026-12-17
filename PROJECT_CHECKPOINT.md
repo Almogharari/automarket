@@ -11,7 +11,8 @@ Canonical editable source: workspace/
 - The existing saved-search API enforces account ownership, validated filter fields, and a maximum of 20 saved searches per account.
 - Regression assertions cover both save entry points and the login handoff.
 - Latest fully verified release before this change: v4.9.56, 204 tests passed, 0 failed, 0 skipped; continuity, preview identity, backup ZIP and clean restore passed.
-- v4.9.57 validation is pending the current GitHub Actions run. Do not treat it as verified until that run succeeds.
+- GitHub Actions validation passed: 205 tests, 0 failures, 0 skipped; UI and continuity checks passed (12 handoff artifacts and byte-identical preview/source). One expected warning: no local `.env` file is present.
+- Verified v4.9.57 backup: https://github.com/Almogharari/automarket/releases/tag/backup-105-735e994 — ZIP, SHA-256, ZIP integrity and clean-restore verification passed.
 
 ## Product constraints
 Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first; not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability. Seller declarations remain distinct from independently verified facts.
