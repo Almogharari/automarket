@@ -1,3 +1,10 @@
+## v4.9.58 — manage saved searches
+- Buyers can replace the filters in an existing saved search from the current search, with an explicit confirmation before overwriting.
+- Saved searches can be renamed and their new-listing alerts can be paused or re-enabled from the account area.
+- The API restricts changes to the owning account, validates filter ranges and enum values, rejects empty filter sets and keeps existing data unchanged on invalid requests.
+- Expanded regression coverage for owner updates, cross-account isolation, anonymous access, invalid alert values and rejected empty filters.
+- Validation and backup: pending GitHub Actions.
+
 ## v4.9.57 — one-step saved searches from search results
 - Connected the existing "שמירת החיפוש" control to the authenticated saved-search API; buyers can name and save the current filters without navigating away.
 - Added the same save action to the no-results state, where it also offers alerts for future matching listings.
