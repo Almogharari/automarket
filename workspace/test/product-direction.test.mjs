@@ -241,7 +241,7 @@ test('v3.86 shared search links accept only bounded, supported filter values', (
 });
 test('v3.86 shared search restoration resets unsupported sort values to newest', () => {
   assert.match(html, /document\.querySelector\('#sortListings'\)\.value=p\.sort\|\|'newest'/);
-  assert.match(html, /sort:\['newest','price_asc','price_desc','mileage_asc','year_desc','price_drop','info_desc'\]/);
+  assert.match(html, /sort:\['newest','relevance','price_asc','price_desc','mileage_asc','year_desc','price_drop','info_desc'\]/);
 });
 test('v3.86 shared search text is length-bounded and rejects control or markup characters', () => {
   assert.match(html, /textLimits=\{q:120,make:80,city:80,fuelType:80\}/);
@@ -318,7 +318,7 @@ test('v4.1 respects operating-system reduced-motion preferences', () => {
 
 
 test('v4.9.1 visible footer version matches the release', () => {
-  assert.match(html, /גרסת אבטיפוס 4\.9\.54/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.56/);
 });
 test('v4.9.1 existing seller listings expose accessible photo ordering and cover selection', () => {
   const server = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
@@ -354,7 +354,7 @@ test('v4.4 seller publishing form exposes server-aligned text and numeric limits
   assert.match(html, /name="city" required minlength="2" maxlength="80"/);
   assert.match(html, /name="make" list="vehicleMakeOptions" required minlength="2" maxlength="60"/);
   assert.match(html, /name="model" list="vehicleModelOptions" required maxlength="80"/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.54/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.56/);
 });
 
 
