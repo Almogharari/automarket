@@ -1,3 +1,8 @@
+## v4.9.59 — saved-search alert accuracy
+- New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
+- Added an end-to-end regression proving Hebrew niqqud is normalized and partial-token matches do not trigger alerts.
+- Validation and backup: pending GitHub Actions.
+
 ## v4.9.58 — saved-search management
 - Added owner-scoped PATCH support to update saved-search filters, rename a saved search and pause/resume its new-listing alerts.
 - The account area exposes update-from-current-search, rename and alert controls; filter replacement requires confirmation.
