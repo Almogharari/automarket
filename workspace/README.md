@@ -1,3 +1,6 @@
+## v4.9.59 — saved-search alert accuracy
+New-listing alerts now match the public search's normalized all-token semantics, avoiding false alerts from partial multi-word matches.
+
 ## v4.9.44 — Account-isolated seller draft autosave
 
 Debounced draft writes are pinned to the account that scheduled them. Account changes clear the previous seller form and local photo selection before loading the next account draft.
@@ -69,7 +72,7 @@ Partial photo-upload failures now expose an immediate retry action. Failed files
 
 ## v4.9.7 — Atomic seller status transitions
 
-Current release: **v4.9.58**. Buyers can now save their current search directly from the results toolbar or no-results panel. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
+Current release: **v4.9.59**. Buyers can now save their current search directly from the results toolbar or no-results panel. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details. See `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and `CHANGELOG.md` for verified implementation and validation details.
 
 ## v4.9.7 — Atomic admin listing review decisions
 
@@ -152,4 +155,4 @@ Business package limits include the account owner: private 1, basic 2, advanced 
 - Run `npm run verify-backup` to verify the latest matching archive.
 - GitHub Actions automatically validates each committed development batch and publishes a versioned recovery release; no manual Library upload is required.
 
-Current development release: **v4.9.58**. The latest update connects quick-save search actions to the existing saved-search API. Run `npm run validate` before packaging.
+Current development release: **v4.9.59**. The latest update connects quick-save search actions to the existing saved-search API. Run `npm run validate` before packaging.
