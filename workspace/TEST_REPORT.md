@@ -1,3 +1,11 @@
+## AutoMarket v4.9.57 — buyer saved-search quick action
+- Connected the search toolbar save button and the no-results state to the existing saved-search endpoint.
+- Added login handoff, search-name prompt, user feedback and coverage for empty-filter/20-search-limit errors.
+- Regression test added for both entry points.
+- Automated validation: pending GitHub Actions.
+
+---
+
 ## AutoMarket v4.9.54 — duplicate price-reference card fix
 - Removed the duplicated government price-reference card from the vehicle registry UI.
 - Added assertions that the card ID and link ID each occur exactly once.
