@@ -160,3 +160,7 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Final `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed (3 inline scripts, 193 unique IDs); continuity check passed (12 handoff artifacts, release version alignment and byte-identical preview/source); **192 tests passed, 0 failed, 0 skipped**.
 - Real browser, iPhone Safari, production deployment and live third-party integrations were not run.
 - Backup and clean-restore results are recorded in the v4.9.48 checkpoint after packaging.
+
+## v4.9.57 — current-source CI revalidation
+- Revalidation triggered after aligning the package version with the server/API and adding the matching preview artifact.
+- Final validation and backup outcome are recorded by this workflow run.
