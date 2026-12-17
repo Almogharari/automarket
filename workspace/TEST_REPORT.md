@@ -1,7 +1,7 @@
 ## AutoMarket v4.9.59 — saved-search alert accuracy
 - Corrected new-listing notifications to apply the same normalized all-token text matching as public search.
 - Added an end-to-end test for Hebrew niqqud and rejection of partial query matches.
-- `npm run validate` and backup: pending GitHub Actions.
+- `npm run validate`: PASS — 206 tests passed, 0 failed, 0 skipped; UI and continuity checks passed. Backup ZIP, SHA-256 and clean restore: PASS. GitHub Actions run #155 published https://github.com/Almogharari/automarket/releases/tag/backup-155-b85951d.
 
 ---
 
