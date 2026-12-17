@@ -1,3 +1,10 @@
+## v4.9.58 — update saved searches from current filters
+- Added owner-scoped PATCH support to replace a saved search's filter set with the currently selected valid filters.
+- Added an account-area action to update an existing saved search without deleting/recreating it; confirmation prevents accidental replacement.
+- Reuses the saved-search filter validation rules, including allowed keys, ranges, enum values and empty-filter rejection.
+- Added API regression coverage for successful updates and invalid filter ranges.
+- Validation status: pending GitHub Actions.
+
 ## v4.9.57 — one-step buyer saved searches
 - The search toolbar's existing save button now saves the current supported filters through the authenticated saved-search API.
 - The no-results panel now offers a direct save action and can direct signed-out buyers to login.
