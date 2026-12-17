@@ -1,8 +1,10 @@
 ## AutoMarket v4.9.58 — saved-search management
 - Added account-area controls to update saved-search filters from the current search, rename searches and pause/resume new-listing alerts.
 - Expanded API regression coverage for ownership, authentication, invalid/empty filters and alert setting validation.
-- `npm run validate`: pending GitHub Actions.
-- Backup and clean-restore verification: pending GitHub Actions.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed; continuity check passed (12 handoff artifacts and byte-identical preview/source); **206 tests passed, 0 failed, 0 skipped**.
+- `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256 and clean-restore contents verified.
+- GitHub Actions run #139 completed successfully and published release `backup-139-fabd943` with the workspace ZIP and SHA-256 sidecar.
+- Real-device iPhone Safari, production deployment and live external integrations were not run.
 
 ---
 
