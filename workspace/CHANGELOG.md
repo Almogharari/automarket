@@ -3,7 +3,7 @@
 - Added the same save action to the no-results state, where it also offers alerts for future matching listings.
 - Logged-out buyers are directed to sign in; the saved-search API continues to enforce filter validation and the 20-search account limit.
 - Added regression assertions for the toolbar action, empty-results action and login handoff.
-- Validation status: pending GitHub Actions.
+- GitHub Actions validation passed: 205 tests, 0 failures; UI and continuity checks passed. The v4.9.57 ZIP, SHA-256, ZIP integrity and clean-restore verification passed.
 
 ## v4.9.54 — duplicate price-reference card fix
 - Removed the duplicate Ministry of Transport public price-reference card from the vehicle registry section.
