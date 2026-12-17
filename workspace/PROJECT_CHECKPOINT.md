@@ -3,7 +3,8 @@
 - The account area exposes update-from-current-search, rename and alert controls; filter replacement requires confirmation.
 - Validation rejects unknown fields, invalid ranges/enums, empty filter sets and non-boolean alert settings. Cross-account access returns not found; anonymous requests require login.
 - Regression coverage expanded for owner updates, invalid filters, empty filters, invalid alert values, anonymous access and cross-account isolation.
-- Validation status: pending GitHub Actions.
+- Validation: PASS — 206 tests, 0 failed, 0 skipped; doctor 5 passed / 1 expected missing-local-.env warning; UI and continuity checks passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-139-fabd943 (workspace ZIP, SHA-256, ZIP integrity and clean restore verified).
 
 ## v4.9.57 — one-step buyer saved searches
 - The search toolbar's existing save button now saves the current supported filters through the authenticated saved-search API.
