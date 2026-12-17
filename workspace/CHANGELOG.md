@@ -1,3 +1,10 @@
+## v4.9.57 — one-step saved searches from search results
+- Connected the existing "שמירת החיפוש" control to the authenticated saved-search API; buyers can name and save the current filters without navigating away.
+- Added the same save action to the no-results state, where it also offers alerts for future matching listings.
+- Logged-out buyers are directed to sign in; the saved-search API continues to enforce filter validation and the 20-search account limit.
+- Added regression assertions for the toolbar action, empty-results action and login handoff.
+- Validation status: pending GitHub Actions.
+
 ## v4.9.54 — duplicate price-reference card fix
 - Removed the duplicate Ministry of Transport public price-reference card from the vehicle registry section.
 - Strengthened regression coverage to require exactly one card and one link.
