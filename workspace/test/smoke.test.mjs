@@ -1148,7 +1148,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.58/);});
+test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.57/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{
