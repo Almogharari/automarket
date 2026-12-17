@@ -1,33 +1,26 @@
 # AutoMarket — Project Checkpoint
 
-Last verified: 2026-12-16
-Repository: https://github.com/Almogharari/automarket
+Last updated: 2026-12-17
+Repository: Almogharari/automarket
 Default branch: main
-Visibility: public
+Canonical editable source: workspace/
 
-## Current verified source
-- Complete AutoMarket v4.9.53 workspace is committed under workspace/.
-- GitHub main/workspace is the canonical editable source; ChatGPT Library copies are secondary.
-- The v4.9.53 source includes the verified price-reduction discovery update; see workspace/PROJECT_CHECKPOINT.md for recovery boundaries.
-- The standalone preview and public UI source are checked by the continuity validation.
-- Important recovery boundary: Backend recovery boundaries and unverified intermediate changes are documented in workspace/PROJECT_CHECKPOINT.md.
-- GitHub Actions validation: 199 tests passed, 0 failures, 0 skipped; UI and continuity checks passed. One expected warning: no local .env file is present.
-
-## Automatic backup
-- Every push to main runs the GitHub Actions backup workflow; an additional daily backup at 03:17 UTC is enabled.
-- The workflow validates workspace/, runs backup creation and clean-restore verification, persists the validated source to main/workspace/, and publishes a permanent GitHub Release with ZIP and SHA-256 assets.
-- No repeated manual ZIP upload is required.
-- Latest verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-35-8ee2d65
-- Workflow history: https://github.com/Almogharari/automarket/actions
+## Current development state
+- Development version: v4.9.57.
+- Latest feature: buyers can save current search filters from the search toolbar or directly from the no-results panel; signed-out buyers are directed to login.
+- The existing saved-search API enforces account ownership, validated filter fields, and a maximum of 20 saved searches per account.
+- Regression assertions cover both save entry points and the login handoff.
+- Latest fully verified release before this change: v4.9.56, 204 tests passed, 0 failed, 0 skipped; continuity, preview identity, backup ZIP and clean restore passed.
+- v4.9.57 validation is pending the current GitHub Actions run. Do not treat it as verified until that run succeeds.
 
 ## Product constraints
-Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first. Not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability; seller declarations remain distinct from independently verified facts.
+Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first; not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability. Seller declarations remain distinct from independently verified facts.
+
+## Automated validation and backup
+- Every push to main triggers validation and backup.
+- Successful workflow validates source, runs tests, creates and verifies a versioned ZIP and SHA-256, persists the workspace, and publishes a permanent GitHub Release.
+- No manual ZIP upload is required.
+- Latest verified backup before v4.9.57: https://github.com/Almogharari/automarket/releases/tag/backup-91-73b19f1
 
 ## Remaining unverified
-Real-device browser acceptance, iPhone Safari, production deployment, live third-party integrations, and backend changes after v4.9.48.
-
-
-## v4.9.54 — Government market-price reference
-- Added a transparent link to the Ministry of Transport's public used-car price reference from the vehicle lookup area.
-- No automatic price value is presented until a documented, permitted data interface is verified.
-- Validation pending GitHub Actions.
+Real-device browser acceptance, iPhone Safari, production deployment and live third-party integrations.
