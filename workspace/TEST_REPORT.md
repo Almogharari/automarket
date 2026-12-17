@@ -1,3 +1,10 @@
+## AutoMarket v4.9.59 — saved-search alert accuracy
+- Corrected new-listing notifications to apply the same normalized all-token text matching as public search.
+- Added an end-to-end test for Hebrew niqqud and rejection of partial query matches.
+- `npm run validate` and backup: pending GitHub Actions.
+
+---
+
 ## AutoMarket v4.9.58 — saved-search management
 - Added account-area controls to update saved-search filters from the current search, rename searches and pause/resume new-listing alerts.
 - Expanded API regression coverage for ownership, authentication, invalid/empty filters and alert setting validation.
