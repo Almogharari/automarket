@@ -1,3 +1,10 @@
+## v4.9.57 — one-step buyer saved searches
+- The search toolbar's existing save button now saves the current supported filters through the authenticated saved-search API.
+- The no-results panel now offers a direct save action and can direct signed-out buyers to login.
+- The existing API validates names and filters and enforces a 20-saved-search limit per account.
+- Regression coverage added for toolbar wiring, empty-results CTA and login handoff.
+- Validation status: pending GitHub Actions.
+
 ## v4.9.56 — Unicode-aware search normalization
 - Search queries now normalize Unicode and remove Hebrew niqqud before token matching and relevance scoring.
 - Preserves case-insensitive matching while improving Hebrew input tolerance.
