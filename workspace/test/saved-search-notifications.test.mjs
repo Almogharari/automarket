@@ -63,7 +63,7 @@ test('saved search filters can be updated by their owner and reject invalid rang
   for(const [id,name] of [[userId,'Owner'],[otherId,'Other']])db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)').run(id,name,`saved-update-${id}@example.test`,'0501234567','test-only',now);
   db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(tokenHash,userId,new Date(Date.now()+86400000).toISOString(),now);db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').run(otherTokenHash,otherId,new Date(Date.now()+86400000).toISOString(),now);
   db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)').run(searchId,userId,'חיפוש ישן',JSON.stringify({make:'Toyota'}),now,now);
-  const headers={'content-type':'application/json',cookie:`session=${token}`};
+  const headers={'content-type':'application/json',cookie:`am_session=${token}`};
   try{
     const updated=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({filters:{make:'Honda',minYear:'2020',maxPrice:'90000'}})});
     assert.equal(updated.status,200);
@@ -72,7 +72,7 @@ test('saved search filters can be updated by their owner and reject invalid rang
     assert.deepEqual(stored,{make:'Honda',maxPrice:'90000',minYear:'2020'});
     const invalid=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({filters:{minYear:'2024',maxYear:'2020'}})});
     assert.equal(invalid.status,400);
-    const forbidden=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers:{'content-type':'application/json',cookie:`session=${token}`},body:JSON.stringify({name:'גישה זרה'})});
+    const forbidden=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers:{'content-type':'application/json',cookie:`am_session=${otherToken}`},body:JSON.stringify({name:'גישה זרה'})});
     assert.equal(forbidden.status,404);
   }finally{db.prepare('DELETE FROM saved_searches WHERE id=?').run(searchId);db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(userId,otherId);db.prepare('DELETE FROM users WHERE id IN (?,?)').run(userId,otherId);}
 });
