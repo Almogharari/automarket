@@ -74,5 +74,18 @@ test('saved search filters can be updated by their owner and reject invalid rang
     assert.equal(invalid.status,400);
     const forbidden=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers:{'content-type':'application/json',cookie:`am_session=${otherToken}`},body:JSON.stringify({name:'גישה זרה'})});
     assert.equal(forbidden.status,404);
+    const renamed=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({name:'חיפוש Honda מעודכן',alert_enabled:false})});
+    assert.equal(renamed.status,200);
+    assert.deepEqual(await renamed.json(),{ok:true,name:'חיפוש Honda מעודכן',alert_enabled:false});
+    const state=db.prepare('SELECT name,alert_enabled FROM saved_searches WHERE id=?').get(searchId);
+    assert.deepEqual(state,{name:'חיפוש Honda מעודכן',alert_enabled:0});
+    const invalidAlert=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({alert_enabled:'false'})});
+    assert.equal(invalidAlert.status,400);
+    const empty=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({filters:{}})});
+    assert.equal(empty.status,400);
+    const unchanged=JSON.parse(db.prepare('SELECT filters_json FROM saved_searches WHERE id=?').get(searchId).filters_json);
+    assert.deepEqual(unchanged,{make:'Honda',maxPrice:'90000',minYear:'2020'});
+    const anonymous=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({name:'ללא התחברות'})});
+    assert.equal(anonymous.status,401);
   }finally{db.prepare('DELETE FROM saved_searches WHERE id=?').run(searchId);db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(userId,otherId);db.prepare('DELETE FROM users WHERE id IN (?,?)').run(userId,otherId);}
 });
