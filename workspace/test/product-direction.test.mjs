@@ -395,3 +395,11 @@ test('new-listing photo upload progress and partial-success messages interpolate
   assert.match(html, /status\.textContent=`כל \${uploaded} התמונות הועלו בהצלחה\. המודעה ממתינה לבדיקה\.`/);
   assert.doesNotMatch(html, /status\.textContent='מעלה תמונה \${index\+1}/);
 });
+
+test('buyers can save the current search directly from the search controls and no-results state', () => {
+  assert.match(html, /window\.saveCurrentSearch=async\(\)=>/);
+  assert.match(html, /api\('\/api\/me\/saved-searches',\{method:'POST'/);
+  assert.match(html, /addEventListener\('click',saveCurrentSearch\)/);
+  assert.match(html, /onclick="saveCurrentSearch\(\)">שמירת החיפוש וקבלת התראות/);
+  assert.match(html, /כדי לשמור חיפוש ולקבל התראות, התחבר לחשבון/);
+});
