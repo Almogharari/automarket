@@ -2,7 +2,9 @@
 - Connected the search toolbar save button and the no-results state to the existing saved-search endpoint.
 - Added login handoff, search-name prompt, user feedback and coverage for empty-filter/20-search-limit errors.
 - Regression test added for both entry points.
-- Automated validation: pending GitHub Actions.
+- `npm run validate`: PASS — doctor 5 passed / 1 expected warning (local `.env` intentionally absent); UI check passed; continuity check passed (12 handoff artifacts and byte-identical preview/source); 205 tests passed, 0 failed, 0 skipped.
+- `npm run backup` and `npm run verify-backup`: PASS — ZIP integrity, SHA-256 and clean-restore contents verified.
+- GitHub Actions run #105 completed successfully and published release `backup-105-735e994` with the workspace ZIP and SHA-256 sidecar.
 
 ---
 
