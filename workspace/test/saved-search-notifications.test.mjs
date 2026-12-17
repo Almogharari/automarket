@@ -78,7 +78,8 @@ test('saved search filters can be updated by their owner and reject invalid rang
     assert.equal(renamed.status,200);
     assert.deepEqual(await renamed.json(),{ok:true,name:'חיפוש Honda מעודכן',alert_enabled:false});
     const state=db.prepare('SELECT name,alert_enabled FROM saved_searches WHERE id=?').get(searchId);
-    assert.deepEqual(state,{name:'חיפוש Honda מעודכן',alert_enabled:0});
+    assert.equal(state.name,'חיפוש Honda מעודכן');
+    assert.equal(state.alert_enabled,0);
     const invalidAlert=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({alert_enabled:'false'})});
     assert.equal(invalidAlert.status,400);
     const empty=await fetch(`${base}/api/me/saved-searches/${searchId}`,{method:'PATCH',headers,body:JSON.stringify({filters:{}})});
