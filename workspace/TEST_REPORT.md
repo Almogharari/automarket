@@ -1,3 +1,11 @@
+## AutoMarket v4.9.58 — saved-search management
+- Added account-area controls to update saved-search filters from the current search, rename searches and pause/resume new-listing alerts.
+- Expanded API regression coverage for ownership, authentication, invalid/empty filters and alert setting validation.
+- `npm run validate`: pending GitHub Actions.
+- Backup and clean-restore verification: pending GitHub Actions.
+
+---
+
 ## AutoMarket v4.9.57 — buyer saved-search quick action
 - Connected the search toolbar save button and the no-results state to the existing saved-search endpoint.
 - Added login handoff, search-name prompt, user feedback and coverage for empty-filter/20-search-limit errors.
