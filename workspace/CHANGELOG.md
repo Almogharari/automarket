@@ -1,7 +1,7 @@
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
 - Added an end-to-end regression proving Hebrew niqqud is normalized and partial-token matches do not trigger alerts.
-- Validation and backup: pending GitHub Actions.
+- Validation: PASS — 206 tests, 0 failed, 0 skipped; continuity and clean-restore backup passed. Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-155-b85951d.
 
 ## v4.9.58 — manage saved searches
 - Buyers can replace the filters in an existing saved search from the current search, with an explicit confirmation before overwriting.
