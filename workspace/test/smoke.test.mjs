@@ -1670,3 +1670,75 @@ test('v4.9.46 concurrent private listing submissions cannot exceed the five-list
     db.prepare('DELETE FROM users WHERE id=?').run(userId);
   }
 });
+
+test('v4.9.59 notification feed pagination is stable and isolated per account', async () => {
+  const now = new Date().toISOString();
+  const makeAccount = (label) => {
+    const id = randomUUID(), token = randomBytes(32).toString('base64url');
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(id, label, `notification-feed-${id}@example.test`, '0501234567', 'test-only', now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(createHash('sha256').update(token).digest('hex'), id, new Date(Date.now() + 86400000).toISOString(), now);
+    return { id, cookie: `am_session=${token}` };
+  };
+  const owner = makeAccount('Notification Feed Owner');
+  const other = makeAccount('Notification Feed Other');
+  const ownIds = [];
+  try {
+    for (let i = 0; i < 5; i++) {
+      const id = randomUUID();
+      ownIds.push(id);
+      db.prepare('INSERT INTO notifications(id,user_id,listing_id,type,title,message,created_at) VALUES(?,?,NULL,?,?,?,?)')
+        .run(id, owner.id, 'test_feed', `עדכון ${i + 1}`, 'בדיקת חלוקה לעמודים', new Date(Date.now() + i * 1000).toISOString());
+    }
+    for (let i = 0; i < 3; i++) {
+      db.prepare('INSERT INTO notifications(id,user_id,listing_id,type,title,message,created_at) VALUES(?,?,NULL,?,?,?,?)')
+        .run(randomUUID(), other.id, 'test_feed', `התראה זרה ${i + 1}`, 'בדיקת הפרדת חשבונות', new Date(Date.now() + i * 1000).toISOString());
+    }
+
+    const first = await fetch(base + '/api/me/notifications?limit=2', { headers: { cookie: owner.cookie } });
+    assert.equal(first.status, 200);
+    const firstPage = await first.json();
+    assert.equal(firstPage.items.length, 2);
+    assert.equal(firstPage.unread, 5);
+    assert.equal(firstPage.has_more, true);
+    assert.ok(firstPage.next_cursor);
+
+    const second = await fetch(base + '/api/me/notifications?' + new URLSearchParams({ limit: '2', cursor: firstPage.next_cursor }), { headers: { cookie: owner.cookie } });
+    assert.equal(second.status, 200);
+    const secondPage = await second.json();
+    assert.equal(secondPage.items.length, 2);
+    assert.equal(secondPage.unread, 5);
+    assert.equal(secondPage.has_more, true);
+    assert.equal(new Set([...firstPage.items, ...secondPage.items].map(x => x.id)).size, 4);
+
+    const third = await fetch(base + '/api/me/notifications?' + new URLSearchParams({ limit: '2', cursor: secondPage.next_cursor }), { headers: { cookie: owner.cookie } });
+    assert.equal(third.status, 200);
+    const thirdPage = await third.json();
+    assert.equal(thirdPage.items.length, 1);
+    assert.equal(thirdPage.has_more, false);
+    assert.equal(new Set([...firstPage.items, ...secondPage.items, ...thirdPage.items].map(x => x.id)).size, 5);
+
+    const foreign = await fetch(base + '/api/me/notifications', { headers: { cookie: other.cookie } });
+    assert.equal(foreign.status, 200);
+    const foreignPage = await foreign.json();
+    assert.equal(foreignPage.items.length, 3);
+    assert.ok(foreignPage.items.every(x => !ownIds.includes(x.id)));
+
+    const read = await fetch(base + `/api/me/notifications/${firstPage.items[0].id}/read`, { method: 'POST', headers: { cookie: owner.cookie } });
+    assert.equal(read.status, 200);
+    const afterRead = await fetch(base + '/api/me/notifications?limit=2', { headers: { cookie: owner.cookie } });
+    assert.equal((await afterRead.json()).unread, 4);
+
+    const invalidLimit = await fetch(base + '/api/me/notifications?limit=101', { headers: { cookie: owner.cookie } });
+    assert.equal(invalidLimit.status, 400);
+    const invalidCursor = await fetch(base + '/api/me/notifications?cursor=not-a-valid-cursor', { headers: { cookie: owner.cookie } });
+    assert.equal(invalidCursor.status, 400);
+  } finally {
+    db.prepare('DELETE FROM notifications WHERE user_id IN (?,?)').run(owner.id, other.id);
+    for (const account of [owner, other]) {
+      db.prepare('DELETE FROM sessions WHERE user_id=?').run(account.id);
+      db.prepare('DELETE FROM users WHERE id=?').run(account.id);
+    }
+  }
+});
