@@ -1,7 +1,19 @@
-## Validation hardening — notification ownership isolation
-- Added regression coverage proving that another account cannot mark a user's notification as read, and anonymous users cannot mark notifications as read.
-- Verified GitHub Actions run #164: `npm run validate` passed; 207 tests passed, 0 failed, 0 skipped. Backup ZIP, SHA-256 and secondary artifact were published successfully.
-- Verified backup release: https://github.com/Almogharari/automarket/releases/tag/backup-164-757cc87.
+# AutoMarket — תוכנית עבודה פעילה
+
+רשימה זו כוללת רק משימות שעדיין פתוחות. משימות שהושלמו הוסרו מהתוכנית הפעילה.
+
+1. **בדיקות קבלה מלאות לקונה ולמוכר** — מעבר מקצה לקצה על פרסום רכב, חיפוש, יצירת קשר, ניהול מודעות וזרימות חשבון.
+2. **בדיקות iPhone ו־Safari** — אימות תצוגה, RTL, טפסים, תפריטים, העלאת תמונות והתנהגות במכשירים ניידים.
+3. **הקשחת אבטחה והרשאות** — בדיקות הרשאות לפי משתמש ועסק, בידוד מידע, אימות קלט, מניעת גישה לא מורשית ובדיקות API נוספות.
+4. **הכנה לפריסה וחיבור שירותים חיצוניים** — הגדרות production, משתני סביבה, ניטור, דוא"ל/התראות ושירותים חיצוניים נדרשים; הפעלה רק לאחר בדיקות.
+
+## מצב מאומת אחרון
+- גרסת מוצר: **4.9.59**.
+- בדיקת GitHub Actions #164: **207 עברו, 0 נכשלו, 0 דולגו**.
+- גיבוי מאומת: ZIP, SHA-256 ו־GitHub Release.
+- נוסף כיסוי regression לבידוד סימון התראות כנקראו בין חשבונות ולמשתמש לא מחובר.
+
+---
 
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
