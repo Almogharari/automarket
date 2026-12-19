@@ -111,6 +111,7 @@ test('seller inquiry APIs enforce tenant boundaries, assignment visibility and a
     response = await fetch(base + '/api/me/inquiries/export', { headers: salesA.headers });
     assert.equal(response.status, 403, 'sales role cannot export the full business inquiry list');
   } finally {
+    db.prepare('DELETE FROM inquiries WHERE id IN (?,?)').run(inquiryA, inquiryB);
     db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listingA, listingB);
     db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id IN (?,?)').run(ownerA.id, adminA.id, salesA.id);
     db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?)').run(ownerA.id, ownerB.id, adminA.id, salesA.id);
