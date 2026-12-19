@@ -3,6 +3,8 @@
 ## 2026-12-19 — seller inquiry access and tenant isolation coverage
 - Added HTTP regression coverage for business-scoped inquiry reads, sales-member assigned-only visibility, mixed-tenant bulk assignment and bulk status/priority updates, and sales-role restrictions on bulk updates and full inquiry export.
 - Confirms mixed-tenant requests are rejected without changing the business-owned inquiry or creating a foreign assignment.
+- GitHub Actions run #183: `npm run validate` PASS — 212 tests passed, 0 failed, 0 skipped; backup ZIP, SHA-256, ZIP integrity and clean restore passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-183-8dddbbc.
 - No product behavior or package version changed.
 
 # AutoMarket — Change Log
