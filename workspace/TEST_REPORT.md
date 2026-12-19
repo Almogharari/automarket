@@ -1,7 +1,9 @@
 ## Team management authorization hardening — 2026-12-19
 - Added an isolated HTTP integration test covering invitation revocation and team-member removal across two business tenants.
 - Assertions cover cross-tenant isolation, sales-role restrictions, admin-vs-admin hierarchy, self-removal denial, and owner removal authority.
-- Automated validation and backup are pending the GitHub Actions run for this commit. No real-device or production checks are implied.
+- GitHub Actions run #177: `npm run validate` PASS — 208 tests passed, 0 failed, 0 skipped. Doctor: 5 passed / 1 expected missing-local-.env warning; UI check and continuity check passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-177-e3909d9.
+- Real-device iPhone Safari and production checks were not run.
 
 ---
 

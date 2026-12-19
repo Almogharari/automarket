@@ -2,6 +2,8 @@
 - Added HTTP-level authorization coverage for team invitation revocation and member removal.
 - Verified cross-business invitation/member isolation, sales-role denial, admin peer-admin restriction, self-removal denial, and owner authority to remove an admin.
 - No product authorization behavior was changed; the new tests lock down the existing role and tenant boundaries.
+- GitHub Actions run #177: `npm run validate` PASS — 208 tests passed, 0 failed, 0 skipped; backup ZIP, SHA-256, ZIP integrity and clean restore passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-177-e3909d9.
 
 ---
 
