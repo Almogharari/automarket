@@ -150,3 +150,44 @@ test('listing quotas are calculated independently per seller tenant', async () =
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(ownerA, ownerB);
   }
 });
+
+
+test('bulk listing mutations are atomic when a request mixes listings from different businesses', async () => {
+  const ownerA = randomUUID(), ownerB = randomUUID(), adminId = randomUUID();
+  const ownListing = randomUUID(), foreignListing = randomUUID();
+  const now = new Date().toISOString();
+  const owner = createUser(ownerA, 'Bulk Business A', 'business', 'basic');
+  const other = createUser(ownerB, 'Bulk Business B', 'business', 'basic');
+  const admin = createUser(adminId, 'Bulk Business A Admin');
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+    .run(ownerA, adminId, 'admin', now);
+  createListing(ownListing, ownerA, 'published');
+  createListing(foreignListing, ownerB, 'published');
+  const beforeHistory = db.prepare('SELECT COUNT(*) AS n FROM listing_price_history WHERE listing_id=?').get(ownListing).n;
+  try {
+    const priceResponse = await fetch(base + '/api/me/listings/bulk-price', {
+      method: 'POST', headers: admin.headers,
+      body: JSON.stringify({ ids: [ownListing, foreignListing], mode: 'set', amount: 95000 })
+    });
+    assert.equal(priceResponse.status, 404);
+    assert.equal(db.prepare('SELECT price FROM listings WHERE id=?').get(ownListing).price, 99000,
+      'owned listing price remains unchanged when a foreign listing is included');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_price_history WHERE listing_id=?').get(ownListing).n, beforeHistory,
+      'no price-history row is written for a rejected mixed-tenant request');
+
+    const statusResponse = await fetch(base + '/api/me/listings/bulk-status', {
+      method: 'POST', headers: admin.headers,
+      body: JSON.stringify({ ids: [ownListing, foreignListing], action: 'pause' })
+    });
+    assert.equal(statusResponse.status, 404);
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(ownListing).status, 'published',
+      'owned listing remains published when a foreign listing is included');
+    assert.equal(db.prepare('SELECT price FROM listings WHERE id=?').get(foreignListing).price, 99000);
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(foreignListing).status, 'published');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(ownListing, foreignListing);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id=?').run(ownerA, adminId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(ownerA, ownerB, adminId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(ownerA, ownerB, adminId);
+  }
+});

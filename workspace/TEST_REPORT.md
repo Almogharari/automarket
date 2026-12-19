@@ -1,3 +1,10 @@
+# AutoMarket — Test Report
+
+## 2026-12-19 — mixed-tenant bulk listing atomicity
+- Added an HTTP integration test for mixed-owner bulk price and bulk status requests.
+- Verifies 404 rejection, no partial update to the owned listing, no price-history write, and no mutation to the foreign listing.
+- Validation result pending GitHub Actions.
+
 ## CSRF Origin guard — 2026-12-19
 - Added cross-origin HTTP regression tests for team invitation creation/acceptance/revocation, team member removal and seller-profile updates.
 - The test asserts 403 responses and confirms database state is unchanged; same-origin and no-Origin compatibility are covered.

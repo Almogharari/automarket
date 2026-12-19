@@ -1,3 +1,10 @@
+# AutoMarket — Change Log
+
+## 2026-12-19 — atomic bulk listing authorization regression
+- Added HTTP integration coverage for mixed-tenant bulk price and bulk status requests.
+- The test verifies that including even one listing from another business rejects the entire request and leaves the current business listing, price history and foreign listing unchanged.
+- No product behavior or package version changed; this closes a regression-coverage gap in existing transactional authorization logic.
+
 ## 2026-12-19 — CSRF Origin guard coverage
 - Moved the same-origin check to the start of request routing so every state-changing endpoint, including earlier team and seller-profile routes, is protected before its handler runs.
 - Added HTTP regression coverage for foreign-Origin attempts against team invitation creation/acceptance/revocation, member removal and seller-profile updates; asserted no state mutation occurs.
