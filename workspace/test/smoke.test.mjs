@@ -1594,7 +1594,7 @@ test('v4.9.45 complete buyer-to-seller marketplace journey stays tenant-isolated
     assert.equal(favorite.status, 201);
     const favorites = await fetch(base + '/api/me/favorites', { headers: { cookie: buyer.cookie } });
     assert.equal(favorites.status, 200);
-    assert.ok((await favorites.json()).items.some(item => item.listing_id === listingId));
+    assert.ok((await favorites.json()).items.some(item => item.id === listingId));
 
     const inquiry = await fetch(base + '/api/inquiries', {
       method: 'POST', headers: { cookie: buyer.cookie, 'content-type': 'application/json' },
