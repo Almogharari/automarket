@@ -1,5 +1,11 @@
 # AutoMarket — Change Log
 
+## 2026-12-19 — strict bulk listing input validation
+- Bulk price and status endpoints reject malformed listing IDs instead of silently filtering invalid values and applying a partial request.
+- Added HTTP regression assertions proving malformed requests leave listing price, price history and status unchanged.
+- Product version advanced to 4.9.60.
+
+
 ## 2026-12-19 — seller inquiry access and tenant isolation coverage
 - Added HTTP regression coverage for business-scoped inquiry reads, sales-member assigned-only visibility, mixed-tenant bulk assignment and bulk status/priority updates, and sales-role restrictions on bulk updates and full inquiry export.
 - Confirms mixed-tenant requests are rejected without changing the business-owned inquiry or creating a foreign assignment.

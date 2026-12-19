@@ -184,6 +184,21 @@ test('bulk listing mutations are atomic when a request mixes listings from diffe
       'owned listing remains published when a foreign listing is included');
     assert.equal(db.prepare('SELECT price FROM listings WHERE id=?').get(foreignListing).price, 99000);
     assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(foreignListing).status, 'published');
+
+    const invalidPriceResponse = await fetch(base + '/api/me/listings/bulk-price', {
+      method: 'POST', headers: admin.headers,
+      body: JSON.stringify({ ids: [ownListing, 17], mode: 'set', amount: 95000 })
+    });
+    assert.equal(invalidPriceResponse.status, 400, 'malformed IDs reject the entire bulk price request');
+    assert.equal(db.prepare('SELECT price FROM listings WHERE id=?').get(ownListing).price, 99000);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_price_history WHERE listing_id=?').get(ownListing).n, beforeHistory);
+
+    const invalidStatusResponse = await fetch(base + '/api/me/listings/bulk-status', {
+      method: 'POST', headers: admin.headers,
+      body: JSON.stringify({ ids: [ownListing, null], action: 'pause' })
+    });
+    assert.equal(invalidStatusResponse.status, 400, 'malformed IDs reject the entire bulk status request');
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(ownListing).status, 'published');
   } finally {
     db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(ownListing, foreignListing);
     db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id=?').run(ownerA, adminId);

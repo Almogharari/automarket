@@ -1,5 +1,11 @@
 # AutoMarket — Test Report
 
+## 2026-12-19 — malformed bulk listing input rejection
+- Added HTTP regression coverage for invalid ID types in bulk price and bulk status requests.
+- The server rejects the entire request with 400; valid listing records and price history remain unchanged.
+- Validation pending GitHub Actions.
+
+
 ## 2026-12-19 — seller inquiry authorization and tenant isolation
 - Added an HTTP integration test covering owner inquiry visibility, assigned-only sales visibility, cross-business bulk assignment/update rejection, no partial mutation, and sales-role restrictions.
 - GitHub Actions run #183: `npm run validate` PASS — **212 tests passed, 0 failed, 0 skipped**. UI and continuity checks passed.

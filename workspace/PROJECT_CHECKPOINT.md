@@ -3,6 +3,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~הקשחת קלט לפעולות bulk של מודעות — בקשות עם מזהי מודעות לא תקינים נדחות בשלמותן, בלי לעדכן מודעות תקינות שנשלחו באותה בקשה.~~
 - ~~בדיקת פרטיות פניות ושיוך פניות לצוות — בעל עסק רואה רק פניות לעסק שלו; משתמש מכירות רואה רק פניות ששויכו אליו; פעולות bulk בין עסקים נדחות ללא שינוי חלקי; משתמש מכירות אינו רשאי לעדכן בקבוצה או לייצא את כל הפניות.~~
 - ~~בדיקת בידוד בקשות bulk של מודעות — בקשה הכוללת מודעות משני עסקים נדחית בשלמותה, בלי שינוי חלקי במחיר או בסטטוס.~~
 - ~~הקשחת בדיקת Origin נגד CSRF — בדיקת מקור הבקשה הועברה לראש נתיב הטיפול, לפני כל פעולת שינוי; נוספו בדיקות ליצירה/קבלה/ביטול הזמנות, הסרת משתמש ועדכון פרופיל.~~
@@ -16,7 +17,7 @@
 4. **הכנה לפריסה וחיבור שירותים חיצוניים** — הגדרות production, משתני סביבה, ניטור, דוא"ל/התראות ושירותים חיצוניים נדרשים; הפעלה רק לאחר בדיקות.
 
 ## מצב מאומת אחרון
-- גרסת מוצר: **4.9.59**.
+- גרסת מוצר: **4.9.60**.
 - GitHub Actions #178: **208 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו.
 - גיבוי מאומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-177-e3909d9.
@@ -29,6 +30,11 @@
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-180-5c63fce.
 
 ---
+
+## v4.9.60 — strict bulk listing input validation
+- Bulk price and status endpoints reject the whole request if any listing ID is malformed.
+- Added HTTP regression coverage proving malformed mixed inputs cannot partially change price, price history or listing status.
+- Validation pending GitHub Actions.
 
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
