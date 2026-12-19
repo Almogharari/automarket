@@ -1,3 +1,11 @@
+## 2026-12-19 — Buyer acceptance journey coverage
+- Extended the existing end-to-end seller-to-buyer journey to verify that a signed-in buyer can save the published vehicle to favorites and retrieve it from the favorites list.
+- Verified the buyer can retrieve the inquiry they sent, alongside the existing seller inbox, tenant-isolation and seller notification assertions.
+- GitHub Actions run #173: `npm run validate` PASS — 207 tests passed, 0 failed, 0 skipped; backup ZIP, SHA-256 and clean restore passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-173-a3a1a61.
+
+---
+
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
 - Added an end-to-end regression proving Hebrew niqqud is normalized and partial-token matches do not trigger alerts.
