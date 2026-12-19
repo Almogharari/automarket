@@ -20,7 +20,9 @@
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-177-e3909d9.
 - הורחב כיסוי אבטחת ניהול הצוות: בידוד הזמנות וחברים בין עסקים, הרשאות sales, היררכיית admin ובעלים.
 - בדיקות iPhone/Safari אמיתיות, פריסה וייצור עדיין לא בוצעו.
-- תיקון Origin/CSRF החדש ממתין לאימות CI וגיבוי.
+- GitHub Actions #179: **210 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות אבטחת Origin, ממשק, רציפות וגרסת מוצר עברו.
+- גיבוי מאומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-179-74b9176.
 
 ---
 

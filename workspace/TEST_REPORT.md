@@ -2,7 +2,9 @@
 - Added cross-origin HTTP regression tests for team invitation creation/acceptance/revocation, team member removal and seller-profile updates.
 - The test asserts 403 responses and confirms database state is unchanged; same-origin and no-Origin compatibility are covered.
 - Moved the Origin guard ahead of all route handlers so early state-changing routes cannot bypass it.
-- GitHub Actions validation and backup pending; no production/browser claims.
+- GitHub Actions run #179: `npm run validate` PASS — 210 tests passed, 0 failed, 0 skipped. UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-179-74b9176.
+- Real-device iPhone Safari and production checks were not run.
 
 ---
 

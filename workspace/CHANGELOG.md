@@ -2,7 +2,8 @@
 - Moved the same-origin check to the start of request routing so every state-changing endpoint, including earlier team and seller-profile routes, is protected before its handler runs.
 - Added HTTP regression coverage for foreign-Origin attempts against team invitation creation/acceptance/revocation, member removal and seller-profile updates; asserted no state mutation occurs.
 - Preserved support for same-origin requests and requests without an Origin header.
-- Automated validation and backup pending GitHub Actions.
+- GitHub Actions run #179: `npm run validate` PASS — 210 tests passed, 0 failed, 0 skipped; backup ZIP, SHA-256, ZIP integrity and clean restore passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-179-74b9176.
 
 ---
 
