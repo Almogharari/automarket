@@ -1,3 +1,8 @@
+## Validation hardening — notification ownership isolation
+- Added regression coverage proving that another account cannot mark a user's notification as read, and anonymous users cannot mark notifications as read.
+- Verified GitHub Actions run #164: `npm run validate` passed; 207 tests passed, 0 failed, 0 skipped. Backup ZIP, SHA-256 and secondary artifact were published successfully.
+- Verified backup release: https://github.com/Almogharari/automarket/releases/tag/backup-164-757cc87.
+
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
 - Added an end-to-end regression proving Hebrew niqqud is normalized and partial-token matches do not trigger alerts.
