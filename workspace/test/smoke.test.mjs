@@ -1729,7 +1729,7 @@ test('v4.9.59 notification feed pagination is stable and isolated per account', 
     const foreignRead = await fetch(base + `/api/me/notifications/${firstPage.items[0].id}/read`, { method: 'POST', headers: { cookie: other.cookie } });
     assert.equal(foreignRead.status, 200);
     assert.deepEqual(await foreignRead.json(), { ok: true, updated: 0 });
-    const anonymousRead = await fetch(base + `/api/me/notifications/${firstPage.items[0].id}/read`, { method: 'POST });
+    const anonymousRead = await fetch(base + `/api/me/notifications/${firstPage.items[0].id}/read`, { method: 'POST' });
     assert.equal(anonymousRead.status, 401);
     const stillUnread = await fetch(base + '/api/me/notifications?limit=2', { headers: { cookie: owner.cookie } });
     assert.equal((await stillUnread.json()).unread, 5);
