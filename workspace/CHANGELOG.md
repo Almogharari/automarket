@@ -1,3 +1,11 @@
+## 2026-12-19 — CSRF Origin guard coverage
+- Moved the same-origin check to the start of request routing so every state-changing endpoint, including earlier team and seller-profile routes, is protected before its handler runs.
+- Added HTTP regression coverage for foreign-Origin attempts against team invitation creation/acceptance/revocation, member removal and seller-profile updates; asserted no state mutation occurs.
+- Preserved support for same-origin requests and requests without an Origin header.
+- Automated validation and backup pending GitHub Actions.
+
+---
+
 ## 2026-12-19 — Team management authorization regression coverage
 - Added HTTP-level authorization coverage for team invitation revocation and member removal.
 - Verified cross-business invitation/member isolation, sales-role denial, admin peer-admin restriction, self-removal denial, and owner authority to remove an admin.

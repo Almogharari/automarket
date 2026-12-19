@@ -1,3 +1,11 @@
+## CSRF Origin guard — 2026-12-19
+- Added cross-origin HTTP regression tests for team invitation creation/acceptance/revocation, team member removal and seller-profile updates.
+- The test asserts 403 responses and confirms database state is unchanged; same-origin and no-Origin compatibility are covered.
+- Moved the Origin guard ahead of all route handlers so early state-changing routes cannot bypass it.
+- GitHub Actions validation and backup pending; no production/browser claims.
+
+---
+
 ## Team management authorization hardening — 2026-12-19
 - Added an isolated HTTP integration test covering invitation revocation and team-member removal across two business tenants.
 - Assertions cover cross-tenant isolation, sales-role restrictions, admin-vs-admin hierarchy, self-removal denial, and owner removal authority.

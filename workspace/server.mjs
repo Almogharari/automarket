@@ -239,6 +239,7 @@ const server=http.createServer(async(req,res)=>{try{
  res.setHeader('referrer-policy','strict-origin-when-cross-origin');
  res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');
  const url=new URL(req.url,'http://localhost'),me=userFor(req);
+ if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
  if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.59',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
  if(req.method==='GET'&&url.pathname==='/api/me/team'){
   if(!me)return json(res,401,{error:'login_required'});const membership=teamOwnerForUser(me.id),ownerId=membership?.owner_id||me.id,role=membership?.role||'owner';if(role==='owner'&&sellerPlanFor(me.id).type!=='business')return json(res,403,{error:'business_plan_required'});
@@ -337,7 +338,6 @@ const server=http.createServer(async(req,res)=>{try{
   const vehicle={make:pick('tozeret_nm'),model:pick('kinuy_mishari','degem_nm'),model_code:pick('degem_cd'),year:Number(pick('shnat_yitzur'))||null,trim:pick('ramat_gimur'),vehicle_type:pick('sug_degem'),first_registration:pick('moed_aliya_lakvish'),last_test:pick('mivchan_acharon_dt'),color:pick('tzeva_rechev'),front_tire:pick('zmig_kidmi'),rear_tire:pick('zmig_ahori')};
   return json(res,200,{status:'record_found',vehicle,provenance:{source:'data.gov.il',publisher:'משרד התחבורה והבטיחות בדרכים',resource_id:resource,source_url:'https://data.gov.il/dataset/private-and-commercial-vehicles',retrieved_at:new Date().toISOString(),record_fields:'government_open_data',verified_against_source:true,personal_data_included:false,stored_by_automarket:false},disclaimer:'הנתונים משקפים את הרשומה במאגר הפתוח בעת השליפה בלבד. הם אינם כוללים מידע על תאונות, שעבודים, גניבה, בעלים פרטיים או מצב מכני, ואינם תחליף לבדיקה מקצועית. AutoMarket אינו שירות ממשלתי ואינו מוסמך מטעם משרד התחבורה.'});
  }
- if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
  if(req.method==='POST'&&url.pathname==='/api/auth/register'){
   if(limited(`reg:${req.socket.remoteAddress}`,5))return json(res,429,{error:'rate_limited'});
   const x=await body(req),name=String(x.name||'').trim(),email=String(x.email||'').trim().toLowerCase(),phone=String(x.phone||'').trim(),password=String(x.password||'');
