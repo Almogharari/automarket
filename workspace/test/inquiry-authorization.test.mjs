@@ -1,0 +1,119 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+
+let server, db, base, temp;
+const digest = value => createHash('sha256').update(value).digest('hex');
+
+before(async () => {
+  temp = await mkdtemp(join(tmpdir(), 'automarket-inquiry-auth-'));
+  process.env.NODE_ENV = 'test';
+  process.env.ADMIN_TOKEN = 'test-admin-token';
+  process.env.AUTOMARKET_DB = join(temp, 'test.sqlite');
+  process.env.AUTOMARKET_UPLOAD_DIR = join(temp, 'uploads');
+  const mod = await import('../server.mjs');
+  server = mod.server; db = mod.db;
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  if (server?.listening) await new Promise(resolve => server.close(resolve));
+  if (temp) await rm(temp, { recursive: true, force: true });
+});
+
+function createUser(id, name) {
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+    .run(id, name, `${id}@example.test`, '0501234567', 'test-only', now, 'business', 'basic');
+  const token = randomBytes(32).toString('base64url');
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(digest(token), id, new Date(Date.now() + 86400000).toISOString(), now);
+  return { id, headers: { cookie: `am_session=${token}`, 'content-type': 'application/json' } };
+}
+
+function createListing(id, sellerId) {
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .run(id, 'Toyota', 'Corolla', 2022, 99000, 24000, 1, 'חיפה', 'רכב שמור', '0501234567', 'published', now, sellerId);
+}
+
+function createInquiry(id, listingId) {
+  db.prepare('INSERT INTO inquiries(id,listing_id,name,phone,message,created_at) VALUES(?,?,?,?,?,?)')
+    .run(id, listingId, 'Buyer', '0507654321', 'Interested in the vehicle', new Date().toISOString());
+}
+
+test('seller inquiry APIs enforce tenant boundaries, assignment visibility and atomic bulk updates', async () => {
+  const ownerA = createUser(randomUUID(), 'Business A');
+  const ownerB = createUser(randomUUID(), 'Business B');
+  const adminA = createUser(randomUUID(), 'Business A Admin');
+  const salesA = createUser(randomUUID(), 'Business A Sales');
+  const now = new Date().toISOString();
+  const listingA = randomUUID(), listingB = randomUUID();
+  const inquiryA = randomUUID(), inquiryB = randomUUID();
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerA.id, adminA.id, 'admin', now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerA.id, salesA.id, 'sales', now);
+  createListing(listingA, ownerA.id);
+  createListing(listingB, ownerB.id);
+  createInquiry(inquiryA, listingA);
+  createInquiry(inquiryB, listingB);
+  try {
+    let response = await fetch(base + '/api/me/inquiries', { headers: ownerA.headers });
+    assert.equal(response.status, 200);
+    let items = (await response.json()).items;
+    assert.ok(items.some(item => item.id === inquiryA));
+    assert.ok(!items.some(item => item.id === inquiryB));
+
+    response = await fetch(base + '/api/me/inquiries', { headers: salesA.headers });
+    assert.equal(response.status, 200);
+    items = (await response.json()).items;
+    assert.equal(items.length, 0, 'sales member sees only assigned inquiries');
+
+    db.prepare('INSERT INTO inquiry_assignments(inquiry_id,owner_id,assignee_id,assigned_by,assigned_at) VALUES(?,?,?,?,?)')
+      .run(inquiryA, ownerA.id, salesA.id, ownerA.id, now);
+    response = await fetch(base + '/api/me/inquiries', { headers: salesA.headers });
+    assert.equal(response.status, 200);
+    items = (await response.json()).items;
+    assert.deepEqual(items.map(item => item.id), [inquiryA]);
+
+    response = await fetch(base + '/api/me/inquiries/bulk-assign', {
+      method: 'POST', headers: adminA.headers,
+      body: JSON.stringify({ ids: [inquiryA, inquiryB], assignee_id: salesA.id })
+    });
+    assert.equal(response.status, 404, 'mixed-tenant bulk assignment is rejected');
+    assert.equal(db.prepare('SELECT assignee_id FROM inquiry_assignments WHERE inquiry_id=?').get(inquiryA).assignee_id, salesA.id,
+      'rejected assignment does not change the owned inquiry');
+    assert.equal(db.prepare('SELECT 1 FROM inquiry_assignments WHERE inquiry_id=?').get(inquiryB), undefined);
+
+    response = await fetch(base + '/api/me/inquiries/bulk-update', {
+      method: 'POST', headers: adminA.headers,
+      body: JSON.stringify({ ids: [inquiryA, inquiryB], status: 'closed', priority: 'high' })
+    });
+    assert.equal(response.status, 404, 'mixed-tenant bulk update is rejected');
+    const owned = db.prepare('SELECT seller_status,seller_priority FROM inquiries WHERE id=?').get(inquiryA);
+    assert.equal(owned.seller_status, 'new');
+    assert.equal(owned.seller_priority, 'normal');
+    const foreign = db.prepare('SELECT seller_status,seller_priority FROM inquiries WHERE id=?').get(inquiryB);
+    assert.equal(foreign.seller_status, 'new');
+    assert.equal(foreign.seller_priority, 'normal');
+
+    response = await fetch(base + '/api/me/inquiries/bulk-update', {
+      method: 'POST', headers: salesA.headers,
+      body: JSON.stringify({ ids: [inquiryA], status: 'closed' })
+    });
+    assert.equal(response.status, 403, 'sales role cannot bulk update inquiries');
+
+    response = await fetch(base + '/api/me/inquiries/export', { headers: salesA.headers });
+    assert.equal(response.status, 403, 'sales role cannot export the full business inquiry list');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listingA, listingB);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id IN (?,?)').run(ownerA.id, adminA.id, salesA.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?)').run(ownerA.id, ownerB.id, adminA.id, salesA.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(ownerA.id, ownerB.id, adminA.id, salesA.id);
+  }
+});

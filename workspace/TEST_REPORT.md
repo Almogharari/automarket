@@ -1,5 +1,11 @@
 # AutoMarket — Test Report
 
+## 2026-12-19 — seller inquiry authorization and tenant isolation
+- Added an HTTP integration test covering owner inquiry visibility, assigned-only sales visibility, cross-business bulk assignment/update rejection, no partial mutation, and sales-role restrictions.
+- Validation pending GitHub Actions.
+
+# AutoMarket — Test Report
+
 ## 2026-12-19 — mixed-tenant bulk listing atomicity
 - Added an HTTP integration test for mixed-owner bulk price and bulk status requests.
 - Verifies 404 rejection, no partial update to the owned listing, no price-history write, and no mutation to the foreign listing.

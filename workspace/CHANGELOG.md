@@ -1,5 +1,12 @@
 # AutoMarket — Change Log
 
+## 2026-12-19 — seller inquiry access and tenant isolation coverage
+- Added HTTP regression coverage for business-scoped inquiry reads, sales-member assigned-only visibility, mixed-tenant bulk assignment and bulk status/priority updates, and sales-role restrictions on bulk updates and full inquiry export.
+- Confirms mixed-tenant requests are rejected without changing the business-owned inquiry or creating a foreign assignment.
+- No product behavior or package version changed.
+
+# AutoMarket — Change Log
+
 ## 2026-12-19 — atomic bulk listing authorization regression
 - Added HTTP integration coverage for mixed-tenant bulk price and bulk status requests.
 - The test verifies that including even one listing from another business rejects the entire request and leaves the current business listing, price history and foreign listing unchanged.
