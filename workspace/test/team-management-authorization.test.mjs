@@ -1,0 +1,105 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+
+let server, db, base, temp;
+const digest = value => createHash('sha256').update(value).digest('hex');
+
+before(async () => {
+  temp = await mkdtemp(join(tmpdir(), 'automarket-team-auth-'));
+  process.env.NODE_ENV = 'test';
+  process.env.ADMIN_TOKEN = 'test-admin-token';
+  process.env.AUTOMARKET_DB = join(temp, 'test.sqlite');
+  process.env.AUTOMARKET_UPLOAD_DIR = join(temp, 'uploads');
+  const mod = await import('../server.mjs');
+  server = mod.server; db = mod.db;
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  if (server?.listening) await new Promise(resolve => server.close(resolve));
+  if (temp) await rm(temp, { recursive: true, force: true });
+});
+
+function createUser(id, role = 'owner') {
+  const now = new Date().toISOString();
+  const email = `${id}@example.test`;
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+    .run(id, id, email, '0501234567', 'test-only', now, 'business', 'basic');
+  const token = randomBytes(32).toString('base64url');
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(digest(token), id, new Date(Date.now() + 86400000).toISOString(), now);
+  return { id, email, role, headers: { cookie: `am_session=${token}`, 'content-type': 'application/json' } };
+}
+
+test('team management enforces tenant boundaries and owner/admin role hierarchy', async () => {
+  const ownerA = createUser(randomUUID());
+  const ownerB = createUser(randomUUID());
+  const adminA = createUser(randomUUID(), 'admin');
+  const peerAdminA = createUser(randomUUID(), 'admin');
+  const salesA = createUser(randomUUID(), 'sales');
+  const salesB = createUser(randomUUID(), 'sales');
+  const now = new Date().toISOString();
+  const inviteA = randomUUID(), inviteB = randomUUID();
+  const inviteHashA = randomBytes(32).toString('hex'), inviteHashB = randomBytes(32).toString('hex');
+
+  for (const [member, owner, role] of [[adminA, ownerA, 'admin'], [peerAdminA, ownerA, 'admin'], [salesA, ownerA, 'sales'], [salesB, ownerB, 'sales']]) {
+    db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+      .run(owner.id, member.id, role, now);
+  }
+  const addInvite = db.prepare('INSERT INTO seller_team_invites(id,owner_id,email,role,token_hash,expires_at,created_at) VALUES(?,?,?,?,?,?,?)');
+  addInvite.run(inviteA, ownerA.id, `pending-a-${ownerA.id}@example.test`, 'sales', inviteHashA, new Date(Date.now() + 86400000).toISOString(), now);
+  addInvite.run(inviteB, ownerB.id, `pending-b-${ownerB.id}@example.test`, 'sales', inviteHashB, new Date(Date.now() + 86400000).toISOString(), now);
+
+  const ids = [ownerA.id, ownerB.id, adminA.id, peerAdminA.id, salesA.id, salesB.id];
+  try {
+    // An admin cannot revoke an invitation belonging to another business.
+    let response = await fetch(`${base}/api/me/team/invites/${inviteB}`, { method: 'DELETE', headers: adminA.headers });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).revoked, 0);
+    assert.equal(db.prepare('SELECT revoked_at FROM seller_team_invites WHERE id=?').get(inviteB).revoked_at, null);
+
+    // An authorized admin may revoke an invitation within their own business.
+    response = await fetch(`${base}/api/me/team/invites/${inviteA}`, { method: 'DELETE', headers: adminA.headers });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).revoked, 1);
+
+    // Sales users cannot invite or revoke team invitations.
+    response = await fetch(`${base}/api/me/team/invites`, {
+      method: 'POST', headers: salesA.headers,
+      body: JSON.stringify({ email: `new-${salesA.id}@example.test`, role: 'sales' })
+    });
+    assert.equal(response.status, 403);
+    response = await fetch(`${base}/api/me/team/invites/${inviteB}`, { method: 'DELETE', headers: salesA.headers });
+    assert.equal(response.status, 403);
+    
+    // An admin cannot remove a peer admin, while an owner can.
+    response = await fetch(`${base}/api/me/team/members/${peerAdminA.id}`, { method: 'DELETE', headers: adminA.headers });
+    assert.equal(response.status, 403);
+    assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerA.id, peerAdminA.id) !== undefined, true);
+
+    // A member cannot remove itself, and a different business cannot remove this tenant's member.
+    response = await fetch(`${base}/api/me/team/members/${adminA.id}`, { method: 'DELETE', headers: adminA.headers });
+    assert.equal(response.status, 400);
+    response = await fetch(`${base}/api/me/team/members/${salesA.id}`, { method: 'DELETE', headers: ownerB.headers });
+    assert.equal(response.status, 404);
+    assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerA.id, salesA.id) !== undefined, true);
+
+    response = await fetch(`${base}/api/me/team/members/${peerAdminA.id}`, { method: 'DELETE', headers: ownerA.headers });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).removed, true);
+    assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerA.id, peerAdminA.id), undefined);
+  } finally {
+    db.prepare('DELETE FROM seller_team_invites WHERE id IN (?,?)').run(inviteA, inviteB);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id IN (?,?) OR user_id IN (?,?,?,?)')
+      .run(ownerA.id, ownerB.id, adminA.id, peerAdminA.id, salesA.id, salesB.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?,?,?)').run(...ids);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?,?,?)').run(...ids);
+  }
+});

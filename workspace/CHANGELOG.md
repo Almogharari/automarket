@@ -1,3 +1,10 @@
+## 2026-12-19 — Team management authorization regression coverage
+- Added HTTP-level authorization coverage for team invitation revocation and member removal.
+- Verified cross-business invitation/member isolation, sales-role denial, admin peer-admin restriction, self-removal denial, and owner authority to remove an admin.
+- No product authorization behavior was changed; the new tests lock down the existing role and tenant boundaries.
+
+---
+
 ## 2026-12-19 — Buyer acceptance journey coverage
 - Extended the existing end-to-end seller-to-buyer journey to verify that a signed-in buyer can save the published vehicle to favorites and retrieve it from the favorites list.
 - Verified the buyer can retrieve the inquiry they sent, alongside the existing seller inbox, tenant-isolation and seller notification assertions.

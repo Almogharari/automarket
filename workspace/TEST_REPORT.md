@@ -1,3 +1,10 @@
+## Team management authorization hardening — 2026-12-19
+- Added an isolated HTTP integration test covering invitation revocation and team-member removal across two business tenants.
+- Assertions cover cross-tenant isolation, sales-role restrictions, admin-vs-admin hierarchy, self-removal denial, and owner removal authority.
+- Automated validation and backup are pending the GitHub Actions run for this commit. No real-device or production checks are implied.
+
+---
+
 ## Validation hardening — notification ownership isolation
 - Added HTTP regression assertions for cross-account notification read attempts, anonymous read attempts and preservation of the owner's unread count.
 - GitHub Actions run #164: `npm run validate` PASS — 207 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
