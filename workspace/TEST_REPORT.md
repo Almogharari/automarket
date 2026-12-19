@@ -188,3 +188,11 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 ## v4.9.57 — current-source CI revalidation
 - Revalidation triggered after aligning the package version with the server/API and adding the matching preview artifact.
 - Final validation and backup outcome are recorded by this workflow run.
+
+
+## 2026-12-19 — Buyer acceptance journey extension
+- Extended the v4.9.45 HTTP end-to-end journey with buyer favorites creation/list retrieval and buyer sent-inquiry retrieval after submitting an inquiry.
+- Existing journey assertions still cover seller listing submission, admin publication, public search/detail, seller inbox, cross-tenant isolation, anonymous inbox denial and seller notification.
+- `npm run validate`: PASS — 207 passed, 0 failed, 0 skipped.
+- GitHub Actions run #173 completed successfully; backup ZIP, SHA-256, clean restore and secondary artifact verified.
+- Physical iPhone Safari and interactive browser acceptance remain unverified.
