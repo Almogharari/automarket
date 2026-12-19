@@ -1,3 +1,10 @@
+## Validation hardening — notification ownership isolation
+- Added HTTP regression assertions for cross-account notification read attempts, anonymous read attempts and preservation of the owner's unread count.
+- GitHub Actions run #164: `npm run validate` PASS — 207 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS. Release: https://github.com/Almogharari/automarket/releases/tag/backup-164-757cc87.
+
+---
+
 ## AutoMarket v4.9.59 — saved-search alert accuracy
 - Corrected new-listing notifications to apply the same normalized all-token text matching as public search.
 - Added an end-to-end test for Hebrew niqqud and rejection of partial query matches.
