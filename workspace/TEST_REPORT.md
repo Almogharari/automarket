@@ -2,7 +2,9 @@
 
 ## 2026-12-19 — seller inquiry authorization and tenant isolation
 - Added an HTTP integration test covering owner inquiry visibility, assigned-only sales visibility, cross-business bulk assignment/update rejection, no partial mutation, and sales-role restrictions.
-- Validation pending GitHub Actions.
+- GitHub Actions run #183: `npm run validate` PASS — **212 tests passed, 0 failed, 0 skipped**. UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-183-8dddbbc.
 
 # AutoMarket — Test Report
 
