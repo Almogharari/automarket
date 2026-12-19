@@ -1587,12 +1587,25 @@ test('v4.9.45 complete buyer-to-seller marketplace journey stays tenant-isolated
     assert.equal(detail.status, 200);
     assert.equal((await detail.json()).item.id, listingId);
 
+    const favorite = await fetch(base + '/api/me/favorites', {
+      method: 'POST', headers: { cookie: buyer.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ listing_id: listingId })
+    });
+    assert.equal(favorite.status, 201);
+    const favorites = await fetch(base + '/api/me/favorites', { headers: { cookie: buyer.cookie } });
+    assert.equal(favorites.status, 200);
+    assert.ok((await favorites.json()).items.some(item => item.listing_id === listingId));
+
     const inquiry = await fetch(base + '/api/inquiries', {
       method: 'POST', headers: { cookie: buyer.cookie, 'content-type': 'application/json' },
       body: JSON.stringify({ listing_id: listingId, message: 'אפשר לתאם בדיקה ולקבל פרטים נוספים?' })
     });
     assert.equal(inquiry.status, 201);
     const inquiryId = (await inquiry.json()).id;
+
+    const buyerSent = await fetch(base + '/api/me/sent-inquiries', { headers: { cookie: buyer.cookie } });
+    assert.equal(buyerSent.status, 200);
+    assert.ok((await buyerSent.json()).items.some(item => item.id === inquiryId && item.listing_id === listingId));
 
     const sellerInbox = await fetch(base + '/api/me/inquiries', { headers: { cookie: seller.cookie } });
     assert.equal(sellerInbox.status, 200);
