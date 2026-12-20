@@ -1,3 +1,8 @@
+## 2026-12-20 — listing view analytics tenant integrity
+- Added a team-member HTTP regression for own-business listing views.
+- Team member visit returns 404 and does not write an analytics row; public visitor deduplication remains covered.
+- Validation pending GitHub Actions; no test count or backup is claimed yet.
+
 ## 2026-12-20 — mobile layout readiness safeguards
 - Added a static test for the mobile viewport, RTL document direction, narrow-screen CSS breakpoint, safe-area insets, touch-action and reduced-motion safeguards.
 - GitHub Actions #207: `npm run validate` PASS — **215 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
