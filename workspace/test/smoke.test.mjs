@@ -56,7 +56,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.60');
+  assert.equal((await health.json()).version, '4.9.61');
 });
 
 
@@ -124,7 +124,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.60/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.61/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
@@ -218,7 +218,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.60');
+  assert.equal((await r.json()).version, '4.9.61');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -226,7 +226,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.60');
+  assert.equal(packageJson.version, '4.9.61');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
@@ -1148,7 +1148,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.60/);});
+test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.61/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{
@@ -1684,7 +1684,7 @@ test('v4.9.46 concurrent private listing submissions cannot exceed the five-list
   }
 });
 
-test('v4.9.60 notification feed pagination is stable and isolated per account', async () => {
+test('v4.9.61 notification feed pagination is stable and isolated per account', async () => {
   const now = new Date().toISOString();
   const makeAccount = (label) => {
     const id = randomUUID(), token = randomBytes(32).toString('base64url');

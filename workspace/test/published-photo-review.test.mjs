@@ -74,6 +74,51 @@ test('changing or removing photos on a published listing atomically returns it t
 });
 
 
+
+test('photo upload rechecks listing status after receiving the body before writing the image', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(userId, 'Concurrent Photo Seller', `concurrent-photo-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(tokenHash, userId, new Date(Date.now() + 86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
+    .run(listingId, 'Mazda', '3', 2022, 88000, 30000, 1, 'חיפה', 'מודעה בבדיקה', '0501234567', now, userId);
+  let statusChangedDuringUpload = false;
+  const path = `/api/me/listings/${listingId}/images`;
+  const publishOnBodyEnd = req => {
+    if (req.method === 'POST' && req.url === path) {
+      req.once('end', () => {
+        db.prepare("UPDATE listings SET status='published' WHERE id=?").run(listingId);
+        statusChangedDuringUpload = true;
+      });
+    }
+  };
+  server.once('request', publishOnBodyEnd);
+  const png = Buffer.alloc(128); Buffer.from([137,80,78,71,13,10,26,10]).copy(png);
+  try {
+    const uploaded = await fetch(base + path, {
+      method: 'POST',
+      headers: { cookie: `am_session=${token}`, 'content-type': 'application/octet-stream' },
+      body: png
+    });
+    assert.equal(statusChangedDuringUpload, true, 'the listing was published after the upload route began reading its body');
+    assert.equal(uploaded.status, 201);
+    const result = await uploaded.json();
+    assert.equal(result.status, 'pending_review');
+    assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(listingId).status, 'pending_review',
+      'a photo added during concurrent publication must return the listing to review');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_images WHERE listing_id=?').get(listingId).n, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listing_review_history WHERE listing_id=? AND decision='resubmitted'").get(listingId).n, 1);
+  } finally {
+    server.removeListener('request', publishOnBodyEnd);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
 test('unpublished listing photos are private to the seller account until publication', async () => {
   const ownerId = randomUUID(), outsiderId = randomUUID(), listingId = randomUUID(), imageId = randomUUID();
   const now = new Date().toISOString();

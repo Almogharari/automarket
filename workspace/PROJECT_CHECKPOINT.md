@@ -3,6 +3,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~הקשחת מרוץ העלאת תמונות מול פרסום מודעה — סטטוס המודעה נבדק מחדש בתוך הטרנזקציה לאחר קבלת הקובץ; תמונה שנוספה במקביל לפרסום מחזירה את המודעה לבדיקה.~~
 - ~~הקשחת קלט לפעולות bulk של מודעות — בקשות עם מזהי מודעות לא תקינים נדחות בשלמותן, בלי לעדכן מודעות תקינות שנשלחו באותה בקשה.~~
 - ~~בדיקת פרטיות פניות ושיוך פניות לצוות — בעל עסק רואה רק פניות לעסק שלו; משתמש מכירות רואה רק פניות ששויכו אליו; פעולות bulk בין עסקים נדחות ללא שינוי חלקי; משתמש מכירות אינו רשאי לעדכן בקבוצה או לייצא את כל הפניות.~~
 - ~~בדיקת בידוד בקשות bulk של מודעות — בקשה הכוללת מודעות משני עסקים נדחית בשלמותה, בלי שינוי חלקי במחיר או בסטטוס.~~
@@ -32,6 +33,12 @@
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-180-5c63fce.
 
 ---
+
+## v4.9.61 — photo upload publication-race hardening
+- Revalidate listing ownership and deletion state inside the upload transaction after the request body is received.
+- Use the current transactional status so concurrent publication cannot leave a newly uploaded photo unreviewed on a published listing.
+- Added HTTP regression coverage for publication during photo upload.
+- Validation pending GitHub Actions.
 
 ## v4.9.60 — strict bulk listing input validation
 - Bulk price and status endpoints reject the whole request if any listing ID is malformed.

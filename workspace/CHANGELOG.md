@@ -1,5 +1,12 @@
 # AutoMarket — Change Log
 
+## 2026-12-20 — photo upload publication-race hardening
+- Recheck listing ownership and deletion state inside the upload transaction after the request body has been received.
+- Use the transactionally current listing status so a photo uploaded while a listing is being published returns it to review instead of leaving the new photo publicly published without review.
+- Added an HTTP regression that changes a pending listing to published while the upload body is being read.
+- Product version advanced to 4.9.61.
+
+
 ## 2026-12-19 — strict bulk listing input validation
 - Bulk price and status endpoints reject malformed listing IDs instead of silently filtering invalid values and applying a partial request.
 - Added HTTP regression assertions proving malformed requests leave listing price, price history and status unchanged.

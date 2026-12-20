@@ -1,5 +1,11 @@
 # AutoMarket — Test Report
 
+## 2026-12-20 — photo upload publication-race regression
+- Added a concurrent HTTP regression that publishes a listing while its photo upload body is being received.
+- The upload transaction rechecks the listing status and returns the listing to pending review, preventing an unreviewed new image from remaining on a published listing.
+- Validation pending GitHub Actions.
+
+
 ## 2026-12-19 — malformed bulk listing input rejection
 - Added HTTP regression coverage for invalid ID types in bulk price and bulk status requests.
 - The server rejects the entire request with 400; valid listing records and price history remain unchanged.
