@@ -5,6 +5,10 @@
 - Use the transactionally current listing status so a photo uploaded while a listing is being published returns it to review instead of leaving the new photo publicly published without review.
 - Added an HTTP regression that changes a pending listing to published while the upload body is being read.
 - Product version advanced to 4.9.61.
+- GitHub Actions run #193: `npm run validate` PASS — 213 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-193-1218b2d.
+- SHA-256: `b4862cd12c2f9e7fd953ae500ee0afef9390ef7ef347d83f7028b2b1fd4251a9`.
 
 
 ## 2026-12-19 — strict bulk listing input validation

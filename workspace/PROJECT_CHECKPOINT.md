@@ -18,6 +18,10 @@
 4. **הכנה לפריסה וחיבור שירותים חיצוניים** — הגדרות production, משתני סביבה, ניטור, דוא"ל/התראות ושירותים חיצוניים נדרשים; הפעלה רק לאחר בדיקות.
 
 ## מצב מאומת אחרון
+- גרסת מוצר: **4.9.61**.
+- GitHub Actions #193: **213 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק ורציפות עברו.
+- גיבוי #193 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-193-1218b2d.
 - גרסת מוצר: **4.9.60**.
 - GitHub Actions #178: **208 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו.
 - גיבוי מאומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
@@ -38,7 +42,9 @@
 - Revalidate listing ownership and deletion state inside the upload transaction after the request body is received.
 - Use the current transactional status so concurrent publication cannot leave a newly uploaded photo unreviewed on a published listing.
 - Added HTTP regression coverage for publication during photo upload.
-- Validation pending GitHub Actions.
+- Validation: PASS — GitHub Actions #193, 213 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- Backup: ZIP integrity, SHA-256 and clean restore verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-193-1218b2d.
+- SHA-256: `b4862cd12c2f9e7fd953ae500ee0afef9390ef7ef347d83f7028b2b1fd4251a9`.
 
 ## v4.9.60 — strict bulk listing input validation
 - Bulk price and status endpoints reject the whole request if any listing ID is malformed.

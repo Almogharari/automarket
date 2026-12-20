@@ -3,7 +3,10 @@
 ## 2026-12-20 — photo upload publication-race regression
 - Added a concurrent HTTP regression that publishes a listing while its photo upload body is being received.
 - The upload transaction rechecks the listing status and returns the listing to pending review, preventing an unreviewed new image from remaining on a published listing.
-- Validation pending GitHub Actions.
+- GitHub Actions run #193: `npm run validate` PASS — **213 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-193-1218b2d.
+- SHA-256: `b4862cd12c2f9e7fd953ae500ee0afef9390ef7ef347d83f7028b2b1fd4251a9`.
 
 
 ## 2026-12-19 — malformed bulk listing input rejection
