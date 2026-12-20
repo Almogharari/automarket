@@ -1,3 +1,7 @@
+## 2026-12-20 — photo upload abuse throttling
+- Added an HTTP regression for the 30-attempt per-business/IP upload limit. The first valid upload succeeds, duplicate uploads remain rejected, and the next attempt is throttled with 429 without creating extra image records.
+- Validation status: pending GitHub Actions; no test count or backup is claimed yet.
+
 # AutoMarket — Test Report
 
 ## 2026-12-20 — photo upload publication-race regression

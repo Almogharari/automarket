@@ -1,3 +1,8 @@
+## 2026-12-20 — photo upload rate limiting
+- Added a per-business and per-IP limit of 30 photo upload attempts per 15-minute window before reading the upload body.
+- Added HTTP regression coverage proving the 31st attempt is rejected with 429 and does not create additional image records.
+- Product version advanced to 4.9.62; validation pending GitHub Actions.
+
 # AutoMarket — Change Log
 
 ## 2026-12-20 — photo upload publication-race hardening

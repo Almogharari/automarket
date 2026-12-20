@@ -206,3 +206,28 @@ test('bulk listing mutations are atomic when a request mixes listings from diffe
     db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(ownerA, ownerB, adminId);
   }
 });
+
+
+test('photo uploads are rate-limited per business without changing stored images on rejection', async () => {
+  const ownerId = randomUUID(), listingId = randomUUID();
+  const owner = createUser(ownerId, 'Upload Rate Limit Owner', 'business', 'basic');
+  createListing(listingId, ownerId, 'published');
+  try {
+    let last;
+    for (let attempt = 1; attempt <= 31; attempt++) {
+      last = await fetch(`${base}/api/me/listings/${listingId}/images`, {
+        method: 'POST',
+        headers: { cookie: owner.headers.cookie, 'content-type': 'application/octet-stream' },
+        body: pngBytes()
+      });
+      if (attempt === 1) assert.equal(last.status, 201);
+      if (attempt > 1 && attempt <= 30) assert.equal(last.status, 409, 'duplicate uploads remain rejected before the rate limit is reached');
+    }
+    assert.equal(last.status, 429, 'the 31st upload attempt within the window is throttled');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_images WHERE listing_id=?').get(listingId).n, 1);
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(ownerId);
+    db.prepare('DELETE FROM users WHERE id=?').run(ownerId);
+  }
+});
