@@ -1,3 +1,10 @@
+## 2026-12-20 — mobile layout readiness regression
+- Added static regression coverage for viewport scaling, Hebrew RTL, narrow-screen breakpoint, iPhone safe-area insets, touch interaction and reduced-motion behavior.
+- GitHub Actions #207: `npm run validate` PASS — 215 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- Backup and clean restore verified: https://github.com/Almogharari/automarket/releases/tag/backup-207-e058cd0.
+- SHA-256: `8f1588e6b4a3a461be3ad24e76ce5a0c0ee0f41b5853703d95409444d6cae7d1`.
+- Real iPhone/Safari device testing remains open.
+
 ## 2026-12-20 — restrict plan management to business owners
 - Team members (admin and sales) can no longer read plan/seat data or create/read plan-upgrade requests for their separate member accounts.
 - Added HTTP regression coverage proving both roles receive 403 and cannot create plan requests; the business owner retains plan access.

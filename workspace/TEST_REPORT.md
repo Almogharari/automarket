@@ -1,3 +1,11 @@
+## 2026-12-20 — mobile layout readiness safeguards
+- Added a static test for the mobile viewport, RTL document direction, narrow-screen CSS breakpoint, safe-area insets, touch-action and reduced-motion safeguards.
+- GitHub Actions #207: `npm run validate` PASS — **215 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- Backup ZIP, SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-207-e058cd0.
+- SHA-256: `8f1588e6b4a3a461be3ad24e76ce5a0c0ee0f41b5853703d95409444d6cae7d1`.
+- These static checks do not replace testing on a physical iPhone/Safari device.
+
 ## 2026-12-20 — team plan-management authorization
 - Added API checks for admin and sales team accounts across GET /api/me/plan, GET /api/me/plan-request and POST /api/me/plan-request.
 - Team accounts receive 403 and no plan request is written; business owner plan access remains available.
