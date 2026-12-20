@@ -1,7 +1,10 @@
 ## 2026-12-20 — listing view analytics tenant integrity
 - Added a team-member HTTP regression for own-business listing views.
 - Team member visit returns 404 and does not write an analytics row; public visitor deduplication remains covered.
-- Validation pending GitHub Actions; no test count or backup is claimed yet.
+- GitHub Actions #210: `npm run validate` PASS — **215 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-210-aab585f.
+- SHA-256: `f7a66e96f0933b3d217cb23ad8550584aaa95a86fc856de989b6fe7722443666`.
 
 ## 2026-12-20 — mobile layout readiness safeguards
 - Added a static test for the mobile viewport, RTL document direction, narrow-screen CSS breakpoint, safe-area insets, touch-action and reduced-motion safeguards.

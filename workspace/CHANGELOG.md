@@ -1,7 +1,11 @@
 ## 2026-12-20 — exclude business team visits from listing analytics
 - Listing view tracking now resolves the viewer's business owner ID, so owner/admin/sales team members cannot inflate external view counts on their own business listings.
 - Added HTTP regression coverage proving a sales member's visit is rejected and does not create a view row.
-- Product version advanced to 4.9.65; validation pending GitHub Actions.
+- Product version advanced to 4.9.65.
+- GitHub Actions #210: `npm run validate` PASS — 215 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-210-aab585f.
+- SHA-256: `f7a66e96f0933b3d217cb23ad8550584aaa95a86fc856de989b6fe7722443666`.
 
 ## 2026-12-20 — mobile layout readiness regression
 - Added static regression coverage for viewport scaling, Hebrew RTL, narrow-screen breakpoint, iPhone safe-area insets, touch interaction and reduced-motion behavior.
