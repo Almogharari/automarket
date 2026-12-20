@@ -403,3 +403,14 @@ test('buyers can save the current search directly from the search controls and n
   assert.match(html, /onclick="saveCurrentSearch\(\)">שמירת החיפוש וקבלת התראות/);
   assert.match(html, /כדי לשמור חיפוש ולקבל התראות, התחבר לחשבון/);
 });
+
+
+test('mobile layout includes viewport, RTL, safe-area, touch and reduced-motion safeguards', () => {
+  assert.match(html, /<html lang="he" dir="rtl">/);
+  assert.match(html, /<meta name="viewport" content="width=device-width,initial-scale=1">/);
+  assert.match(html, /@media\(max-width:640px\)/);
+  assert.match(html, /env\(safe-area-inset-bottom\)/);
+  assert.match(html, /touch-action:manipulation/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
+  assert.match(html, /100dvh/);
+});
