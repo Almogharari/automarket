@@ -1,6 +1,9 @@
 ## 2026-12-20 — team API data minimization
 - Added HTTP checks proving sales users only receive their own basic membership record and no team seat/invitation details; owners retain member list and seat data without employee metrics.
-- Validation status: pending GitHub Actions.
+- GitHub Actions #200: `npm run validate` PASS — **214 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-200-87dd833.
+- SHA-256: `f3cc91b256154c613fce48c11ef05a0a4372bf93fa684b1f670087b13d501cc3`.
 
 ## 2026-12-20 — photo upload abuse throttling
 - Added an HTTP regression for the 30-attempt per-business/IP upload limit. The first valid upload succeeds, duplicate uploads remain rejected, and the next attempt is throttled with 429 without creating extra image records.

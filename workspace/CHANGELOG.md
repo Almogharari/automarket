@@ -2,7 +2,11 @@
 - Removed employee performance metrics and assigned-count aggregates from the team API because the UI does not use them and they exceed the simple account-user permissions model.
 - Sales members now receive only their own basic membership record; seat administration data and pending invites remain limited to owners/admins.
 - Added HTTP regression coverage for owner and sales responses.
-- Product version advanced to 4.9.63; validation pending GitHub Actions.
+- Product version advanced to 4.9.63.
+- GitHub Actions #200: `npm run validate` PASS — 214 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-200-87dd833.
+- SHA-256: `f3cc91b256154c613fce48c11ef05a0a4372bf93fa684b1f670087b13d501cc3`.
 
 ## 2026-12-20 — photo upload rate limiting
 - Added a per-business and per-IP limit of 30 photo upload attempts per 15-minute window before reading the upload body.
