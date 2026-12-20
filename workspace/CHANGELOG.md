@@ -1,3 +1,9 @@
+## 2026-12-20 — prevent team members being converted into business owners
+- Admin package assignment and plan-request approval now reject business conversion while the account belongs to another business team.
+- Rejection is atomic: the member remains in the original team, account type is unchanged, and an upgrade request stays pending for an admin to resolve after team membership is removed.
+- Added HTTP regression coverage for both admin conversion paths.
+- Product version advanced to 4.9.67; GitHub Actions validation pending.
+
 ## 2026-12-20 — prevent business owners joining another business team
 - A business owner account can no longer accept a team invitation for a different business, preventing its own business listings and permissions from being remapped to another tenant.
 - Added HTTP regression coverage proving the invitation remains unused and no membership is created.

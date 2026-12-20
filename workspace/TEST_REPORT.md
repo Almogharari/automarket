@@ -1,3 +1,10 @@
+# AutoMarket — Test Report
+
+## 2026-12-20 — business conversion and team membership isolation
+- Added HTTP regression coverage proving both direct admin package assignment and plan-request approval reject conversion of an existing team member into a business owner.
+- Rejected operations leave membership, account type and pending request state unchanged.
+- Product version 4.9.67; GitHub Actions validation pending.
+
 ## 2026-12-20 — business owner team invitation isolation
 - Added a regression proving a business owner cannot accept another business's team invite.
 - The API returns 409, leaves the invitation unaccepted and creates no membership; normal private-user invitation acceptance remains covered.

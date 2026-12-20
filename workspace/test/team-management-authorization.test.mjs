@@ -140,3 +140,42 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
     db.prepare('DELETE FROM users WHERE id IN (?,?,?,?,?,?)').run(...ids);
   }
 });
+
+
+test('admin cannot convert an existing team member into a business owner', async () => {
+  const owner = createUser(randomUUID());
+  const member = createUser(randomUUID());
+  const now = new Date().toISOString();
+  const requestId = randomUUID();
+  db.prepare("UPDATE users SET seller_type='private',business_plan='' WHERE id=?").run(member.id);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+    .run(owner.id, member.id, 'sales', now);
+  db.prepare("INSERT INTO seller_plan_requests(id,user_id,requested_plan,status,created_at) VALUES(?,?,?,'pending',?)")
+    .run(requestId, member.id, 'premium', now);
+  try {
+    const direct = await fetch(`${base}/api/admin/seller-plan`, {
+      method: 'POST',
+      headers: { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' },
+      body: JSON.stringify({ user_id: member.id, plan: 'advanced' })
+    });
+    assert.equal(direct.status, 409);
+    assert.equal((await direct.json()).error, 'team_member_cannot_be_business_owner');
+    assert.equal(db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(member.id).seller_type, 'private');
+    assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(owner.id, member.id) !== undefined, true);
+
+    const approval = await fetch(`${base}/api/admin/plan-requests/${requestId}`, {
+      method: 'POST',
+      headers: { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' },
+      body: JSON.stringify({ decision: 'approve' })
+    });
+    assert.equal(approval.status, 409);
+    assert.equal((await approval.json()).error, 'team_member_cannot_be_business_owner');
+    assert.equal(db.prepare('SELECT status FROM seller_plan_requests WHERE id=?').get(requestId).status, 'pending');
+    assert.equal(db.prepare('SELECT seller_type FROM users WHERE id=?').get(member.id).seller_type, 'private');
+  } finally {
+    db.prepare('DELETE FROM seller_plan_requests WHERE id=?').run(requestId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id=?').run(owner.id, member.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(owner.id, member.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(owner.id, member.id);
+  }
+});
