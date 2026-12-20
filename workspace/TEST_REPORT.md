@@ -1,7 +1,10 @@
 ## 2026-12-20 — business owner team invitation isolation
 - Added a regression proving a business owner cannot accept another business's team invite.
 - The API returns 409, leaves the invitation unaccepted and creates no membership; normal private-user invitation acceptance remains covered.
-- Validation pending GitHub Actions; no test count or backup is claimed yet.
+- GitHub Actions #213: `npm run validate` PASS — **215 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-213-e3f417c.
+- SHA-256: `8ffab1b1c13410f4b41142e02debb2392474f4625ba22d9d8f4a8da66e7f49c6`.
 
 ## 2026-12-20 — listing view analytics tenant integrity
 - Added a team-member HTTP regression for own-business listing views.

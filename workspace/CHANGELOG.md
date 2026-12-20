@@ -1,7 +1,11 @@
 ## 2026-12-20 — prevent business owners joining another business team
 - A business owner account can no longer accept a team invitation for a different business, preventing its own business listings and permissions from being remapped to another tenant.
 - Added HTTP regression coverage proving the invitation remains unused and no membership is created.
-- Product version advanced to 4.9.66; validation pending GitHub Actions.
+- Product version advanced to 4.9.66.
+- GitHub Actions #213: `npm run validate` PASS — 215 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-213-e3f417c.
+- SHA-256: `8ffab1b1c13410f4b41142e02debb2392474f4625ba22d9d8f4a8da66e7f49c6`.
 
 ## 2026-12-20 — exclude business team visits from listing analytics
 - Listing view tracking now resolves the viewer's business owner ID, so owner/admin/sales team members cannot inflate external view counts on their own business listings.
