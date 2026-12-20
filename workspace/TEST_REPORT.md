@@ -3,7 +3,10 @@
 ## 2026-12-19 — malformed bulk listing input rejection
 - Added HTTP regression coverage for invalid ID types in bulk price and bulk status requests.
 - The server rejects the entire request with 400; valid listing records and price history remain unchanged.
-- Validation pending GitHub Actions.
+- GitHub Actions run #191: `npm run validate` PASS — **212 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-191-f9c8331.
+- SHA-256: `34883c348982673a58e1035c026187e4dede8c273670ffad4f94182bf1416d50`.
 
 
 ## 2026-12-19 — seller inquiry authorization and tenant isolation

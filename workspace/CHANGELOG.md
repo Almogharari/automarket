@@ -4,6 +4,10 @@
 - Bulk price and status endpoints reject malformed listing IDs instead of silently filtering invalid values and applying a partial request.
 - Added HTTP regression assertions proving malformed requests leave listing price, price history and status unchanged.
 - Product version advanced to 4.9.60.
+- GitHub Actions run #191: `npm run validate` PASS — 212 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-191-f9c8331.
+- SHA-256: `34883c348982673a58e1035c026187e4dede8c273670ffad4f94182bf1416d50`.
 
 
 ## 2026-12-19 — seller inquiry access and tenant isolation coverage

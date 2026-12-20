@@ -24,6 +24,8 @@
 - הורחב כיסוי אבטחת ניהול הצוות: בידוד הזמנות וחברים בין עסקים, הרשאות sales, היררכיית admin ובעלים.
 - בדיקות iPhone/Safari אמיתיות, פריסה וייצור עדיין לא בוצעו.
 - GitHub Actions #179: **210 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות אבטחת Origin, ממשק, רציפות וגרסת מוצר עברו.
+- GitHub Actions #191: **212 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו. גיבוי ZIP, SHA-256, תקינות ארכיון ושחזור נקי אומתו.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-191-f9c8331.
 - GitHub Actions #183: **212 בדיקות עברו, 0 נכשלו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו.
 - גיבוי #183 אומת: ZIP תקין, SHA-256 ושחזור נקי; Release: https://github.com/Almogharari/automarket/releases/tag/backup-183-8dddbbc.
 - GitHub Actions #180: **הצליח** — עדכון המסמכים נשמר וגובה; ZIP, SHA-256, תקינות ארכיון ושחזור נקי אומתו.
@@ -34,7 +36,9 @@
 ## v4.9.60 — strict bulk listing input validation
 - Bulk price and status endpoints reject the whole request if any listing ID is malformed.
 - Added HTTP regression coverage proving malformed mixed inputs cannot partially change price, price history or listing status.
-- Validation pending GitHub Actions.
+- Validation: PASS — GitHub Actions #191, 212 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- Backup: ZIP integrity, SHA-256 and clean restore verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-191-f9c8331.
+- SHA-256: `34883c348982673a58e1035c026187e4dede8c273670ffad4f94182bf1416d50`.
 
 ## v4.9.59 — saved-search alert accuracy
 - New-listing alerts now use the same Unicode/niqqud normalization and all-query-terms matching as public search, preventing alerts for listings that match only part of a multi-word query.
