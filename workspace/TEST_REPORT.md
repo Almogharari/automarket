@@ -1,7 +1,10 @@
 ## 2026-12-20 — team plan-management authorization
 - Added API checks for admin and sales team accounts across GET /api/me/plan, GET /api/me/plan-request and POST /api/me/plan-request.
 - Team accounts receive 403 and no plan request is written; business owner plan access remains available.
-- Validation pending GitHub Actions; no test count or backup is claimed yet.
+- GitHub Actions #203: `npm run validate` PASS — **214 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-203-ae7e209.
+- SHA-256: `a08e45f6a0d9253b232c0468c7405dfa3fa68f0d25d2721e0c2983576483b245`.
 
 ## 2026-12-20 — team API data minimization
 - Added HTTP checks proving sales users only receive their own basic membership record and no team seat/invitation details; owners retain member list and seat data without employee metrics.

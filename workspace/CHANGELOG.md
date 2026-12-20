@@ -1,7 +1,11 @@
 ## 2026-12-20 — restrict plan management to business owners
 - Team members (admin and sales) can no longer read plan/seat data or create/read plan-upgrade requests for their separate member accounts.
 - Added HTTP regression coverage proving both roles receive 403 and cannot create plan requests; the business owner retains plan access.
-- Product version advanced to 4.9.64; validation pending GitHub Actions.
+- Product version advanced to 4.9.64.
+- GitHub Actions #203: `npm run validate` PASS — 214 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-203-ae7e209.
+- SHA-256: `a08e45f6a0d9253b232c0468c7405dfa3fa68f0d25d2721e0c2983576483b245`.
 
 ## 2026-12-20 — simplify team API data exposure
 - Removed employee performance metrics and assigned-count aggregates from the team API because the UI does not use them and they exceed the simple account-user permissions model.
