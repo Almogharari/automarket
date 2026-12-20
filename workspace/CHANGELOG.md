@@ -3,6 +3,7 @@
 - GitHub Actions #207: `npm run validate` PASS — 215 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
 - Backup and clean restore verified: https://github.com/Almogharari/automarket/releases/tag/backup-207-e058cd0.
 - SHA-256: `8f1588e6b4a3a461be3ad24e76ce5a0c0ee0f41b5853703d95409444d6cae7d1`.
+- Documentation and backup verification completed in GitHub Actions #208; latest verified archive: https://github.com/Almogharari/automarket/releases/tag/backup-208-7e9e449.
 - Real iPhone/Safari device testing remains open.
 
 ## 2026-12-20 — restrict plan management to business owners

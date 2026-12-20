@@ -4,6 +4,7 @@
 - Backup ZIP, SHA-256, ZIP integrity and clean-restore contents verified.
 - Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-207-e058cd0.
 - SHA-256: `8f1588e6b4a3a461be3ad24e76ce5a0c0ee0f41b5853703d95409444d6cae7d1`.
+- Documentation backup verification: GitHub Actions #208 succeeded; ZIP integrity and clean restore passed.
 - These static checks do not replace testing on a physical iPhone/Safari device.
 
 ## 2026-12-20 — team plan-management authorization
