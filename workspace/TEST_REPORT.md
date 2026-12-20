@@ -3,7 +3,11 @@
 ## 2026-12-20 — business conversion and team membership isolation
 - Added HTTP regression coverage proving both direct admin package assignment and plan-request approval reject conversion of an existing team member into a business owner.
 - Rejected operations leave membership, account type and pending request state unchanged.
-- Product version 4.9.67; GitHub Actions validation pending.
+- Product version 4.9.67.
+- GitHub Actions #219: `npm run validate` PASS — **216 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-.env warning, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-219-6d8c203.
+- SHA-256: `7cd41d5055447b2e8966cf3ef961ca7e399554fd8b58b87b75e15dc34678a5bc`.
 
 ## 2026-12-20 — business owner team invitation isolation
 - Added a regression proving a business owner cannot accept another business's team invite.

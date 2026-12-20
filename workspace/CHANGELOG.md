@@ -2,7 +2,11 @@
 - Admin package assignment and plan-request approval now reject business conversion while the account belongs to another business team.
 - Rejection is atomic: the member remains in the original team, account type is unchanged, and an upgrade request stays pending for an admin to resolve after team membership is removed.
 - Added HTTP regression coverage for both admin conversion paths.
-- Product version advanced to 4.9.67; GitHub Actions validation pending.
+- Product version advanced to 4.9.67.
+- GitHub Actions #219: `npm run validate` PASS — **216 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-.env warning, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-219-6d8c203.
+- SHA-256: `7cd41d5055447b2e8966cf3ef961ca7e399554fd8b58b87b75e15dc34678a5bc`.
 
 ## 2026-12-20 — prevent business owners joining another business team
 - A business owner account can no longer accept a team invitation for a different business, preventing its own business listings and permissions from being remapped to another tenant.
