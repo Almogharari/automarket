@@ -240,7 +240,7 @@ const server=http.createServer(async(req,res)=>{try{
  res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');
  const url=new URL(req.url,'http://localhost'),me=userFor(req);
  if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
- if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.63',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
+ if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.64',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
  if(req.method==='GET'&&url.pathname==='/api/me/team'){
   if(!me)return json(res,401,{error:'login_required'});const membership=teamOwnerForUser(me.id),ownerId=membership?.owner_id||me.id,role=membership?.role||'owner';if(role==='owner'&&sellerPlanFor(me.id).type!=='business')return json(res,403,{error:'business_plan_required'});
   const members=role==='sales'
@@ -366,11 +366,11 @@ const server=http.createServer(async(req,res)=>{try{
   return json(res,200,{ok:true,revoked_sessions:revoked});
  }
  if(req.method==='GET'&&url.pathname==='/api/auth/me')return me?json(res,200,{user:me}):json(res,200,{user:null});
- if(req.method==='GET'&&url.pathname==='/api/me/plan')return me?json(res,200,sellerUsage(me.id)):json(res,401,{error:'login_required'});
+ if(req.method==='GET'&&url.pathname==='/api/me/plan'){if(!me)return json(res,401,{error:'login_required'});if(teamOwnerForUser(me.id))return json(res,403,{error:'team_plan_restricted'});return json(res,200,sellerUsage(me.id));}
  if(req.method==='POST'&&url.pathname==='/api/me/plan-request'){
-  if(!me)return json(res,401,{error:'login_required'});const x=await body(req),plan=String(x.plan||'');if(!['basic','advanced','premium'].includes(plan))return json(res,400,{error:'invalid_plan'});const pending=db.prepare("SELECT id,requested_plan,created_at FROM seller_plan_requests WHERE user_id=? AND status='pending' ORDER BY created_at DESC LIMIT 1").get(me.id);if(pending)return json(res,409,{error:'request_pending',request:pending,message:'כבר קיימת בקשת חבילה שממתינה לבדיקה.'});const id=randomUUID(),created=new Date().toISOString();db.prepare("INSERT INTO seller_plan_requests(id,user_id,requested_plan,status,created_at) VALUES(?,?,?,'pending',?)").run(id,me.id,plan,created);return json(res,201,{ok:true,request:{id,plan,status:'pending',created_at:created},message:'הבקשה התקבלה. החבילה תעודכן רק לאחר בדיקה ואישור של צוות האתר.'});
+  if(!me)return json(res,401,{error:'login_required'});if(teamOwnerForUser(me.id))return json(res,403,{error:'team_plan_restricted'});const x=await body(req),plan=String(x.plan||'');if(!['basic','advanced','premium'].includes(plan))return json(res,400,{error:'invalid_plan'});const pending=db.prepare("SELECT id,requested_plan,created_at FROM seller_plan_requests WHERE user_id=? AND status='pending' ORDER BY created_at DESC LIMIT 1").get(me.id);if(pending)return json(res,409,{error:'request_pending',request:pending,message:'כבר קיימת בקשת חבילה שממתינה לבדיקה.'});const id=randomUUID(),created=new Date().toISOString();db.prepare("INSERT INTO seller_plan_requests(id,user_id,requested_plan,status,created_at) VALUES(?,?,?,'pending',?)").run(id,me.id,plan,created);return json(res,201,{ok:true,request:{id,plan,status:'pending',created_at:created},message:'הבקשה התקבלה. החבילה תעודכן רק לאחר בדיקה ואישור של צוות האתר.'});
  }
- if(req.method==='GET'&&url.pathname==='/api/me/plan-request'){if(!me)return json(res,401,{error:'login_required'});return json(res,200,{request:db.prepare("SELECT id,requested_plan,status,created_at,reviewed_at,admin_note FROM seller_plan_requests WHERE user_id=? ORDER BY created_at DESC LIMIT 1").get(me.id)||null});}
+ if(req.method==='GET'&&url.pathname==='/api/me/plan-request'){if(!me)return json(res,401,{error:'login_required'});if(teamOwnerForUser(me.id))return json(res,403,{error:'team_plan_restricted'});return json(res,200,{request:db.prepare("SELECT id,requested_plan,status,created_at,reviewed_at,admin_note FROM seller_plan_requests WHERE user_id=? ORDER BY created_at DESC LIMIT 1").get(me.id)||null});}
 
  if(req.method==='GET'&&url.pathname==='/api/me/preferences')return me?json(res,200,{preferred_city:me.preferred_city||''}):json(res,401,{error:'login_required'});
  if(req.method==='POST'&&url.pathname==='/api/me/preferences'){
@@ -840,5 +840,5 @@ const server=http.createServer(async(req,res)=>{try{
  if(req.method==='GET'&&url.pathname.startsWith('/api/'))return json(res,404,{error:'not_found'});
  const file=url.pathname==='/'?'index.html':url.pathname.slice(1),path=resolve(root,file);if(!path.startsWith(root+'/'))return json(res,403,{error:'forbidden'});const data=await readFile(path);const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream','cache-control':'no-cache'});res.end(data);
  }catch(e){json(res,e.message==='body_too_large'?413:500,{error:e.message==='body_too_large'?'body_too_large':'server_error'});}});
-const port=Number(process.env.PORT||8787);if(process.env.NODE_ENV!=='test')server.listen(port,()=>console.log(`AutoMarket v4.9.63 on http://localhost:${port}`));
+const port=Number(process.env.PORT||8787);if(process.env.NODE_ENV!=='test')server.listen(port,()=>console.log(`AutoMarket v4.9.64 on http://localhost:${port}`));
 export {server,db,analyzeMileageEvidence,parseMileageValue,parseEvidenceDate,checkListingConsistency};

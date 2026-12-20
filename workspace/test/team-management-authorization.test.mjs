@@ -69,6 +69,19 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
     assert.equal('metrics' in salesTeam.members[0], false);
     assert.equal('assigned_count' in salesTeam.members[0], false);
 
+    // Team users cannot view or request package changes for their separate member accounts.
+    for (const member of [adminA, salesA]) {
+      let planResponse = await fetch(`${base}/api/me/plan`, { headers: member.headers });
+      assert.equal(planResponse.status, 403);
+      assert.equal((await planResponse.json()).error, 'team_plan_restricted');
+      planResponse = await fetch(`${base}/api/me/plan-request`, { headers: member.headers });
+      assert.equal(planResponse.status, 403);
+      planResponse = await fetch(`${base}/api/me/plan-request`, { method: 'POST', headers: member.headers, body: JSON.stringify({ plan: 'premium' }) });
+      assert.equal(planResponse.status, 403);
+      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seller_plan_requests WHERE user_id=?').get(member.id).n, 0);
+    }
+    assert.equal((await fetch(`${base}/api/me/plan`, { headers: ownerA.headers })).status, 200);
+
     const ownerTeamResponse = await fetch(`${base}/api/me/team`, { headers: ownerA.headers });
     assert.equal(ownerTeamResponse.status, 200);
     const ownerTeam = await ownerTeamResponse.json();

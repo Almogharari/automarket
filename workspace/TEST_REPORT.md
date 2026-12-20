@@ -1,3 +1,8 @@
+## 2026-12-20 — team plan-management authorization
+- Added API checks for admin and sales team accounts across GET /api/me/plan, GET /api/me/plan-request and POST /api/me/plan-request.
+- Team accounts receive 403 and no plan request is written; business owner plan access remains available.
+- Validation pending GitHub Actions; no test count or backup is claimed yet.
+
 ## 2026-12-20 — team API data minimization
 - Added HTTP checks proving sales users only receive their own basic membership record and no team seat/invitation details; owners retain member list and seat data without employee metrics.
 - GitHub Actions #200: `npm run validate` PASS — **214 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.

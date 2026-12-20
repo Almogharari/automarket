@@ -1,3 +1,8 @@
+## 2026-12-20 — restrict plan management to business owners
+- Team members (admin and sales) can no longer read plan/seat data or create/read plan-upgrade requests for their separate member accounts.
+- Added HTTP regression coverage proving both roles receive 403 and cannot create plan requests; the business owner retains plan access.
+- Product version advanced to 4.9.64; validation pending GitHub Actions.
+
 ## 2026-12-20 — simplify team API data exposure
 - Removed employee performance metrics and assigned-count aggregates from the team API because the UI does not use them and they exceed the simple account-user permissions model.
 - Sales members now receive only their own basic membership record; seat administration data and pending invites remain limited to owners/admins.
