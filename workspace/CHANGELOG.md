@@ -1,3 +1,9 @@
+## 2026-12-20 — simplify team API data exposure
+- Removed employee performance metrics and assigned-count aggregates from the team API because the UI does not use them and they exceed the simple account-user permissions model.
+- Sales members now receive only their own basic membership record; seat administration data and pending invites remain limited to owners/admins.
+- Added HTTP regression coverage for owner and sales responses.
+- Product version advanced to 4.9.63; validation pending GitHub Actions.
+
 ## 2026-12-20 — photo upload rate limiting
 - Added a per-business and per-IP limit of 30 photo upload attempts per 15-minute window before reading the upload body.
 - Added HTTP regression coverage proving the 31st attempt is rejected with 429 and does not create additional image records.

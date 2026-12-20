@@ -1,3 +1,7 @@
+## 2026-12-20 — team API data minimization
+- Added HTTP checks proving sales users only receive their own basic membership record and no team seat/invitation details; owners retain member list and seat data without employee metrics.
+- Validation status: pending GitHub Actions.
+
 ## 2026-12-20 — photo upload abuse throttling
 - Added an HTTP regression for the 30-attempt per-business/IP upload limit. The first valid upload succeeds, duplicate uploads remain rejected, and the next attempt is throttled with 429 without creating extra image records.
 - GitHub Actions #197: `npm run validate` PASS — **214 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.

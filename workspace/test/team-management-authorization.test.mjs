@@ -59,6 +59,23 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
 
   const ids = [ownerA.id, ownerB.id, adminA.id, peerAdminA.id, salesA.id, salesB.id];
   try {
+    const salesTeamResponse = await fetch(`${base}/api/me/team`, { headers: salesA.headers });
+    assert.equal(salesTeamResponse.status, 200);
+    const salesTeam = await salesTeamResponse.json();
+    assert.equal(salesTeam.members.length, 1, 'sales members only receive their own basic membership record');
+    assert.equal(salesTeam.members[0].user_id, salesA.id);
+    assert.equal(salesTeam.seats, null, 'sales members do not receive business seat administration data');
+    assert.equal(salesTeam.invites.length, 0);
+    assert.equal('metrics' in salesTeam.members[0], false);
+    assert.equal('assigned_count' in salesTeam.members[0], false);
+
+    const ownerTeamResponse = await fetch(`${base}/api/me/team`, { headers: ownerA.headers });
+    assert.equal(ownerTeamResponse.status, 200);
+    const ownerTeam = await ownerTeamResponse.json();
+    assert.equal(ownerTeam.members.length, 3);
+    assert.ok(ownerTeam.seats.limit > 0);
+    assert.ok(ownerTeam.members.every(member => !('metrics' in member) && !('assigned_count' in member)), 'team API does not expose employee performance metrics');
+
     // An admin cannot revoke an invitation belonging to another business.
     let response = await fetch(`${base}/api/me/team/invites/${inviteB}`, { method: 'DELETE', headers: adminA.headers });
     assert.equal(response.status, 200);
