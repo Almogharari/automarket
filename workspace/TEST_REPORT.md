@@ -1,6 +1,9 @@
 ## 2026-12-20 — photo upload abuse throttling
 - Added an HTTP regression for the 30-attempt per-business/IP upload limit. The first valid upload succeeds, duplicate uploads remain rejected, and the next attempt is throttled with 429 without creating extra image records.
-- Validation status: pending GitHub Actions; no test count or backup is claimed yet.
+- GitHub Actions #197: `npm run validate` PASS — **214 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-197-06d1693.
+- SHA-256: `1770da12b3737f06826d23d28724a8eb9d282f48e1f5d7ea7569b1a86ea5e35b`.
 
 # AutoMarket — Test Report
 

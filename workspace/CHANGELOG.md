@@ -1,7 +1,11 @@
 ## 2026-12-20 — photo upload rate limiting
 - Added a per-business and per-IP limit of 30 photo upload attempts per 15-minute window before reading the upload body.
 - Added HTTP regression coverage proving the 31st attempt is rejected with 429 and does not create additional image records.
-- Product version advanced to 4.9.62; validation pending GitHub Actions.
+- Product version advanced to 4.9.62.
+- GitHub Actions #197: `npm run validate` PASS — 214 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean restore verified.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-197-06d1693.
+- SHA-256: `1770da12b3737f06826d23d28724a8eb9d282f48e1f5d7ea7569b1a86ea5e35b`.
 
 # AutoMarket — Change Log
 
