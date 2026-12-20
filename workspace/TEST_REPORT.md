@@ -1,3 +1,8 @@
+## 2026-12-20 — business owner team invitation isolation
+- Added a regression proving a business owner cannot accept another business's team invite.
+- The API returns 409, leaves the invitation unaccepted and creates no membership; normal private-user invitation acceptance remains covered.
+- Validation pending GitHub Actions; no test count or backup is claimed yet.
+
 ## 2026-12-20 — listing view analytics tenant integrity
 - Added a team-member HTTP regression for own-business listing views.
 - Team member visit returns 404 and does not write an analytics row; public visitor deduplication remains covered.

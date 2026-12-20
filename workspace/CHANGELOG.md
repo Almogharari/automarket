@@ -1,3 +1,8 @@
+## 2026-12-20 — prevent business owners joining another business team
+- A business owner account can no longer accept a team invitation for a different business, preventing its own business listings and permissions from being remapped to another tenant.
+- Added HTTP regression coverage proving the invitation remains unused and no membership is created.
+- Product version advanced to 4.9.66; validation pending GitHub Actions.
+
 ## 2026-12-20 — exclude business team visits from listing analytics
 - Listing view tracking now resolves the viewer's business owner ID, so owner/admin/sales team members cannot inflate external view counts on their own business listings.
 - Added HTTP regression coverage proving a sales member's visit is rejected and does not create a view row.

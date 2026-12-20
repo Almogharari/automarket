@@ -46,8 +46,8 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
   const salesA = createUser(randomUUID(), 'sales');
   const salesB = createUser(randomUUID(), 'sales');
   const now = new Date().toISOString();
-  const inviteA = randomUUID(), inviteB = randomUUID();
-  const inviteHashA = randomBytes(32).toString('hex'), inviteHashB = randomBytes(32).toString('hex');
+  const inviteA = randomUUID(), inviteB = randomUUID(), ownerInvite = randomUUID();
+  const inviteHashA = randomBytes(32).toString('hex'), inviteHashB = randomBytes(32).toString('hex'), ownerInviteToken = randomBytes(32).toString('base64url');
 
   for (const [member, owner, role] of [[adminA, ownerA, 'admin'], [peerAdminA, ownerA, 'admin'], [salesA, ownerA, 'sales'], [salesB, ownerB, 'sales']]) {
     db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
@@ -56,6 +56,7 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
   const addInvite = db.prepare('INSERT INTO seller_team_invites(id,owner_id,email,role,token_hash,expires_at,created_at) VALUES(?,?,?,?,?,?,?)');
   addInvite.run(inviteA, ownerA.id, `pending-a-${ownerA.id}@example.test`, 'sales', inviteHashA, new Date(Date.now() + 86400000).toISOString(), now);
   addInvite.run(inviteB, ownerB.id, `pending-b-${ownerB.id}@example.test`, 'sales', inviteHashB, new Date(Date.now() + 86400000).toISOString(), now);
+  addInvite.run(ownerInvite, ownerA.id, ownerB.email, 'sales', digest(ownerInviteToken), new Date(Date.now() + 86400000).toISOString(), now);
 
   const ids = [ownerA.id, ownerB.id, adminA.id, peerAdminA.id, salesA.id, salesB.id];
   try {
@@ -81,6 +82,12 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
       assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seller_plan_requests WHERE user_id=?').get(member.id).n, 0);
     }
     assert.equal((await fetch(`${base}/api/me/plan`, { headers: ownerA.headers })).status, 200);
+
+    const ownerJoinAttempt = await fetch(`${base}/api/me/team/accept`, { method: 'POST', headers: ownerB.headers, body: JSON.stringify({ token: ownerInviteToken }) });
+    assert.equal(ownerJoinAttempt.status, 409);
+    assert.equal((await ownerJoinAttempt.json()).error, 'business_owner_cannot_join_team');
+    assert.equal(db.prepare('SELECT accepted_at FROM seller_team_invites WHERE id=?').get(ownerInvite).accepted_at, null);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seller_team_members WHERE user_id=?').get(ownerB.id).n, 0);
 
     const ownerTeamResponse = await fetch(`${base}/api/me/team`, { headers: ownerA.headers });
     assert.equal(ownerTeamResponse.status, 200);
@@ -126,7 +133,7 @@ test('team management enforces tenant boundaries and owner/admin role hierarchy'
     assert.equal((await response.json()).removed, true);
     assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerA.id, peerAdminA.id), undefined);
   } finally {
-    db.prepare('DELETE FROM seller_team_invites WHERE id IN (?,?)').run(inviteA, inviteB);
+    db.prepare('DELETE FROM seller_team_invites WHERE id IN (?,?,?)').run(inviteA, inviteB, ownerInvite);
     db.prepare('DELETE FROM seller_team_members WHERE owner_id IN (?,?) OR user_id IN (?,?,?,?)')
       .run(ownerA.id, ownerB.id, adminA.id, peerAdminA.id, salesA.id, salesB.id);
     db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?,?,?)').run(...ids);
