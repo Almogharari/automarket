@@ -1,3 +1,9 @@
+## 2026-12-21 — block self-reporting through business team accounts
+- Listing reports now resolve the reporter's business owner ID before checking whether the report targets the reporter's own listing.
+- Business owners and team members can no longer create reports against their own business listings; independent buyers can still report them.
+- Added HTTP regression coverage for owner, sales-member and independent-buyer behavior.
+- Product version advanced to 4.9.68; GitHub Actions validation pending.
+
 ## 2026-12-20 — prevent team members being converted into business owners
 - Admin package assignment and plan-request approval now reject business conversion while the account belongs to another business team.
 - Rejection is atomic: the member remains in the original team, account type is unchanged, and an upgrade request stays pending for an admin to resolve after team membership is removed.

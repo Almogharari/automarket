@@ -3,6 +3,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~מניעת דיווח עצמי על מודעות עסקיות — בעל העסק וחברי הצוות אינם יכולים לדווח על מודעות העסק שלהם; קונה חיצוני עדיין יכול לדווח.~~
 - ~~מניעת הצטרפות בעל עסק לצוות של עסק אחר — חשבון עסקי אינו יכול לקבל הזמנת צוות לעסק אחר; ההזמנה נשארת לא ממומשת ולא נוצר שיוך חדש.~~
 - ~~מניעת ניפוח צפיות במודעות עסקיות — ביקורי בעל העסק ומשתמשי הצוות אינם נספרים כצפיות חיצוניות.~~
 - ~~בדיקות מוכנות מובייל סטטיות — viewport, RTL, breakpoint צר, safe-area, touch-action ו־reduced-motion; בדיקת iPhone/Safari אמיתית עדיין פתוחה.~~
@@ -25,49 +26,10 @@
 4. **הכנה לפריסה וחיבור שירותים חיצוניים** — הגדרות production, משתני סביבה, ניטור, דוא"ל/התראות ושירותים חיצוניים נדרשים; הפעלה רק לאחר בדיקות.
 
 ## מצב מאומת אחרון
-- גרסת מוצר: **4.9.67**.
-- GitHub Actions #219: **216 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, UI ורציפות עברו.
-- גיבוי #219 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-219-6d8c203.
-- SHA-256: `7cd41d5055447b2e8966cf3ef961ca7e399554fd8b58b87b75e15dc34678a5bc`.
-- גרסת מוצר 4.9.67 — שינויי מניעת המרת חבר צוות לבעל עסק הועלו; GitHub Actions עדיין בבדיקה.
-- גרסת מוצר: **4.9.67**.
-- GitHub Actions #213: **215 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, בדיקת ממשק ורציפות עברו.
-- גיבוי #213 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-213-e3f417c.
-- SHA-256: `8ffab1b1c13410f4b41142e02debb2392474f4625ba22d9d8f4a8da66e7f49c6`.
-- GitHub Actions #210: **215 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, בדיקת ממשק ורציפות עברו.
-- גיבוי #210 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-210-aab585f.
-- SHA-256: `f7a66e96f0933b3d217cb23ad8550584aaa95a86fc856de989b6fe7722443666`.
-- GitHub Actions #203: **214 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, בדיקת ממשק ורציפות עברו.
-- גיבוי #203 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-203-ae7e209.
-- SHA-256: `a08e45f6a0d9253b232c0468c7405dfa3fa68f0d25d2721e0c2983576483b245`.
-- GitHub Actions #200: **214 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, בדיקת ממשק ורציפות עברו.
-- גיבוי #200 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-200-87dd833.
-- SHA-256: `f3cc91b256154c613fce48c11ef05a0a4372bf93fa684b1f670087b13d501cc3`.
-- GitHub Actions #197: **214 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor, בדיקת ממשק ובדיקת רציפות עברו.
-- גיבוי #197 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-197-06d1693.
-- SHA-256: `1770da12b3737f06826d23d28724a8eb9d282f48e1f5d7ea7569b1a86ea5e35b`.
-- GitHub Actions #193: **213 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק ורציפות עברו.
-- גיבוי #193 אומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-193-1218b2d.
-- גרסת מוצר: **4.9.60**.
-- GitHub Actions #178: **208 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו.
-- גיבוי מאומת: ZIP, SHA-256, תקינות ארכיון ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-177-e3909d9.
-- הורחב כיסוי אבטחת ניהול הצוות: בידוד הזמנות וחברים בין עסקים, הרשאות sales, היררכיית admin ובעלים.
-- בדיקות iPhone/Safari אמיתיות, פריסה וייצור עדיין לא בוצעו.
-- GitHub Actions #179: **210 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות אבטחת Origin, ממשק, רציפות וגרסת מוצר עברו.
-- GitHub Actions #191: **212 בדיקות עברו, 0 נכשלו, 0 דולגו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו. גיבוי ZIP, SHA-256, תקינות ארכיון ושחזור נקי אומתו.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-191-f9c8331.
-- GitHub Actions #183: **212 בדיקות עברו, 0 נכשלו**; בדיקות doctor, ממשק, רציפות וגרסת מוצר עברו.
-- גיבוי #183 אומת: ZIP תקין, SHA-256 ושחזור נקי; Release: https://github.com/Almogharari/automarket/releases/tag/backup-183-8dddbbc.
-- GitHub Actions #180: **הצליח** — עדכון המסמכים נשמר וגובה; ZIP, SHA-256, תקינות ארכיון ושחזור נקי אומתו.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-180-5c63fce.
+- גרסת מוצר: **4.9.68** — תיקון בידוד דיווחי מודעות של עסק; אימות GitHub Actions ממתין.
+- בדיקת regression נוספה לבעל העסק, משתמש צוות וקונה חיצוני.
+- 4.9.67 נשארה הגרסה המאומתת האחרונה עד להשלמת הריצה החדשה.
+
 
 ---
 

@@ -231,3 +231,30 @@ test('photo uploads are rate-limited per business without changing stored images
     db.prepare('DELETE FROM users WHERE id=?').run(ownerId);
   }
 });
+
+
+test('business owners and their team members cannot report their own business listings', async () => {
+  const ownerId=randomUUID(),memberId=randomUUID(),buyerId=randomUUID(),listingId=randomUUID(),now=new Date().toISOString();
+  const owner=createUser(ownerId,'Report Business Owner','business','basic');
+  const member=createUser(memberId,'Report Business Sales');
+  const buyer=createUser(buyerId,'Independent Buyer');
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerId,memberId,'sales',now);
+  createListing(listingId,ownerId,'published');
+  const report=account=>fetch(base+'/api/listings/report',{method:'POST',headers:account.headers,body:JSON.stringify({listing_id:listingId,reason:'פרטים שגויים',message:'בדיקת דיווח'})});
+  try{
+    const ownerResponse=await report(owner);
+    assert.equal(ownerResponse.status,404);
+    const memberResponse=await report(member);
+    assert.equal(memberResponse.status,404);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_reports WHERE listing_id=?').get(listingId).n,0);
+    const buyerResponse=await report(buyer);
+    assert.equal(buyerResponse.status,201);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_reports WHERE listing_id=? AND user_id=?').get(listingId,buyerId).n,1);
+  }finally{
+    db.prepare('DELETE FROM listing_reports WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id=?').run(ownerId,memberId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(ownerId,memberId,buyerId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(ownerId,memberId,buyerId);
+  }
+});

@@ -1,5 +1,9 @@
 # AutoMarket — Test Report
 
+## 2026-12-21 — report ownership and team tenant isolation
+- Added HTTP regression coverage proving business owners and their team members cannot report their own listings, while independent buyers can still submit reports.
+- Product version 4.9.68; GitHub Actions validation pending.
+
 ## 2026-12-20 — business conversion and team membership isolation
 - Added HTTP regression coverage proving both direct admin package assignment and plan-request approval reject conversion of an existing team member into a business owner.
 - Rejected operations leave membership, account type and pending request state unchanged.
