@@ -1,3 +1,9 @@
+## 2026-12-21 — per-account listing report rate limit
+- Limited signed-in accounts to five listing reports per 15-minute window to reduce report spam.
+- The limit is scoped per account, so one buyer cannot exhaust another buyer's reporting allowance.
+- Added HTTP regression coverage for the threshold and account isolation.
+- Product version advanced to 4.9.69; GitHub Actions validation pending.
+
 ## 2026-12-21 — block self-reporting through business team accounts
 - Listing reports now resolve the reporter's business owner ID before checking whether the report targets the reporter's own listing.
 - Business owners and team members can no longer create reports against their own business listings; independent buyers can still report them.

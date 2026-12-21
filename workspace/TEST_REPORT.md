@@ -1,3 +1,8 @@
+## 2026-12-21 — per-account listing report rate limit
+- Added a five-reports-per-15-minute account-scoped limit to the listing report endpoint.
+- Added HTTP regression coverage proving the sixth report is rejected and a second buyer remains unaffected.
+- Product version 4.9.69; GitHub Actions validation pending.
+
 # AutoMarket — Test Report
 
 ## 2026-12-21 — report ownership and team tenant isolation
