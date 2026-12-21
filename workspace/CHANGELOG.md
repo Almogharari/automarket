@@ -2,7 +2,11 @@
 - Listing reports now resolve the reporter's business owner ID before checking whether the report targets the reporter's own listing.
 - Business owners and team members can no longer create reports against their own business listings; independent buyers can still report them.
 - Added HTTP regression coverage for owner, sales-member and independent-buyer behavior.
-- Product version advanced to 4.9.68; GitHub Actions validation pending.
+- Product version advanced to 4.9.68.
+- GitHub Actions #222: `npm run validate` PASS — **217 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-222-66d0436.
+- SHA-256: `7fb6d7ae7237da982b1111daf4fa8795394d24a6c63cd68cf511a039b4d648b8`.
 
 ## 2026-12-20 — prevent team members being converted into business owners
 - Admin package assignment and plan-request approval now reject business conversion while the account belongs to another business team.

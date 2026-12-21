@@ -2,7 +2,11 @@
 
 ## 2026-12-21 — report ownership and team tenant isolation
 - Added HTTP regression coverage proving business owners and their team members cannot report their own listings, while independent buyers can still submit reports.
-- Product version 4.9.68; GitHub Actions validation pending.
+- Product version 4.9.68.
+- GitHub Actions #222: `npm run validate` PASS — **217 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed.
+- `npm run backup` and `npm run verify-backup`: PASS — SHA-256, ZIP integrity and clean-restore contents verified.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-222-66d0436.
+- SHA-256: `7fb6d7ae7237da982b1111daf4fa8795394d24a6c63cd68cf511a039b4d648b8`.
 
 ## 2026-12-20 — business conversion and team membership isolation
 - Added HTTP regression coverage proving both direct admin package assignment and plan-request approval reject conversion of an existing team member into a business owner.
