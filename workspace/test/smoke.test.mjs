@@ -1551,7 +1551,7 @@ test('bulk listing status and price operations roll back every earlier row when 
   }
 });
 
-test('v4.9.45 complete buyer-to-seller marketplace journey stays tenant-isolated', async () => {
+test('v4.9.69 complete buyer and seller acceptance journey stays tenant-isolated', async () => {
   const now = new Date().toISOString();
   const account = (name, email) => {
     const id = randomUUID(), token = randomBytes(32).toString('base64url');
@@ -1630,6 +1630,37 @@ test('v4.9.45 complete buyer-to-seller marketplace journey stays tenant-isolated
     const sellerNotice = await fetch(base + '/api/me/notifications', { headers: { cookie: seller.cookie } });
     assert.equal(sellerNotice.status, 200);
     assert.ok((await sellerNotice.json()).items.some(item => item.type === 'inquiry' && item.listing_id === listingId));
+
+    const sellerInventory = await fetch(base + '/api/me/listings', { headers: { cookie: seller.cookie } });
+    assert.equal(sellerInventory.status, 200);
+    assert.equal((await sellerInventory.json()).items.find(item => item.id === listingId)?.status, 'published');
+
+    const paused = await fetch(base + `/api/me/listings/${listingId}/status`, {
+      method: 'PATCH', headers: { cookie: seller.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'pause' })
+    });
+    assert.equal(paused.status, 200);
+    assert.equal((await paused.json()).status, 'paused');
+    const pausedSearch = await fetch(base + '/api/listings?make=Subaru&city=Haifa');
+    assert.equal((await pausedSearch.json()).items.some(item => item.id === listingId), false);
+    const pausedInventory = await fetch(base + '/api/me/listings', { headers: { cookie: seller.cookie } });
+    assert.equal((await pausedInventory.json()).items.find(item => item.id === listingId)?.status, 'paused');
+
+    const resumed = await fetch(base + `/api/me/listings/${listingId}/status`, {
+      method: 'PATCH', headers: { cookie: seller.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'resume' })
+    });
+    assert.equal(resumed.status, 200);
+    assert.equal((await resumed.json()).status, 'pending_review');
+    const pendingSearch = await fetch(base + '/api/listings?make=Subaru&city=Haifa');
+    assert.equal((await pendingSearch.json()).items.some(item => item.id === listingId), false);
+    const republished = await fetch(base + `/api/admin/listings/${listingId}/review`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-token': 'test-admin-token' },
+      body: JSON.stringify({ decision: 'publish' })
+    });
+    assert.equal(republished.status, 200);
+    const republishedSearch = await fetch(base + '/api/listings?make=Subaru&city=Haifa');
+    assert.equal((await republishedSearch.json()).items.some(item => item.id === listingId), true);
   } finally {
     if (listingId) {
       db.prepare('DELETE FROM inquiry_activity WHERE inquiry_id IN (SELECT id FROM inquiries WHERE listing_id=?)').run(listingId);

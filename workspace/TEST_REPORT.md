@@ -1,3 +1,8 @@
+## 2026-12-22 — buyer and seller acceptance journey expansion
+- Extended the end-to-end HTTP journey to cover seller inventory retrieval, pausing a published listing, public-search removal, resuming into pending review, and admin republishing before public visibility returns.
+- Existing journey continues to cover listing creation, buyer search/detail, favorites, inquiry submission, seller inbox, notifications and tenant isolation.
+- Product version 4.9.69; GitHub Actions validation pending.
+
 ## 2026-12-21 — per-account listing report rate limit
 - Added a five-reports-per-15-minute account-scoped limit to the listing report endpoint.
 - Added HTTP regression coverage proving the sixth report is rejected and a second buyer remains unaffected.

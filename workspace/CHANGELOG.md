@@ -1,3 +1,8 @@
+## 2026-12-22 — buyer and seller acceptance journey expansion
+- Expanded the integrated buyer/seller journey with seller inventory retrieval and listing pause/resume management.
+- Verified paused listings disappear from public search and resumed listings remain private until admin review republishes them.
+- Product version remains 4.9.69; GitHub Actions validation pending.
+
 ## 2026-12-21 — per-account listing report rate limit
 - Limited signed-in accounts to five listing reports per 15-minute window to reduce report spam.
 - The limit is scoped per account, so one buyer cannot exhaust another buyer's reporting allowance.
