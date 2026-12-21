@@ -124,7 +124,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.68/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.69/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
@@ -1156,7 +1156,7 @@ test('v3.63 team admins can manage owner inventory with actor-attributed audit; 
  }finally{db.prepare('DELETE FROM listings WHERE id IN (?,?,?)').run(paused,priced,foreign);db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(owner.id,admin.id,sales.id,outsider.id);}
 });
 
-test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.68/);});
+test('v4.9.29 business inventory history remains off the simplified seller UI',async()=>{const html=await(await fetch(base+'/')).text();for(const marker of ['listing-audit-toggle','היסטוריית פעולות','שינוי סטטוס','teamInventoryOverview','teamInventoryActions'])assert.ok(!html.includes(marker),`obsolete audit/inventory UI remains: ${marker}`);assert.match(html,/גרסת אבטיפוס 4\.9\.69/);});
 
 
 test('v3.63 inventory action center prioritizes factual follow-up signals and isolates business data',async()=>{
