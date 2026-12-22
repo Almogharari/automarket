@@ -1,6 +1,8 @@
 - 2026-12-22 — Team inventory task tenant-isolation regression coverage
 - Added HTTP coverage for owner/admin task visibility, rejection of cross-business task updates and creation, and sales-role restrictions. Existing authorization behavior is preserved.
-- Validation: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #237, **222 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-237-ef7bbab.
+- SHA-256: `e056d2b7c992c0ee34fa233ba54efde99b40e647ecd5924b70a70a56f11149cb`.
 
 - 2026-12-22 — Corrected business-scoped inquiry metrics
 - Team admins now receive top-listing inquiry metrics for the owning business rather than an empty result caused by filtering with the admin's personal user ID.

@@ -1,6 +1,8 @@
 - 2026-12-22 — Team inventory task authorization
 - Added a dedicated HTTP test proving task lists are tenant-scoped, cross-tenant task updates and creation are rejected without writes, and sales users cannot access task administration.
-- Validation: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #237, **222 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-237-ef7bbab.
+- SHA-256: `e056d2b7c992c0ee34fa233ba54efde99b40e647ecd5924b70a70a56f11149cb`.
 
 - 2026-12-22 — Business inquiry metrics tenant scope
 - Added regression coverage proving a business admin sees top-listing inquiry counts from the business tenant.
