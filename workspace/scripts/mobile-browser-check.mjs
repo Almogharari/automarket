@@ -12,7 +12,7 @@ const server = spawn(process.execPath, ['server.mjs'], {
   cwd: root,
   env: {
     ...process.env,
-    NODE_ENV: 'test',
+    NODE_ENV: 'development',
     PORT: String(port),
     ADMIN_TOKEN: 'webkit-test-admin-token',
     AUTOMARKET_DB: join(temp, 'automarket.sqlite'),
