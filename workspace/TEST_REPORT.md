@@ -1,3 +1,9 @@
+- 2026-12-22 — Bulk inquiry ID validation
+- Added HTTP regression coverage proving bulk assignment and bulk update reject mixed valid/invalid ID arrays atomically and preserve existing data.
+- Validation: PASS — GitHub Actions #239, **222 tests passed, 0 failed**; backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-239-ce3343a.
+- SHA-256: `e1196f1b8460e000bce511cad6e0f779addf6aa0a77f7de440ed733d4dad482d`.
+
 - 2026-12-22 — Team inventory task authorization
 - Added a dedicated HTTP test proving task lists are tenant-scoped, cross-tenant task updates and creation are rejected without writes, and sales users cannot access task administration.
 - Validation: PASS — GitHub Actions #237, **222 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.

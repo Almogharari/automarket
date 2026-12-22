@@ -1,3 +1,10 @@
+- 2026-12-22 — Rejected malformed IDs in bulk inquiry actions
+- Bulk inquiry assignment and bulk update now reject the entire request when any supplied ID is empty, non-string or oversized, rather than silently dropping invalid entries and mutating the remaining valid inquiries.
+- Added HTTP regression coverage proving malformed mixed-ID requests return 400 and preserve existing assignments and inquiry status.
+- Validation: PASS — GitHub Actions #239, **222 tests passed, 0 failed**; all workflow steps succeeded. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-239-ce3343a.
+- SHA-256: `e1196f1b8460e000bce511cad6e0f779addf6aa0a77f7de440ed733d4dad482d`.
+
 - 2026-12-22 — Team inventory task tenant-isolation regression coverage
 - Added HTTP coverage for owner/admin task visibility, rejection of cross-business task updates and creation, and sales-role restrictions. Existing authorization behavior is preserved.
 - Validation: PASS — GitHub Actions #237, **222 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.
