@@ -108,6 +108,22 @@ test('seller inquiry APIs enforce tenant boundaries, assignment visibility and a
     });
     assert.equal(response.status, 403, 'sales role cannot bulk update inquiries');
 
+    response = await fetch(base + '/api/me/inquiries/bulk-assign', {
+      method: 'POST', headers: adminA.headers,
+      body: JSON.stringify({ ids: [inquiryA, 17], assignee_id: null })
+    });
+    assert.equal(response.status, 400, 'malformed mixed IDs reject the entire bulk assignment');
+    assert.equal(db.prepare('SELECT assignee_id FROM inquiry_assignments WHERE inquiry_id=?').get(inquiryA).assignee_id, salesA.id,
+      'malformed bulk assignment does not remove the existing assignment');
+
+    response = await fetch(base + '/api/me/inquiries/bulk-update', {
+      method: 'POST', headers: adminA.headers,
+      body: JSON.stringify({ ids: [inquiryA, null], status: 'closed' })
+    });
+    assert.equal(response.status, 400, 'malformed mixed IDs reject the entire bulk update');
+    const unchanged = db.prepare('SELECT seller_status FROM inquiries WHERE id=?').get(inquiryA);
+    assert.equal(unchanged.seller_status, 'new', 'malformed bulk update does not change the valid inquiry');
+
     response = await fetch(base + '/api/me/inquiries/export', { headers: salesA.headers });
     assert.equal(response.status, 403, 'sales role cannot export the full business inquiry list');
   } finally {

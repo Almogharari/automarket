@@ -700,8 +700,8 @@ const server=http.createServer(async(req,res)=>{try{
  }
  if(req.method==='POST'&&url.pathname==='/api/me/inquiries/bulk-assign'){
   if(!me)return json(res,401,{error:'login_required'});const tm=teamOwnerForUser(me.id),role=tm?.role||'owner',ownerId=tm?.owner_id||me.id;if(!['owner','admin'].includes(role))return json(res,403,{error:'team_bulk_restricted'});
-  const x=await body(req),ids=Array.isArray(x.ids)?[...new Set(x.ids.filter(v=>typeof v==='string'&&v.length>0&&v.length<=80))]:[],assigneeId=x.assignee_id===null||x.assignee_id===''?null:String(x.assignee_id||'');
-  if(!ids.length||ids.length>50||Object.keys(x).some(k=>!['ids','assignee_id'].includes(k))||(!assigneeId&&x.assignee_id!==null&&x.assignee_id!==''))return json(res,400,{error:'invalid_bulk_assignment',message:'יש לבחור עד 50 פניות ואיש צוות תקין או להסיר שיוך.'});
+  const x=await body(req),rawIds=x.ids,ids=Array.isArray(rawIds)&&rawIds.every(v=>typeof v==='string'&&v.length>0&&v.length<=80)?[...new Set(rawIds)]:[],assigneeId=x.assignee_id===null||x.assignee_id===''?null:String(x.assignee_id||'');
+  if(!Array.isArray(rawIds)||!rawIds.length||rawIds.length>50||ids.length!==rawIds.length||Object.keys(x).some(k=>!['ids','assignee_id'].includes(k))||(!assigneeId&&x.assignee_id!==null&&x.assignee_id!==''))return json(res,400,{error:'invalid_bulk_assignment',message:'יש לבחור עד 50 פניות ואיש צוות תקין או להסיר שיוך.'});
   if(assigneeId){const member=teamMembership(ownerId,assigneeId);if(!member||member.role==='owner')return json(res,400,{error:'invalid_assignee'});}
   const placeholders=ids.map(()=>'?').join(',');const rows=db.prepare(`SELECT i.id,a.assignee_id FROM inquiries i JOIN listings l ON l.id=i.listing_id LEFT JOIN inquiry_assignments a ON a.inquiry_id=i.id AND a.owner_id=l.seller_id WHERE l.seller_id=? AND i.id IN (${placeholders})`).all(ownerId,...ids);
   if(rows.length!==ids.length)return json(res,404,{error:'inquiry_not_found',message:'חלק מהפניות אינן שייכות לעסק. לא בוצע שינוי.'});
@@ -715,9 +715,9 @@ const server=http.createServer(async(req,res)=>{try{
  }
  if(req.method==='POST'&&url.pathname==='/api/me/inquiries/bulk-update'){
   if(!me)return json(res,401,{error:'login_required'});const tm=teamOwnerForUser(me.id),role=tm?.role||'owner',ownerId=tm?.owner_id||me.id;if(!['owner','admin'].includes(role))return json(res,403,{error:'team_bulk_restricted'});
-  const x=await body(req),ids=Array.isArray(x.ids)?[...new Set(x.ids.filter(v=>typeof v==='string'&&v.length<=80))]:[];
+  const x=await body(req),rawIds=x.ids,ids=Array.isArray(rawIds)&&rawIds.every(v=>typeof v==='string'&&v.length>0&&v.length<=80)?[...new Set(rawIds)]:[];
   const hasStatus=Object.hasOwn(x,'status'),hasPriority=Object.hasOwn(x,'priority'),hasFollowUp=Object.hasOwn(x,'follow_up_at');
-  if(!ids.length||ids.length>50||(!hasStatus&&!hasPriority&&!hasFollowUp)||Object.keys(x).some(k=>!['ids','status','priority','follow_up_at'].includes(k)))return json(res,400,{error:'invalid_bulk_inquiry_request',message:'יש לבחור עד 50 פניות ולציין לפחות שדה אחד לעדכון.'});
+  if(!Array.isArray(rawIds)||!rawIds.length||rawIds.length>50||ids.length!==rawIds.length||(!hasStatus&&!hasPriority&&!hasFollowUp)||Object.keys(x).some(k=>!['ids','status','priority','follow_up_at'].includes(k)))return json(res,400,{error:'invalid_bulk_inquiry_request',message:'יש לבחור עד 50 פניות ולציין לפחות שדה אחד לעדכון.'});
   if(hasStatus&&!['new','contacted','closed'].includes(x.status))return json(res,400,{error:'invalid_inquiry_status'});
   if(hasPriority&&!['high','normal','low'].includes(x.priority))return json(res,400,{error:'invalid_inquiry_priority'});
   if(hasFollowUp&&x.follow_up_at!==null&&x.follow_up_at!==''&&(typeof x.follow_up_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.follow_up_at)||new Date(x.follow_up_at+'T00:00:00Z').toISOString().slice(0,10)!==x.follow_up_at))return json(res,400,{error:'invalid_follow_up_date'});
