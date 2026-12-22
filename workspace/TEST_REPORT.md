@@ -1,8 +1,8 @@
 - 2026-12-22 — Business tenant self-favorite boundary
 - Added HTTP regression coverage for owner/admin/sales ownership markers in listing collection and detail responses, blocked tenant self-favorites and successful external buyer favorite.
-- Validation: PASS — GitHub Actions #278, **228 tests passed, 0 failed**; WebKit workflow #37 passed. All backup workflow steps succeeded; ZIP integrity, SHA-256 and clean restore verified.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-278-6629ef0.
-- SHA-256: `eafcfa74483326fbc4363e216b3365dedb601e9ebcbe60e8f06d4b65636591ce`.
+- Validation: PASS — GitHub Actions #279, **228 tests passed, 0 failed**; WebKit workflow #38 passed. All backup workflow steps succeeded; ZIP integrity, SHA-256 and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-279-ac8e920.
+- SHA-256: `8ce6c5a2613e63faaa355fb1f18b894ea03c61ca0c6cef0cc5f3326b57c7016a`.
 
 - 2026-12-22 — Bulk inquiry follow-up date validation
 - Bulk inquiry updates now validate calendar dates without calling toISOString on an invalid Date, returning HTTP 400 for impossible dates instead of an internal server error.
