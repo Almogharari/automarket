@@ -1,3 +1,8 @@
+- 2026-12-22 — Corrected business-scoped inquiry metrics
+- Team admins now receive top-listing inquiry metrics for the owning business rather than an empty result caused by filtering with the admin's personal user ID.
+- Added an HTTP regression test for business-admin metrics and tenant-scoped listing aggregation.
+- Validation: pending GitHub Actions.
+
 - 2026-12-22 — Prevented business self-inquiries
 - Inquiry creation now resolves the actor's business tenant before checking listing ownership. Owners, admins and sales users cannot create buyer leads for listings owned by their own business.
 - Added HTTP regression coverage for all three roles and verified that no inquiry records are persisted.

@@ -1,3 +1,7 @@
+- 2026-12-22 — Business inquiry metrics tenant scope
+- Added regression coverage proving a business admin sees top-listing inquiry counts from the business tenant.
+- Validation: pending GitHub Actions.
+
 - 2026-12-22 — Business self-inquiry authorization
 - Added regression coverage for owner, admin and sales accounts attempting to inquire about their own business listing. All are rejected and no inquiry is written.
 - Validation: PASS — GitHub Actions #233, **220 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup and clean restore verified.

@@ -150,3 +150,24 @@ test('business owners and their team members cannot create buyer inquiries for t
     db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(owner.id, admin.id, sales.id);
   }
 });
+
+
+test('business admin inquiry metrics include the owning business top listings', async () => {
+  const owner = createUser(randomUUID(), 'Metrics Business');
+  const admin = createUser(randomUUID(), 'Metrics Admin');
+  const listingId = randomUUID(), inquiryId = randomUUID(), now = new Date().toISOString();
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(owner.id, admin.id, 'admin', now);
+  createListing(listingId, owner.id); createInquiry(inquiryId, listingId);
+  try {
+    const response = await fetch(base + '/api/me/inquiries/metrics?range=all', { headers: admin.headers });
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.equal(data.total, 1); assert.equal(data.top_listings.length, 1);
+    assert.equal(data.top_listings[0].id, listingId); assert.equal(data.top_listings[0].inquiries, 1);
+  } finally {
+    db.prepare('DELETE FROM inquiries WHERE id=?').run(inquiryId); db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id=?').run(owner.id, admin.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(owner.id, admin.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(owner.id, admin.id);
+  }
+});
