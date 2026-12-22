@@ -1,3 +1,7 @@
+- 2026-12-22 — Team inventory task tenant-isolation regression coverage
+- Added HTTP coverage for owner/admin task visibility, rejection of cross-business task updates and creation, and sales-role restrictions. Existing authorization behavior is preserved.
+- Validation: pending GitHub Actions.
+
 - 2026-12-22 — Corrected business-scoped inquiry metrics
 - Team admins now receive top-listing inquiry metrics for the owning business rather than an empty result caused by filtering with the admin's personal user ID.
 - Added an HTTP regression test for business-admin metrics and tenant-scoped listing aggregation.

@@ -1,3 +1,7 @@
+- 2026-12-22 — Team inventory task authorization
+- Added a dedicated HTTP test proving task lists are tenant-scoped, cross-tenant task updates and creation are rejected without writes, and sales users cannot access task administration.
+- Validation: pending GitHub Actions.
+
 - 2026-12-22 — Business inquiry metrics tenant scope
 - Added regression coverage proving a business admin sees top-listing inquiry counts from the business tenant.
 - Validation: PASS — GitHub Actions #235, **221 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.
