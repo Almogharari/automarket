@@ -47,10 +47,10 @@
 - SHA-256: `b3c4bec5169651d3b4cd46bbf4957098e3ce84301ed0d29299a51850776b3f77`.
 - Origin/CSRF: בקשות עם אותו host אך פרוטוקול שונה נדחות; מאחורי reverse proxy נבדק X-Forwarded-Proto רק עם TRUST_PROXY=1.
 - בדיקות הרגרסיה כוללות דחיית שינוי נתונים בבקשת scheme mismatch ותמיכה בפרוקסי HTTPS מהימן.
-- GitHub Actions #268: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #27: **success** — בדיקות מובייל/מחשב, RTL ורוחב 320px.
-- גיבוי #268 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-268-936ed5e.
-- SHA-256: `bd5b72b68ce85be9989103f8436b1088aec9a01e657542efc61f1f02d4c23ec4`.
+- GitHub Actions #269: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
+- WebKit workflow #28: **success** — בדיקות מובייל/מחשב, RTL ורוחב 320px.
+- גיבוי #269 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-269-f8bc127.
+- SHA-256: `3b9dda5f933817814dd3c7dc1d97ab4a69746dad59d6ea4bc2597add94d24ef9`.
 - GitHub Actions #260: **226 בדיקות עברו, 0 נכשלו**; כל שלבי ה־workflow הצליחו.
 - גיבוי #260 אומת: SHA-256, תקינות ZIP ושחזור נקי.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-260-f2ea1f2.
