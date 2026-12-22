@@ -2,9 +2,9 @@
 - Public listing collection and detail responses now mark a business listing as owned by the owner, admin and sales team accounts in that tenant, not only the owner login.
 - Favorite creation rejects self-favorites across the whole business tenant while preserving independent buyer favorites.
 - Added HTTP regression coverage for owner, admin, sales and external buyer behavior, including ownership markers in collection and detail responses.
-- Validation: GitHub Actions #277 — **228 tests passed, 0 failed**; WebKit workflow #36 passed. Backup ZIP, SHA-256, integrity and clean restore verified.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-277-7b581d6.
-- SHA-256: `f07d442781e2cb5c13f52c29451466d19207bbd0a33bbacd41ef6e87c524f7a1`.
+- Validation: GitHub Actions #278 — **228 tests passed, 0 failed**; WebKit workflow #37 passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-278-6629ef0.
+- SHA-256: `eafcfa74483326fbc4363e216b3365dedb601e9ebcbe60e8f06d4b65636591ce`.
 
 - 2026-12-22 — Bulk inquiry follow-up date validation
 - Bulk inquiry updates now validate calendar dates without calling toISOString on an invalid Date, returning HTTP 400 for impossible dates instead of an internal server error.
