@@ -1,3 +1,9 @@
+- 2026-12-22 — API request-body validation
+- Regression coverage verifies malformed JSON, null, arrays, strings and numbers are rejected with HTTP 400; no invitation records are created.
+- GitHub Actions #230: `npm run validate` PASS — **219 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-230-d8a0243.
+- SHA-256: `94cf04c5bf12d43db89a271b6a1ce7e841ddd55badba292bcde8172627fe920a`.
+
 ## 2026-12-22 — buyer and seller acceptance journey expansion
 - Extended the end-to-end HTTP journey to cover seller inventory retrieval, pausing a published listing, public-search removal, resuming into pending review, and admin republishing before public visibility returns.
 - Existing journey continues to cover listing creation, buyer search/detail, favorites, inquiry submission, seller inbox, notifications and tenant isolation.

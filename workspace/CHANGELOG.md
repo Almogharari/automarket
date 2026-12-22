@@ -1,3 +1,10 @@
+- 2026-12-22 — API request-body hardening
+- Malformed JSON and valid JSON values that are not objects now return HTTP 400 with `invalid_json_body`, rather than surfacing as HTTP 500 or reaching route logic.
+- Added five HTTP regression cases and verified no team invitation is written for invalid bodies.
+- GitHub Actions #230: `npm run validate` PASS — **219 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-230-d8a0243.
+- SHA-256: `94cf04c5bf12d43db89a271b6a1ce7e841ddd55badba292bcde8172627fe920a`.
+
 ## 2026-12-22 — buyer and seller acceptance journey expansion
 - Expanded the integrated buyer/seller journey with seller inventory retrieval and listing pause/resume management.
 - Verified paused listings disappear from public search and resumed listings remain private until admin review republishes them.
