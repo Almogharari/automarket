@@ -1,3 +1,7 @@
+- 2026-12-22 — Business self-inquiry authorization
+- Added regression coverage for owner, admin and sales accounts attempting to inquire about their own business listing. All are rejected and no inquiry is written.
+- Validation status: pending GitHub Actions.
+
 - 2026-12-22 — API request-body validation
 - Regression coverage verifies malformed JSON, null, arrays, strings and numbers are rejected with HTTP 400; no invitation records are created.
 - GitHub Actions #230: `npm run validate` PASS — **219 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup and clean restore verified.

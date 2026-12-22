@@ -118,3 +118,35 @@ test('seller inquiry APIs enforce tenant boundaries, assignment visibility and a
     db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(ownerA.id, ownerB.id, adminA.id, salesA.id);
   }
 });
+
+
+test('business owners and their team members cannot create buyer inquiries for their own listings', async () => {
+  const owner = createUser(randomUUID(), 'Own Listing Business');
+  const admin = createUser(randomUUID(), 'Own Listing Admin');
+  const sales = createUser(randomUUID(), 'Own Listing Sales');
+  const listingId = randomUUID();
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+    .run(owner.id, admin.id, 'admin', now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+    .run(owner.id, sales.id, 'sales', now);
+  createListing(listingId, owner.id);
+  try {
+    for (const actor of [owner, admin, sales]) {
+      const response = await fetch(base + '/api/inquiries', {
+        method: 'POST', headers: actor.headers,
+        body: JSON.stringify({ listing_id: listingId, message: 'I would like to know more about this vehicle.' })
+      });
+      assert.equal(response.status, 400, 'all accounts belonging to the seller tenant are treated as the listing owner');
+      assert.equal((await response.json()).error, 'invalid_inquiry');
+    }
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE listing_id=?').get(listingId).n, 0,
+      'no self-generated lead is persisted for the business');
+  } finally {
+    db.prepare('DELETE FROM inquiries WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id IN (?,?)').run(owner.id, admin.id, sales.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(owner.id, admin.id, sales.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(owner.id, admin.id, sales.id);
+  }
+});

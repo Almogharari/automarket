@@ -1,3 +1,8 @@
+- 2026-12-22 — Prevented business self-inquiries
+- Inquiry creation now resolves the actor's business tenant before checking listing ownership. Owners, admins and sales users cannot create buyer leads for listings owned by their own business.
+- Added HTTP regression coverage for all three roles and verified that no inquiry records are persisted.
+- Validation status: pending GitHub Actions.
+
 - 2026-12-22 — API request-body hardening
 - Malformed JSON and valid JSON values that are not objects now return HTTP 400 with `invalid_json_body`, rather than surfacing as HTTP 500 or reaching route logic.
 - Added five HTTP regression cases and verified no team invitation is written for invalid bodies.

@@ -830,7 +830,8 @@ const server=http.createServer(async(req,res)=>{try{
   if(limited(`inquiry:${me.id}`,15))return json(res,429,{error:'rate_limited',message:'נשלחו יותר מדי פניות בזמן קצר. נסו שוב מאוחר יותר.'});
   const x=await body(req),listingId=String(x.listing_id||''),message=typeof x.message==='string'?x.message.trim():'';
   const listing=db.prepare("SELECT id,seller_id FROM listings WHERE id=? AND status='published'").get(listingId);
-  if(!listing||listing.seller_id===me.id||message.length<5||message.length>1000||/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(message))return json(res,400,{error:'invalid_inquiry',message:'יש לבדוק את פרטי הפנייה. ההודעה צריכה להכיל 5 עד 1,000 תווים.'});
+  const reporterOwnerId=teamOwnerForUser(me.id)?.owner_id||me.id;
+  if(!listing||listing.seller_id===reporterOwnerId||message.length<5||message.length>1000||/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(message))return json(res,400,{error:'invalid_inquiry',message:'יש לבדוק את פרטי הפנייה. ההודעה צריכה להכיל 5 עד 1,000 תווים.'});
   db.exec('BEGIN IMMEDIATE');
   try{
    const duplicate=db.prepare("SELECT id FROM inquiries WHERE buyer_id=? AND listing_id=? AND message=? AND created_at>=? ORDER BY created_at DESC LIMIT 1").get(me.id,listingId,message,new Date(Date.now()-10*60*1000).toISOString());
