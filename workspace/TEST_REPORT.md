@@ -1,3 +1,7 @@
+- 2026-12-22 — Business tenant self-favorite boundary
+- Added HTTP regression coverage for owner/admin/sales listing ownership markers, blocked tenant self-favorites and successful external buyer favorite.
+- Validation: pending GitHub Actions for this commit.
+
 - 2026-12-22 — Bulk inquiry follow-up date validation
 - Bulk inquiry updates now validate calendar dates without calling toISOString on an invalid Date, returning HTTP 400 for impossible dates instead of an internal server error.
 - Added HTTP regression checks for invalid month and normalized-but-impossible day values; both preserve the inquiry's existing follow-up date.

@@ -1,3 +1,8 @@
+- 2026-12-22 — Business tenant self-favorite boundary
+- Public listing results now mark a business listing as owned by the owner, admin and sales team accounts in that tenant, not only the owner login.
+- Favorite creation rejects self-favorites across the whole business tenant while preserving independent buyer favorites.
+- Added HTTP regression coverage for owner, admin, sales and external buyer behavior.
+
 - 2026-12-22 — Bulk inquiry follow-up date validation
 - Bulk inquiry updates now validate calendar dates without calling toISOString on an invalid Date, returning HTTP 400 for impossible dates instead of an internal server error.
 - Added HTTP regression checks for invalid month and normalized-but-impossible day values; both preserve the inquiry's existing follow-up date.

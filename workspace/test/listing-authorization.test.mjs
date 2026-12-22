@@ -258,3 +258,43 @@ test('business owners and their team members cannot report their own business li
     db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(ownerId,memberId,buyerId);
   }
 });
+
+test('business owners and team members cannot favorite their own business listings and see them marked as own', async () => {
+  const ownerId = randomUUID(), adminId = randomUUID(), salesId = randomUUID(), buyerId = randomUUID();
+  const listingId = randomUUID(), now = new Date().toISOString();
+  const owner = createUser(ownerId, 'Favorite Business Owner', 'business', 'basic');
+  const admin = createUser(adminId, 'Favorite Business Admin');
+  const sales = createUser(salesId, 'Favorite Business Sales');
+  const buyer = createUser(buyerId, 'Independent Favorite Buyer');
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerId, adminId, 'admin', now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerId, salesId, 'sales', now);
+  createListing(listingId, ownerId, 'published');
+  try {
+    for (const actor of [owner, admin, sales]) {
+      const response = await fetch(base + '/api/listings');
+      assert.equal(response.status, 200);
+      const ownListing = (await response.json()).items.find(item => item.id === listingId);
+      assert.equal(ownListing?.is_own, 1, 'all accounts in the seller tenant see the listing as their own');
+
+      const favorite = await fetch(base + '/api/me/favorites', {
+        method: 'POST', headers: actor.headers,
+        body: JSON.stringify({ listing_id: listingId })
+      });
+      assert.equal(favorite.status, 404, 'seller owner and team members cannot favorite their own business listing');
+    }
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=?').get(listingId).n, 0);
+
+    const buyerFavorite = await fetch(base + '/api/me/favorites', {
+      method: 'POST', headers: buyer.headers,
+      body: JSON.stringify({ listing_id: listingId })
+    });
+    assert.equal(buyerFavorite.status, 201, 'an independent buyer can favorite the business listing');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=? AND user_id=?').get(listingId, buyerId).n, 1);
+  } finally {
+    db.prepare('DELETE FROM favorites WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id IN (?,?)').run(ownerId, adminId, salesId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?)').run(ownerId, adminId, salesId, buyerId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(ownerId, adminId, salesId, buyerId);
+  }
+});
