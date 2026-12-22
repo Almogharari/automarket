@@ -37,14 +37,14 @@
 3. **חיבור שירותים חיצוניים** — תשלומים ודוא״ל/SMS אינם מחוברים; נדרש לבחור ספקים ולספק הרשאות/מפתחות לפני הפעלה. התראות בתוך האפליקציה פועלות בנפרד.
 
 ## מצב מאומת אחרון
-- GitHub Actions #259: **226 בדיקות עברו, 0 נכשלו**; כל שלבי ה־workflow הצליחו.
-- גיבוי #259 אומת: SHA-256, תקינות ZIP ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-259-b93cb2e.
-- SHA-256: `914fe14862752a5082723b2b36f14f5c24bf01ac48c82fda932f2927f2e5e4f5`.
-- WebKit browser workflow #18: **success** — iPhone 13 emulation, RTL, search input, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Production preflight script: `node scripts/production-preflight.mjs`; production setup guide: `PRODUCTION_READINESS.md`.
+- GitHub Actions #260: **226 בדיקות עברו, 0 נכשלו**; כל שלבי ה־workflow הצליחו.
+- גיבוי #260 אומת: SHA-256, תקינות ZIP ושחזור נקי.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-260-f2ea1f2.
+- SHA-256: `7bbb7ae4746e7b7ea006c43c6fad44de0a16ebca21a71ef7937c05416f463824`.
+- WebKit browser workflow #19: **success** — iPhone 13 emulation, RTL, search input, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Production preflight: `npm run preflight:production`; guide: `PRODUCTION_READINESS.md`.
 - Admin authorization regression suite covers missing/invalid admin credentials and verifies no unauthorized data mutation.
-- Listing form temporal-dead-zone bug fixed; searchable picker initialization now uses the already-initialized form reference.
+- Listing form temporal-dead-zone bug fixed; vehicle pickers now use the already-initialized form reference.
 - Mobile and desktop horizontal overflow fixes verified in WebKit.
 ---
 

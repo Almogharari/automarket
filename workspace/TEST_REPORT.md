@@ -1,3 +1,10 @@
+- 2026-12-22 — Final verified handoff
+- GitHub Actions #260: **226 tests passed, 0 failed**; all validation and backup steps succeeded.
+- WebKit workflow #19: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search input, desktop layout and no uncaught JavaScript errors.
+- Backup SHA-256, ZIP integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-260-f2ea1f2.
+- SHA-256: `7bbb7ae4746e7b7ea006c43c6fad44de0a16ebca21a71ef7937c05416f463824`.
+
 - 2026-12-22 — WebKit, admin authorization and production preflight
 - Added admin API authorization regression coverage; invalid/missing credentials cannot read or mutate administrative data.
 - Added production preflight checks and deployment readiness documentation.
