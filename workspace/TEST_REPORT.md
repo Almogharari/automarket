@@ -1,3 +1,10 @@
+- 2026-12-22 — Bulk inquiry follow-up date validation
+- Bulk inquiry updates now validate calendar dates without calling toISOString on an invalid Date, returning HTTP 400 for impossible dates instead of an internal server error.
+- Added HTTP regression checks for invalid month and normalized-but-impossible day values; both preserve the inquiry's existing follow-up date.
+- Validation: GitHub Actions #265 — **227 tests passed, 0 failed**; WebKit workflow #24 passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-265-80635c1.
+- SHA-256: `b3c4bec5169651d3b4cd46bbf4957098e3ce84301ed0d29299a51850776b3f77`.
+
 - 2026-12-22 — Origin scheme / CSRF regression
 - Added tests for same-host wrong-scheme rejection, trusted reverse-proxy HTTPS handling, and unchanged user data after rejected requests.
 - Validation: PASS — GitHub Actions #263, **227 tests passed, 0 failed**; WebKit workflow #22 passed. Backup ZIP, SHA-256, integrity and clean restore verified.
