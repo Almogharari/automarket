@@ -1,7 +1,9 @@
 - 2026-12-22 — Prevented business self-inquiries
 - Inquiry creation now resolves the actor's business tenant before checking listing ownership. Owners, admins and sales users cannot create buyer leads for listings owned by their own business.
 - Added HTTP regression coverage for all three roles and verified that no inquiry records are persisted.
-- Validation status: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #233, **220 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-233-0f874a5.
+- SHA-256: `d71a2fa820da92b0fd02eb456106fcd86f6b337b4f0ab18948bd08b9362a67f8`.
 
 - 2026-12-22 — API request-body hardening
 - Malformed JSON and valid JSON values that are not objects now return HTTP 400 with `invalid_json_body`, rather than surfacing as HTTP 500 or reaching route logic.

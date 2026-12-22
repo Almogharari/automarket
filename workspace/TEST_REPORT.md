@@ -1,6 +1,8 @@
 - 2026-12-22 — Business self-inquiry authorization
 - Added regression coverage for owner, admin and sales accounts attempting to inquire about their own business listing. All are rejected and no inquiry is written.
-- Validation status: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #233, **220 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-233-0f874a5.
+- SHA-256: `d71a2fa820da92b0fd02eb456106fcd86f6b337b4f0ab18948bd08b9362a67f8`.
 
 - 2026-12-22 — API request-body validation
 - Regression coverage verifies malformed JSON, null, arrays, strings and numbers are rejected with HTTP 400; no invitation records are created.
