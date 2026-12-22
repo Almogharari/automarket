@@ -43,6 +43,7 @@ try {
     width: innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
     overflow: [...document.querySelectorAll('body *')].map(el => { const r = el.getBoundingClientRect(); return { tag: el.tagName, id: el.id, className: typeof el.className === 'string' ? el.className.slice(0,100) : '', left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) }; }).filter(x => x.right > innerWidth + 1 || x.left < -1).slice(0,30),
+    scrollContainers: [...document.querySelectorAll('html,body,body *')].map(el => ({tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className.slice(0,100):'',clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,overflowX:getComputedStyle(el).overflowX})).filter(x=>x.scrollWidth>x.clientWidth+1).slice(0,30),
     direction: document.documentElement.dir,
     language: document.documentElement.lang,
     viewport: document.querySelector('meta[name="viewport"]')?.content,
