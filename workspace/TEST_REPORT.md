@@ -1,6 +1,8 @@
 - 2026-12-22 — Business inquiry metrics tenant scope
 - Added regression coverage proving a business admin sees top-listing inquiry counts from the business tenant.
-- Validation: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #235, **221 tests passed, 0 failed, 0 skipped**; backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-235-303bc40.
+- SHA-256: `6c2c02b1510d0e3b6a9dcdc369171871e81330893552dba61d644300bb72bcfe`.
 
 - 2026-12-22 — Business self-inquiry authorization
 - Added regression coverage for owner, admin and sales accounts attempting to inquire about their own business listing. All are rejected and no inquiry is written.

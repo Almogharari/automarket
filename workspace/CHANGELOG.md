@@ -1,7 +1,9 @@
 - 2026-12-22 — Corrected business-scoped inquiry metrics
 - Team admins now receive top-listing inquiry metrics for the owning business rather than an empty result caused by filtering with the admin's personal user ID.
 - Added an HTTP regression test for business-admin metrics and tenant-scoped listing aggregation.
-- Validation: pending GitHub Actions.
+- Validation: PASS — GitHub Actions #235, **221 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-235-303bc40.
+- SHA-256: `6c2c02b1510d0e3b6a9dcdc369171871e81330893552dba61d644300bb72bcfe`.
 
 - 2026-12-22 — Prevented business self-inquiries
 - Inquiry creation now resolves the actor's business tenant before checking listing ownership. Owners, admins and sales users cannot create buyer leads for listings owned by their own business.
