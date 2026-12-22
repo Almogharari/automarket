@@ -46,7 +46,7 @@ test('changing signed-in accounts resets the seller form and selected local phot
   const source = between('async function refreshMe()', 'async function refreshSellerPlan()');
   assert.match(source, /previousUserId=currentUser\?\.id\|\|null/);
   assert.match(source, /previousUserId!==nextUserId/);
-  assert.match(source, /listingForm\?\.reset\(\)/);
+  assert.match(source, /document\.querySelector\('#listing'\)\?\.reset\(\)/);
   assert.match(source, /clearListingPhotoPreview\(\)/);
   assert.match(source, /setPublishStep\(1,\{skipValidation:true\}\)/);
 });

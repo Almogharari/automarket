@@ -7,7 +7,7 @@ const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf
 test('make, model and city fields use the searchable picker while retaining datalist sources', () => {
   assert.match(html, /attachVehiclePicker\(makeField,'vehicleMakeOptions'\)/);
   assert.match(html, /attachVehiclePicker\(modelField,'vehicleModelOptions'\)/);
-  assert.match(html, /attachVehiclePicker\(listingForm\.elements\.namedItem\('city'\),'vehicleCityOptions'\)/);
+  assert.match(html, /attachVehiclePicker\(listingFormElement\.elements\.namedItem\('city'\),'vehicleCityOptions'\)/);
   assert.match(html, /field\.removeAttribute\('list'\)/);
   assert.match(html, /field\.dataset\.searchablePicker='true'/);
 });
