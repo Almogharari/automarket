@@ -26,12 +26,18 @@ after(async () => {
 test('new-listing alerts use the same all-token search semantics as public search', async () => {
   const buyerId = randomUUID(), sellerId = randomUUID(), listingId = randomUUID(), searchId = randomUUID();
   const now = new Date().toISOString();
+  const adminId = randomUUID(), salesId = randomUUID();
   const token = randomBytes(32).toString('base64url');
   const tokenHash = createHash('sha256').update(token).digest('hex');
-  for (const [id,name] of [[buyerId,'Search Buyer'],[sellerId,'Search Seller']]) {
+  for (const [id,name] of [[buyerId,'Search Buyer'],[sellerId,'Search Seller'],[adminId,'Search Business Admin'],[salesId,'Search Business Sales']]) {
     db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
       .run(id,name,`saved-search-${id}@example.test`,'0501234567','test-only',now);
   }
+  db.prepare("UPDATE users SET seller_type='business' WHERE id=?").run(sellerId);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(sellerId,adminId,'admin',now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(sellerId,salesId,'sales',now);
+  db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)').run(randomUUID(),adminId,'חיפוש מנהל',JSON.stringify({q:'Toyota'}),now,now);
+  db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)').run(randomUUID(),salesId,'חיפוש מכירות',JSON.stringify({q:'Toyota'}),now,now);
   db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
     .run(tokenHash,buyerId,new Date(Date.now()+86400000).toISOString(),now);
   db.prepare('INSERT INTO saved_searches(id,user_id,name,filters_json,alert_enabled,created_at,updated_at) VALUES(?,?,?,?,1,?,?)')
@@ -49,6 +55,8 @@ test('new-listing alerts use the same all-token search semantics as public searc
     });
     assert.equal(response.status,200);
     assert.equal((await response.json()).search_notified,1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE listing_id=? AND user_id IN (?,?) AND type='new_listing'").get(listingId,adminId,salesId).n, 0,
+      'business team members do not receive buyer alerts for their own tenant listing');
     const notice=db.prepare("SELECT type,message FROM notifications WHERE user_id=? AND listing_id=?").get(buyerId,listingId);
     assert.equal(notice.type,'new_listing');
     assert.match(notice.message,/טויוטה עם מצלמה/);
@@ -58,8 +66,10 @@ test('new-listing alerts use the same all-token search semantics as public searc
     assert.equal(db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND listing_id=? AND type='new_listing'").get(buyerId,nonMatchId).n,0);
   } finally {
     db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listingId,nonMatchId);
-    db.prepare('DELETE FROM sessions WHERE user_id=?').run(buyerId);
-    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyerId,sellerId);
+    db.prepare('DELETE FROM saved_searches WHERE user_id IN (?,?,?)').run(buyerId,adminId,salesId);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? AND user_id IN (?,?)').run(sellerId,adminId,salesId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(buyerId,adminId,salesId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(buyerId,sellerId,adminId,salesId);
   }
 });
 
