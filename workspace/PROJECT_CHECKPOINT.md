@@ -41,25 +41,11 @@
 
 ## מצב מאומת אחרון
 - תיקון תאריך חזרה ב־bulk update: תאריכים לא קיימים נדחים ב־400; לא מתבצע שינוי בפנייה.
-- GitHub Actions #265: **227 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #24: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
-- גיבוי #265 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-265-80635c1.
-- SHA-256: `b3c4bec5169651d3b4cd46bbf4957098e3ce84301ed0d29299a51850776b3f77`.
-- Origin/CSRF: בקשות עם אותו host אך פרוטוקול שונה נדחות; מאחורי reverse proxy נבדק X-Forwarded-Proto רק עם TRUST_PROXY=1.
-- בדיקות הרגרסיה כוללות דחיית שינוי נתונים בבקשת scheme mismatch ותמיכה בפרוקסי HTTPS מהימן.
-- GitHub Actions #270: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #29: **success** — בדיקות מובייל/מחשב, RTL ורוחב 320px.
-- גיבוי #270 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-270-a5925d9.
-- SHA-256: `710fad0fdcfe1e86a328d669831632f8267ff687eacb23b873d3753d0086fea7`.
-- GitHub Actions #260: **226 בדיקות עברו, 0 נכשלו**; כל שלבי ה־workflow הצליחו.
-- גיבוי #260 אומת: SHA-256, תקינות ZIP ושחזור נקי.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-260-f2ea1f2.
-- SHA-256: `7bbb7ae4746e7b7ea006c43c6fad44de0a16ebca21a71ef7937c05416f463824`.
-- WebKit browser workflow #19: **success** — iPhone 13 emulation, RTL, search input, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Production preflight: `npm run preflight:production`; guide: `PRODUCTION_READINESS.md`.
-- Admin authorization regression suite covers missing/invalid admin credentials and verifies no unauthorized data mutation.
-- Listing form temporal-dead-zone bug fixed; vehicle pickers now use the already-initialized form reference.
-- Mobile and desktop horizontal overflow fixes verified in WebKit.
+- זיהוי בעלות עסקית: בעלים, מנהל ומכירות מזוהים כבעלי המודעות גם בתוצאות החיפוש וגם במסך פרטי המודעה; לא ניתן לשמור מודעת עסק במועדפים על ידי משתמש מאותו עסק.
+- GitHub Actions #272: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
+- WebKit workflow #31: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
+- גיבוי #272 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-272-f0e238a.
+- SHA-256: `bcb447987ca0fe49534d86ebc322424a0d833f892b0ca3cc0bed0005d452a5a2`.
 ---
 
 ## v4.9.61 — photo upload publication-race hardening
