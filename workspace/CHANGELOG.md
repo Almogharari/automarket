@@ -2,9 +2,9 @@
 - CSRF Origin validation now compares protocol as well as host, preventing same-host HTTP/HTTPS scheme confusion.
 - Trusted TLS reverse-proxy support is opt-in via TRUST_PROXY=1; deployment documentation requires the proxy to overwrite client-supplied X-Forwarded-Proto and prevent direct public access to the Node service.
 - Added regression coverage for scheme mismatch, unchanged user data on rejection, trusted HTTPS proxy acceptance and mismatched forwarded scheme rejection.
-- Validation: GitHub Actions #262 — **227 tests passed, 0 failed**; WebKit workflow #21 succeeded. Backup ZIP, SHA-256, integrity and clean restore verified.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-262-9b4d9a5.
-- SHA-256: `412947f83e50b1e9ac6701b181b0f7f7f5535a0064273f195efbe6e1d35eb580`.
+- Validation: GitHub Actions #263 — **227 tests passed, 0 failed**; WebKit workflow #22 succeeded. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-263-26a5c21.
+- SHA-256: `ea292416b47531732927e621716616c874f67600fa9038bfc5279930baecfeaa`.
 
 - 2026-12-22 — Final verified handoff: AutoMarket security, WebKit and production readiness
 - Confirmed admin authorization tests, production preflight, continuity requirements and current documentation.

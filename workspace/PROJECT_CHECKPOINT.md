@@ -40,10 +40,10 @@
 ## מצב מאומת אחרון
 - Origin/CSRF: בקשות עם אותו host אך פרוטוקול שונה נדחות; מאחורי reverse proxy נבדק X-Forwarded-Proto רק עם TRUST_PROXY=1.
 - בדיקות הרגרסיה כוללות דחיית שינוי נתונים בבקשת scheme mismatch ותמיכה בפרוקסי HTTPS מהימן.
-- GitHub Actions #262: **227 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #21: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, desktop layout וללא שגיאות JavaScript.
-- גיבוי #262 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-262-9b4d9a5.
-- SHA-256: `412947f83e50b1e9ac6701b181b0f7f7f5535a0064273f195efbe6e1d35eb580`.
+- GitHub Actions #263: **227 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
+- WebKit workflow #22: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, desktop layout וללא שגיאות JavaScript.
+- גיבוי #263 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-263-26a5c21.
+- SHA-256: `ea292416b47531732927e621716616c874f67600fa9038bfc5279930baecfeaa`.
 - GitHub Actions #260: **226 בדיקות עברו, 0 נכשלו**; כל שלבי ה־workflow הצליחו.
 - גיבוי #260 אומת: SHA-256, תקינות ZIP ושחזור נקי.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-260-f2ea1f2.
