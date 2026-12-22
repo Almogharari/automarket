@@ -93,6 +93,44 @@ test('foreign Origin is rejected before team and seller-profile mutations', asyn
   }
 });
 
+test('Origin validation rejects a same-host request using the wrong scheme and supports a trusted TLS proxy', async () => {
+  const user = createUser(randomUUID(), 'private');
+  const noOrigin = { cookie: user.headers.cookie, 'content-type': 'application/json' };
+  const httpsOrigin = `https://${new URL(base).host}`;
+  const previousTrustProxy = process.env.TRUST_PROXY;
+  try {
+    const rejected = await fetch(`${base}/api/me/preferences`, {
+      method: 'POST',
+      headers: { ...noOrigin, origin: httpsOrigin },
+      body: JSON.stringify({ preferred_city: 'נתניה' })
+    });
+    assert.equal(rejected.status, 403, 'same host with a different scheme is cross-origin');
+    assert.equal(db.prepare('SELECT preferred_city FROM users WHERE id=?').get(user.id).preferred_city, '');
+
+    process.env.TRUST_PROXY = '1';
+    const accepted = await fetch(`${base}/api/me/preferences`, {
+      method: 'POST',
+      headers: { ...noOrigin, origin: httpsOrigin, 'x-forwarded-proto': 'https' },
+      body: JSON.stringify({ preferred_city: 'חיפה' })
+    });
+    assert.equal(accepted.status, 200, 'trusted proxy protocol is used for HTTPS origin comparison');
+    assert.equal(db.prepare('SELECT preferred_city FROM users WHERE id=?').get(user.id).preferred_city, 'חיפה');
+
+    const rejectedProxyScheme = await fetch(`${base}/api/me/preferences`, {
+      method: 'POST',
+      headers: { ...noOrigin, origin: httpsOrigin, 'x-forwarded-proto': 'http' },
+      body: JSON.stringify({ preferred_city: 'קריות' })
+    });
+    assert.equal(rejectedProxyScheme.status, 403);
+    assert.equal(db.prepare('SELECT preferred_city FROM users WHERE id=?').get(user.id).preferred_city, 'חיפה');
+  } finally {
+    if (previousTrustProxy === undefined) delete process.env.TRUST_PROXY;
+    else process.env.TRUST_PROXY = previousTrustProxy;
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(user.id);
+    db.prepare('DELETE FROM users WHERE id=?').run(user.id);
+  }
+});
+
 test('same-origin and requests without an Origin header remain supported', async () => {
   const user = createUser(randomUUID(), 'private');
   const noOrigin = { cookie: user.headers.cookie, 'content-type': 'application/json' };

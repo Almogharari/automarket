@@ -11,6 +11,7 @@ Canonical source: `workspace/` on GitHub `main`.
 - Use an unpredictable `ADMIN_TOKEN` with at least 32 characters. Never commit production secrets.
 - Set the SQLite database file and upload directory to absolute paths on durable mounted storage. The application stores uploaded photos separately from the database.
 - Terminate HTTPS at the hosting platform or a trusted reverse proxy. Production session cookies set the `Secure` attribute.
+- If TLS terminates at a reverse proxy, set `TRUST_PROXY=1` only when the proxy is trusted, blocks direct public access to the Node service, and overwrites/strips client-supplied `X-Forwarded-Proto`. AutoMarket then checks both host and forwarded scheme for Origin validation. Without this setting, the application uses the direct socket's TLS state.
 - Run `node scripts/production-preflight.mjs` before starting the service. It checks runtime version, production mode, secret strength, port, absolute storage paths and write access.
 
 Example environment (replace paths and secret with platform-specific values):
@@ -21,6 +22,8 @@ PORT=8787
 ADMIN_TOKEN=<unique-random-secret-at-least-32-characters>
 AUTOMARKET_DB=/var/lib/automarket/automarket.sqlite
 AUTOMARKET_UPLOAD_DIR=/var/lib/automarket/uploads
+# Only behind a trusted TLS-terminating reverse proxy:
+# TRUST_PROXY=1
 ```
 
 ## Deployment sequence

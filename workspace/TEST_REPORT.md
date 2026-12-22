@@ -1,3 +1,7 @@
+- 2026-12-22 — Origin scheme / CSRF regression
+- Added tests for same-host wrong-scheme rejection, trusted reverse-proxy HTTPS handling, and unchanged user data after rejected requests.
+- Validation: pending GitHub Actions for the current commit.
+
 - 2026-12-22 — Final verified handoff
 - GitHub Actions #260: **226 tests passed, 0 failed**; all validation and backup steps succeeded.
 - WebKit workflow #19: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search input, desktop layout and no uncaught JavaScript errors.

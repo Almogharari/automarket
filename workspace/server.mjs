@@ -190,7 +190,7 @@ function assessListing(x,excludeId=null){
 }
 
 const attempts=new Map();let limitCalls=0;function limited(key,max=8){const now=Date.now(),windowMs=15*60e3;let a=(attempts.get(key)||[]).filter(t=>now-t<windowMs);a.push(now);attempts.delete(key);attempts.set(key,a);if((++limitCalls%100)===0){for(const [k,times] of attempts)if(!times.some(t=>now-t<windowMs))attempts.delete(k);}while(attempts.size>2000)attempts.delete(attempts.keys().next().value);return a.length>max;}
-function sameOrigin(req){const o=req.headers.origin;if(!o)return true;try{return new URL(o).host===req.headers.host;}catch{return false;}}
+function sameOrigin(req){const o=req.headers.origin;if(!o)return true;try{const origin=new URL(o),forwarded=process.env.TRUST_PROXY==='1'?String(req.headers['x-forwarded-proto']||'').split(',')[0].trim().toLowerCase():'',protocol=forwarded?`${forwarded}:`:req.socket.encrypted?'https:':'http:';return ['http:','https:'].includes(protocol)&&origin.protocol===protocol&&origin.host.toLowerCase()===String(req.headers.host||'').toLowerCase();}catch{return false;}}
 
 const VEHICLE_RESOURCES={
  active:{id:process.env.VEHICLE_REGISTRY_RESOURCE||'053cea08-09bc-40ec-8f7a-156f0677aff3',label:'רישום רכב פעיל',url:'https://data.gov.il/dataset/private-and-commercial-vehicles',filter:'mispar_rechev'},

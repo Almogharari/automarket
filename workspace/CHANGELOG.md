@@ -1,3 +1,8 @@
+- 2026-12-22 — Origin scheme validation hardening
+- CSRF Origin validation now compares protocol as well as host, preventing same-host HTTP/HTTPS scheme confusion.
+- Trusted TLS reverse-proxy support is opt-in via TRUST_PROXY=1; deployment documentation requires the proxy to overwrite client-supplied X-Forwarded-Proto and prevent direct public access to the Node service.
+- Added regression coverage for scheme mismatch, unchanged user data on rejection, trusted HTTPS proxy acceptance and mismatched forwarded scheme rejection.
+
 - 2026-12-22 — Final verified handoff: AutoMarket security, WebKit and production readiness
 - Confirmed admin authorization tests, production preflight, continuity requirements and current documentation.
 - Final validation: GitHub Actions #260 — **226 tests passed, 0 failed**; all workflow steps succeeded. WebKit workflow #19 passed iPhone 13 emulation, 320px viewport, RTL, desktop layout and JavaScript error checks.
