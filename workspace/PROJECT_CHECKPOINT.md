@@ -42,10 +42,10 @@
 ## מצב מאומת אחרון
 - תיקון תאריך חזרה ב־bulk update: תאריכים לא קיימים נדחים ב־400; לא מתבצע שינוי בפנייה.
 - זיהוי בעלות עסקית: בעלים, מנהל ומכירות מזוהים כבעלי המודעות גם בתוצאות החיפוש וגם במסך פרטי המודעה; לא ניתן לשמור מודעת עסק במועדפים על ידי משתמש מאותו עסק.
-- GitHub Actions #275: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #34: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
-- גיבוי #275 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-275-846d8d3.
-- SHA-256: `d60d17555f9d64dbab8d5bb6bdcd43de7116ba3aaebef798fd97397b1e495419`.
+- GitHub Actions #276: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
+- WebKit workflow #35: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
+- גיבוי #276 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-276-08a3ada.
+- SHA-256: `222e3b0c24bde2bf81547d7b69e6f235eaa667b174665455a165b9a527638873`.
 ---
 
 ## v4.9.61 — photo upload publication-race hardening
