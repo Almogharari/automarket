@@ -271,7 +271,7 @@ test('business owners and team members cannot favorite their own business listin
   createListing(listingId, ownerId, 'published');
   try {
     for (const actor of [owner, admin, sales]) {
-      const response = await fetch(base + '/api/listings');
+      const response = await fetch(base + '/api/listings', { headers: actor.headers });
       assert.equal(response.status, 200);
       const ownListing = (await response.json()).items.find(item => item.id === listingId);
       assert.equal(ownListing?.is_own, 1, 'all accounts in the seller tenant see the listing as their own');
