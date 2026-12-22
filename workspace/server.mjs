@@ -74,7 +74,7 @@ const token=process.env.ADMIN_TOKEN||'', inspectionCache=new Map(), json=(res,co
 function safeExternalHttpUrl(value){try{const url=new URL(String(value||''));return ['https:','http:'].includes(url.protocol)?url.href:null;}catch{return null;}}
 function safeContactPhone(value){const phone=String(value||'').trim();return /^[+0-9() .-]{6,30}$/.test(phone)?phone:null;}
 function cacheInspection(key,data){const now=Date.now();for(const [k,v] of inspectionCache)if(v.expires<=now)inspectionCache.delete(k);if(inspectionCache.size>=80&&!inspectionCache.has(key))inspectionCache.delete(inspectionCache.keys().next().value);inspectionCache.delete(key);inspectionCache.set(key,{data,expires:now+6*60*60*1000});}
-async function body(req){let s='';for await(const c of req){s+=c;if(s.length>20000)throw Error('body_too_large');}return JSON.parse(s||'{}');}
+async function body(req){let s='';for await(const c of req){s+=c;if(s.length>20000)throw Error('body_too_large');}let parsed;try{parsed=JSON.parse(s||'{}');}catch{throw Error('invalid_json_body');}if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('invalid_json_body');return parsed;}
 async function rawBody(req,max=5*1024*1024){const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>max)throw Error('body_too_large');chunks.push(c);}return Buffer.concat(chunks);}
 function imageType(b){if(b.length>=3&&b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)return {mime:'image/jpeg',ext:'.jpg'};if(b.length>=8&&b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))return {mime:'image/png',ext:'.png'};if(b.length>=12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP')return {mime:'image/webp',ext:'.webp'};return null;}
 function imagesFor(id){return db.prepare("SELECT id, '/media/'||id AS url FROM listing_images WHERE listing_id=? ORDER BY sort_order ASC,created_at ASC,id ASC").all(id);}
@@ -840,6 +840,6 @@ const server=http.createServer(async(req,res)=>{try{
  }
  if(req.method==='GET'&&url.pathname.startsWith('/api/'))return json(res,404,{error:'not_found'});
  const file=url.pathname==='/'?'index.html':url.pathname.slice(1),path=resolve(root,file);if(!path.startsWith(root+'/'))return json(res,403,{error:'forbidden'});const data=await readFile(path);const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream','cache-control':'no-cache'});res.end(data);
- }catch(e){json(res,e.message==='body_too_large'?413:500,{error:e.message==='body_too_large'?'body_too_large':'server_error'});}});
+ }catch(e){json(res,e.message==='body_too_large'?413:e.message==='invalid_json_body'?400:500,{error:e.message==='body_too_large'?'body_too_large':e.message==='invalid_json_body'?'invalid_json_body':'server_error'});}});
 const port=Number(process.env.PORT||8787);if(process.env.NODE_ENV!=='test')server.listen(port,()=>console.log(`AutoMarket v4.9.69 on http://localhost:${port}`));
 export {server,db,analyzeMileageEvidence,parseMileageValue,parseEvidenceDate,checkListingConsistency};
