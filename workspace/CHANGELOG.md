@@ -1,5 +1,5 @@
 - 2026-12-22 — Business tenant self-favorite boundary
-- Public listing results now mark a business listing as owned by the owner, admin and sales team accounts in that tenant, not only the owner login.
+- Public listing collection and detail responses now mark a business listing as owned by the owner, admin and sales team accounts in that tenant, not only the owner login.
 - Favorite creation rejects self-favorites across the whole business tenant while preserving independent buyer favorites.
 - Added HTTP regression coverage for owner, admin, sales and external buyer behavior.
 

@@ -4,7 +4,7 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical edita
 
 ## Current verified state
 
-- Latest permanent backup: [backup-270-a5925d9](https://github.com/Almogharari/automarket/releases/tag/backup-268-936ed5e).
+- Latest permanent backup: [backup-270-a5925d9](https://github.com/Almogharari/automarket/releases/tag/backup-271-57362e0).
 
 - GitHub Actions #270: 228 tests passed, 0 failed; clean ZIP restore and SHA-256 verification passed.
 - Mobile WebKit workflow #19: iPhone 13 emulation, 320px viewport, RTL, search field, desktop layout and JavaScript error checks passed.

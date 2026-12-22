@@ -275,6 +275,10 @@ test('business owners and team members cannot favorite their own business listin
       assert.equal(response.status, 200);
       const ownListing = (await response.json()).items.find(item => item.id === listingId);
       assert.equal(ownListing?.is_own, 1, 'all accounts in the seller tenant see the listing as their own');
+      const detail = await fetch(base + `/api/listings/${listingId}`, { headers: actor.headers });
+      assert.equal(detail.status, 200);
+      assert.equal((await detail.json()).item.is_own, 1,
+        'listing detail also identifies all accounts in the seller tenant as owners');
 
       const favorite = await fetch(base + '/api/me/favorites', {
         method: 'POST', headers: actor.headers,

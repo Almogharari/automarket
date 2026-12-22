@@ -1,5 +1,5 @@
 - 2026-12-22 — Business tenant self-favorite boundary
-- Added HTTP regression coverage for owner/admin/sales listing ownership markers, blocked tenant self-favorites and successful external buyer favorite.
+- Added HTTP regression coverage for owner/admin/sales ownership markers in listing collection and detail responses, blocked tenant self-favorites and successful external buyer favorite.
 - Validation: PASS — GitHub Actions #270, **228 tests passed, 0 failed**; WebKit workflow #29 passed. All backup workflow steps succeeded; ZIP integrity, SHA-256 and clean restore verified.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-270-a5925d9.
 - SHA-256: `710fad0fdcfe1e86a328d669831632f8267ff687eacb23b873d3753d0086fea7`.
