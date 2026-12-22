@@ -1,6 +1,8 @@
 - 2026-12-22 — Origin scheme / CSRF regression
 - Added tests for same-host wrong-scheme rejection, trusted reverse-proxy HTTPS handling, and unchanged user data after rejected requests.
-- Validation: pending GitHub Actions for the current commit.
+- Validation: PASS — GitHub Actions #262, **227 tests passed, 0 failed**; WebKit workflow #21 passed. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-262-9b4d9a5.
+- SHA-256: `412947f83e50b1e9ac6701b181b0f7f7f5535a0064273f195efbe6e1d35eb580`.
 
 - 2026-12-22 — Final verified handoff
 - GitHub Actions #260: **226 tests passed, 0 failed**; all validation and backup steps succeeded.
