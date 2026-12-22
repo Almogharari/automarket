@@ -1,13 +1,13 @@
 ## 2026-12-22 — buyer and seller acceptance journey expansion
 - Expanded the integrated buyer/seller journey with seller inventory retrieval and listing pause/resume management.
 - Verified paused listings disappear from public search and resumed listings remain private until admin review republishes them.
-- Product version remains 4.9.69; GitHub Actions validation pending.
+- Product version remains 4.9.69. GitHub Actions #228: `npm run validate` PASS — **218 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. `npm run backup` and `npm run verify-backup` PASS — SHA-256, ZIP integrity and clean-restore contents verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-228-feed7d2. SHA-256: `53473a189d912dfd8a3a1d5cc42684da7c3efbff2bb49c115b7ad5b8b6d400cf`.
 
 ## 2026-12-21 — per-account listing report rate limit
 - Limited signed-in accounts to five listing reports per 15-minute window to reduce report spam.
 - The limit is scoped per account, so one buyer cannot exhaust another buyer's reporting allowance.
 - Added HTTP regression coverage for the threshold and account isolation.
-- Product version advanced to 4.9.69; GitHub Actions validation pending.
+- Product version advanced to 4.9.69; validation and backup are included in GitHub Actions #228 (218 passed, 0 failed, 0 skipped).
 
 ## 2026-12-21 — block self-reporting through business team accounts
 - Listing reports now resolve the reporter's business owner ID before checking whether the report targets the reporter's own listing.

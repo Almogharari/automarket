@@ -1,12 +1,12 @@
 ## 2026-12-22 — buyer and seller acceptance journey expansion
 - Extended the end-to-end HTTP journey to cover seller inventory retrieval, pausing a published listing, public-search removal, resuming into pending review, and admin republishing before public visibility returns.
 - Existing journey continues to cover listing creation, buyer search/detail, favorites, inquiry submission, seller inbox, notifications and tenant isolation.
-- Product version 4.9.69; GitHub Actions validation pending.
+- Product version 4.9.69. GitHub Actions #228: `npm run validate` PASS — **218 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. Backup and clean restore verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-228-feed7d2. SHA-256: `53473a189d912dfd8a3a1d5cc42684da7c3efbff2bb49c115b7ad5b8b6d400cf`.
 
 ## 2026-12-21 — per-account listing report rate limit
 - Added a five-reports-per-15-minute account-scoped limit to the listing report endpoint.
 - Added HTTP regression coverage proving the sixth report is rejected and a second buyer remains unaffected.
-- Product version 4.9.69; GitHub Actions validation pending.
+- Product version 4.9.69; validated in GitHub Actions #228 — 218 tests passed, 0 failed, 0 skipped.
 
 # AutoMarket — Test Report
 
