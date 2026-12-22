@@ -124,6 +124,16 @@ test('seller inquiry APIs enforce tenant boundaries, assignment visibility and a
     const unchanged = db.prepare('SELECT seller_status FROM inquiries WHERE id=?').get(inquiryA);
     assert.equal(unchanged.seller_status, 'new', 'malformed bulk update does not change the valid inquiry');
 
+    for (const invalidDate of ['2026-99-99', '2026-02-31']) {
+      response = await fetch(base + '/api/me/inquiries/bulk-update', {
+        method: 'POST', headers: adminA.headers,
+        body: JSON.stringify({ ids: [inquiryA], follow_up_at: invalidDate })
+      });
+      assert.equal(response.status, 400, `invalid calendar date ${invalidDate} is rejected as client input`);
+      const unchangedDate = db.prepare('SELECT follow_up_at FROM inquiries WHERE id=?').get(inquiryA);
+      assert.equal(unchangedDate.follow_up_at, null, 'invalid date does not mutate the inquiry');
+    }
+
     response = await fetch(base + '/api/me/inquiries/export', { headers: salesA.headers });
     assert.equal(response.status, 403, 'sales role cannot export the full business inquiry list');
   } finally {

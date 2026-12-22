@@ -720,7 +720,8 @@ const server=http.createServer(async(req,res)=>{try{
   if(!Array.isArray(rawIds)||!rawIds.length||rawIds.length>50||ids.length!==rawIds.length||(!hasStatus&&!hasPriority&&!hasFollowUp)||Object.keys(x).some(k=>!['ids','status','priority','follow_up_at'].includes(k)))return json(res,400,{error:'invalid_bulk_inquiry_request',message:'יש לבחור עד 50 פניות ולציין לפחות שדה אחד לעדכון.'});
   if(hasStatus&&!['new','contacted','closed'].includes(x.status))return json(res,400,{error:'invalid_inquiry_status'});
   if(hasPriority&&!['high','normal','low'].includes(x.priority))return json(res,400,{error:'invalid_inquiry_priority'});
-  if(hasFollowUp&&x.follow_up_at!==null&&x.follow_up_at!==''&&(typeof x.follow_up_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.follow_up_at)||new Date(x.follow_up_at+'T00:00:00Z').toISOString().slice(0,10)!==x.follow_up_at))return json(res,400,{error:'invalid_follow_up_date'});
+   const followUpDate=hasFollowUp&&typeof x.follow_up_at==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.follow_up_at)?new Date(x.follow_up_at+'T00:00:00Z'):null;
+   if(hasFollowUp&&x.follow_up_at!==null&&x.follow_up_at!==''&&(!followUpDate||!Number.isFinite(followUpDate.getTime())||followUpDate.toISOString().slice(0,10)!==x.follow_up_at))return json(res,400,{error:'invalid_follow_up_date'});
   const placeholders=ids.map(()=>'?').join(',');
   const rows=db.prepare(`SELECT i.id,i.seller_status,i.seller_priority,i.follow_up_at FROM inquiries i JOIN listings l ON l.id=i.listing_id WHERE l.seller_id=? AND i.id IN (${placeholders})`).all(ownerId,...ids);
   if(rows.length!==ids.length)return json(res,404,{error:'inquiry_not_found',message:'חלק מהפניות אינן שייכות לחשבון או שאינן זמינות. לא בוצע שינוי.'});
