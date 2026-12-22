@@ -1,3 +1,12 @@
+- 2026-12-22 — WebKit responsiveness, form initialization and production readiness
+- Fixed mobile and desktop horizontal page overflow; WebKit verifies iPhone 13 emulation, 320px narrow viewport, RTL, search input and desktop layout.
+- Fixed a temporal-dead-zone reference to the seller listing form that caused uncaught WebKit JavaScript errors during page initialization.
+- Added a separate mobile WebKit browser workflow using the official Playwright container.
+- Added admin-route authorization regression tests and production environment preflight/documentation.
+- Validation: GitHub Actions #259 — **226 tests passed, 0 failed**; all workflow steps succeeded. WebKit workflow #18 succeeded. Backup ZIP, SHA-256, integrity and clean restore verified.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-259-b93cb2e.
+- SHA-256: `914fe14862752a5082723b2b36f14f5c24bf01ac48c82fda932f2927f2e5e4f5`.
+
 - 2026-12-22 — Rejected malformed IDs in bulk inquiry actions
 - Bulk inquiry assignment and bulk update now reject the entire request when any supplied ID is empty, non-string or oversized, rather than silently dropping invalid entries and mutating the remaining valid inquiries.
 - Added HTTP regression coverage proving malformed mixed-ID requests return 400 and preserve existing assignments and inquiry status.

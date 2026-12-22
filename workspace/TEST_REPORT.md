@@ -1,3 +1,11 @@
+- 2026-12-22 — WebKit, admin authorization and production preflight
+- Added admin API authorization regression coverage; invalid/missing credentials cannot read or mutate administrative data.
+- Added production preflight checks and deployment readiness documentation.
+- WebKit workflow #18: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search input, desktop layout and no uncaught JavaScript errors.
+- GitHub Actions #259: **226 tests passed, 0 failed**; backup SHA-256, ZIP integrity and clean restore passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-259-b93cb2e.
+- SHA-256: `914fe14862752a5082723b2b36f14f5c24bf01ac48c82fda932f2927f2e5e4f5`.
+
 - 2026-12-22 — Bulk inquiry ID validation
 - Added HTTP regression coverage proving bulk assignment and bulk update reject mixed valid/invalid ID arrays atomically and preserve existing data.
 - Validation: PASS — GitHub Actions #239, **222 tests passed, 0 failed**; backup ZIP, SHA-256, integrity and clean restore verified.

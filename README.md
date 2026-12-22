@@ -2,18 +2,23 @@
 
 Professional Israeli vehicle classifieds marketplace.
 
-## Current source
-The workspace/ directory is the canonical editable source. GitHub Actions validates it, persists the validated source, creates a SHA-256-verified ZIP, and publishes it on every push to main.
+## Canonical source and backups
 
-## Automatic backups
-Every push to main runs GitHub Actions: it validates the workspace, creates a full workspace ZIP and SHA-256 checksum, and publishes both as permanent GitHub Release assets. A 90-day Actions artifact is also retained. No repeated manual ZIP upload is required.
+The `workspace/` directory on `main` is the canonical editable source. Every push runs validation and publishes a versioned GitHub Release with a SHA-256-verified workspace ZIP. Live customer data and uploaded photos require separate production backups.
+
+Latest verified release: [backup-259-b93cb2e](https://github.com/Almogharari/automarket/releases/tag/backup-259-b93cb2e).
+
+## Verified quality checks
+
+- 226 automated tests passed, 0 failed (GitHub Actions #259).
+- WebKit mobile/desktop checks passed (workflow #18): iPhone 13 emulation, narrow 320px viewport, Hebrew RTL, search input, desktop layout and no uncaught JavaScript errors.
+- Production environment preflight: `workspace/scripts/production-preflight.mjs`.
+- Deployment guide: `workspace/PRODUCTION_READINESS.md`.
 
 ## Product direction
+
 Hebrew-first RTL marketplace for Israeli vehicles, not a CRM. Keep seller tools simple; distinguish seller claims from independently verified facts; asking prices are not transaction prices. Future iOS and Android apps should reuse the same backend/API where practical.
 
-See PROJECT_CHECKPOINT.md, RECOVERY_STATUS.md, and CONTINUITY_PROTOCOL.md.
+## Remaining before launch
 
-
-Canonical source: `workspace/` on the `main` branch. Every push is validated and backed up automatically by GitHub Actions.
-
-Last source checkpoint: 2026-12-16.
+A physical iPhone/Safari pass and a real production deployment remain pending. Hosting provider, domain, durable storage, production secrets, payment provider and outbound email/SMS provider have not been selected or configured.

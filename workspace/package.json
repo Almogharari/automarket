@@ -17,6 +17,7 @@
     "validate": "npm run doctor && npm run check && npm run continuity-check && npm test",
     "backup": "node scripts/create-backup.mjs",
     "verify-backup": "node scripts/verify-backup.mjs",
-    "continuity-check": "node scripts/continuity-check.mjs"
+    "continuity-check": "node scripts/continuity-check.mjs",
+    "preflight:production": "node scripts/production-preflight.mjs"
   }
 }
