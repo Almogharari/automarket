@@ -15,19 +15,18 @@ concurrency:
 jobs:
   webkit:
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v6.2.0
-        with:
-          node-version: 22
-      - name: Install Playwright without changing project dependencies
+      - name: Verify preinstalled Node.js and WebKit
+        run: |
+          node --version
+          npx --yes playwright --version
+      - name: Install matching Playwright package without changing project dependencies
         working-directory: workspace
         run: npm install --no-save --package-lock=false playwright@1.56.1
-      - name: Install WebKit browser
-        working-directory: workspace
-        run: npx playwright install --with-deps webkit
       - name: Run mobile and desktop WebKit checks
         working-directory: workspace
         run: node scripts/mobile-browser-check.mjs
