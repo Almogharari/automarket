@@ -21,7 +21,7 @@
 - ~~מניעת דיווח עצמי על מודעות עסקיות — בעל העסק וחברי הצוות אינם יכולים לדווח על מודעות העסק שלהם; קונה חיצוני עדיין יכול לדווח.~~
 - ~~מניעת הצטרפות בעל עסק לצוות של עסק אחר — חשבון עסקי אינו יכול לקבל הזמנת צוות לעסק אחר; ההזמנה נשארת לא ממומשת ולא נוצר שיוך חדש.~~
 - ~~מניעת ניפוח צפיות במודעות עסקיות — ביקורי בעל העסק ומשתמשי הצוות אינם נספרים כצפיות חיצוניות.~~
-- ~~בדיקות מוכנות מובייל סטטיות — viewport, RTL, breakpoint צר, safe-area, touch-action ו־reduced-motion; בדיקת iPhone/Safari אמיתית עדיין פתוחה.~~
+- ~~בדיקות מוכנות מובייל סטטיות — viewport, RTL, breakpoint צר, safe-area, touch-action ו־reduced-motion.~~
 - ~~הגבלת ניהול חבילה לחשבון בעל העסק — משתמשי צוות אינם יכולים לקרוא או לשלוח בקשות לשינוי חבילה.~~
 - ~~צמצום חשיפת מידע ב־API צוות — משתמש מכירות מקבל רק פרטי חברות בסיסיים של עצמו, ללא מדדי עובדים או נתוני מכסה.~~
 - ~~הגבלת קצב העלאת תמונות — 30 ניסיונות לכל עסק וכתובת IP בחלון של 15 דקות.~~
@@ -33,22 +33,29 @@
 - ~~בדיקות בידוד והרשאות להתראות — משתמש אחר או אנונימי אינו יכול לסמן התראה של חשבון אחר כנקראה.~~
 - ~~בדיקות הרשאות ניהול צוות — היררכיית בעלים/מנהל/מכירות ובידוד פעולות בין עסקים.~~
 - ~~מניעת המרת משתמש צוות לבעל עסק — הקצאת חבילה או אישור בקשת שדרוג אינם יכולים להפוך חבר צוות לבעל עסק כל עוד החברות בצוות קיימת; אין שינוי חלקי בחשבון או בבקשה.~~
+- ~~אימות קלט ביצירת מועדפים — מזהה מודעה חסר, ריק, ארוך מדי או מטיפוס שגוי נדחה ב־400 לפני חיפוש המודעה; בדיקות HTTP מוודאות שלא נוצר מועדף.~~
 
 ## משימות פתוחות
-0. **אימות קלט במועדפים** — בקשת POST עם מזהה מודעה חסר או מטיפוס שגוי נדחית לפני גישה למסד הנתונים; נוספו בדיקות HTTP, ממתין לאימות GitHub Actions.
-1. **בדיקה פיזית ב־iPhone וב־Safari** — אמולציית WebKit עברה; נותר לבדוק על מכשיר אמיתי, כולל טפסים, תפריטים, העלאת תמונות, התחברות והתנהגות ברשת סלולרית.
+1. **בדיקה פיזית ב־iPhone וב־Safari** — אמולציית WebKit עברה; נותר לבדוק במכשיר אמיתי, כולל טפסים, תפריטים, העלאת תמונות, התחברות והתנהגות ברשת סלולרית.
 2. **פריסה אמיתית ל־production** — נדרשת בחירת ספק אחסון, דומיין, volume מתמיד והגדרת סודות production. לא בוצעה פריסה ללא פרטי הסביבה והאישור.
 3. **חיבור שירותים חיצוניים** — תשלומים ודוא״ל/SMS אינם מחוברים; נדרש לבחור ספקים ולספק הרשאות/מפתחות לפני הפעלה. התראות בתוך האפליקציה פועלות בנפרד.
 
 ## מצב מאומת אחרון
-- תיקון תאריך חזרה ב־bulk update: תאריכים לא קיימים נדחים ב־400; לא מתבצע שינוי בפנייה.
-- זיהוי בעלות עסקית: בעלים, מנהל ומכירות מזוהים כבעלי המודעות גם בתוצאות החיפוש וגם במסך פרטי המודעה; לא ניתן לשמור מודעת עסק במועדפים על ידי משתמש מאותו עסק.
-- התראות חיפוש: משתמשי צוות אינם מקבלים התראות קונה על מודעות של העסק שלהם; קונים חיצוניים ממשיכים לקבל התראות מתאימות.
-- GitHub Actions #292: **228 בדיקות עברו, 0 נכשלו**; כל שלבי האימות והגיבוי הצליחו.
-- WebKit workflow #51: עבר — אמולציית iPhone 13, RTL, רוחב 320px, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
-- WebKit workflow #50: **success** — iPhone 13 emulation, 320px viewport, RTL, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
-- גיבוי #291 אומת: ZIP, SHA-256 ושחזור נקי. Release: https://github.com/Almogharari/automarket/releases/tag/backup-292-18f37bc.
-- SHA-256: `b45ca32bdd469bbeb36f748905b6978278a26eacfd44f6af432fff32bf12021b`.
+- גרסה: **v4.9.69**.
+- GitHub Actions #295: **229 בדיקות עברו, 0 נכשלו, 0 דולגו**; doctor: 5 הצלחות ואזהרה צפויה אחת עקב היעדר קובץ .env מקומי; בדיקת UI ו־continuity עברו.
+- גיבוי #295 אומת: ZIP, SHA-256 ושחזור נקי. [Release](https://github.com/Almogharari/automarket/releases/tag/backup-295-1addccf).
+- SHA-256: `9187f36fd9bca51d11809255dbb2a4264f219c80a519ed0c605b558244defb9f`.
+- WebKit workflow #53: **עבר** — אמולציית iPhone 13, עברית RTL, רוחב 320px, חיפוש, תצוגת desktop וללא שגיאות JavaScript.
+- מקור אמת: GitHub `Almogharari/automarket`, ענף `main`, תיקיית `workspace/`.
+
+## v4.9.69 — Favorite API input validation (2026-12-23)
+- POST /api/me/favorites rejects missing, null, non-string, blank and overlong listing IDs before database lookup.
+- Added HTTP regression coverage for eight malformed input shapes, no-write behavior, missing listings and successful valid favorites.
+- Validation: PASS — GitHub Actions #295, 229 tests passed, 0 failed, 0 skipped; doctor, UI and continuity checks passed.
+- WebKit: PASS — workflow #53, iPhone 13 emulation, 320px, RTL, search and desktop layout.
+- Backup: PASS — ZIP integrity, SHA-256 and clean restore. Release: https://github.com/Almogharari/automarket/releases/tag/backup-295-1addccf.
+- SHA-256: `9187f36fd9bca51d11809255dbb2a4264f219c80a519ed0c605b558244defb9f`.
+
 ---
 
 ## v4.9.61 — photo upload publication-race hardening

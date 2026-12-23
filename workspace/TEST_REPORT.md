@@ -1,4 +1,12 @@
 - 2026-12-23 — Favorite API input validation
+- Added HTTP regression coverage for missing, null, numeric, blank, object, array and oversized listing IDs.
+- Verified malformed IDs return HTTP 400 before favorite creation; no favorite rows are written. A valid missing listing returns 404; a valid published listing can still be favorited.
+- Validation: PASS — GitHub Actions #295, **229 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected .env warning; UI check and continuity check passed.
+- WebKit: PASS — workflow #53, iPhone 13 emulation, Hebrew RTL, 320px viewport, search, desktop layout and no uncaught JavaScript errors.
+- Backup: ZIP integrity, SHA-256 and clean restore verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-295-1addccf.
+- SHA-256: `9187f36fd9bca51d11809255dbb2a4264f219c80a519ed0c605b558244defb9f`.
+
+- 2026-12-23 — Favorite API input validation
 - Added regression cases for malformed listing IDs and verified the request is rejected before any favorite is written.
 - Validation: pending GitHub Actions; no passing result is claimed yet.
 

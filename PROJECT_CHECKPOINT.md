@@ -1,27 +1,31 @@
 # AutoMarket — Project Checkpoint
 
-Last updated: 2026-12-17
+Last updated: 2026-12-23
 Repository: Almogharari/automarket
 Default branch: main
 Canonical editable source: workspace/
+Current verified version: v4.9.69
 
-## Current development state
-- Development version: v4.9.57.
-- Latest feature: buyers can save current search filters from the search toolbar or directly from the no-results panel; signed-out buyers are directed to login.
-- The existing saved-search API enforces account ownership, validated filter fields, and a maximum of 20 saved searches per account.
-- Regression assertions cover both save entry points and the login handoff.
-- Latest fully verified release before this change: v4.9.56, 204 tests passed, 0 failed, 0 skipped; continuity, preview identity, backup ZIP and clean restore passed.
-- GitHub Actions validation passed: 205 tests, 0 failures, 0 skipped; UI and continuity checks passed (12 handoff artifacts and byte-identical preview/source). One expected warning: no local `.env` file is present.
-- Verified v4.9.57 backup: https://github.com/Almogharari/automarket/releases/tag/backup-105-735e994 — ZIP, SHA-256, ZIP integrity and clean-restore verification passed.
+## Current verified state
+- Latest completed development batch: strict input validation for POST /api/me/favorites.
+- Missing, null, non-string, blank and oversized listing IDs return HTTP 400 before database lookup.
+- HTTP regression tests verify malformed inputs do not create favorite records; missing valid IDs return 404; valid published listings remain favoritable.
+- GitHub Actions #295: 229 tests passed, 0 failed, 0 skipped. Doctor 5 passed / 1 expected warning (local .env is intentionally absent); UI check and continuity check passed.
+- WebKit workflow #53: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, search, desktop layout and no uncaught JavaScript errors.
+- Verified backup release: https://github.com/Almogharari/automarket/releases/tag/backup-295-1addccf
+- SHA-256: `9187f36fd9bca51d11809255dbb2a4264f219c80a519ed0c605b558244defb9f`.
+
+## Remaining before launch
+1. Physical iPhone/Safari acceptance: forms, menus, photo upload, sign-in and cellular network behavior.
+2. Production deployment: select hosting provider, domain, persistent volume and production secrets; no deployment has been performed.
+3. External services: choose and connect payment, email and SMS providers; in-app notifications already work independently.
+4. After required environment/provider access is available, run end-to-end production smoke tests and open the site publicly.
 
 ## Product constraints
 Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first; not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability. Seller declarations remain distinct from independently verified facts.
 
-## Automated validation and backup
-- Every push to main triggers validation and backup.
-- Successful workflow validates source, runs tests, creates and verifies a versioned ZIP and SHA-256, persists the workspace, and publishes a permanent GitHub Release.
-- No manual ZIP upload is required.
-- Latest verified backup before v4.9.57: https://github.com/Almogharari/automarket/releases/tag/backup-91-73b19f1
-
-## Remaining unverified
-Real-device browser acceptance, iPhone Safari, production deployment and live third-party integrations.
+## Source and continuity
+- GitHub repository `Almogharari/automarket`, branch `main`, directory `workspace/` is the single source of truth.
+- Latest successful GitHub Release backup is the durable recovery archive.
+- Every meaningful batch must include regression tests, GitHub Actions validation, checkpoint/report updates and a verified backup.
+- Local npm installation on the user's Windows machine is not required; GitHub Actions runs Node.js 22+ validation.

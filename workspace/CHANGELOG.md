@@ -1,4 +1,12 @@
 - 2026-12-23 — Favorite API listing ID validation
+- Favorite creation rejects missing, null, non-string, blank and oversized listing IDs with HTTP 400 before querying SQLite.
+- Added HTTP regression coverage for eight malformed input shapes, no-write behavior, missing listings and successful valid favorites.
+- Validation: PASS — GitHub Actions #295, **229 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected .env warning; UI and continuity checks passed.
+- WebKit workflow #53: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search and desktop layout.
+- Backup ZIP, SHA-256, integrity and clean restore verified. Release: https://github.com/Almogharari/automarket/releases/tag/backup-295-1addccf.
+- SHA-256: `9187f36fd9bca51d11809255dbb2a4264f219c80a519ed0c605b558244defb9f`.
+
+- 2026-12-23 — Favorite API listing ID validation
 - Favorite creation now rejects missing, non-string, blank and oversized listing IDs with HTTP 400 before querying SQLite.
 - Added HTTP regression coverage for numeric, blank, null, object and array IDs, including a no-write assertion.
 - Validation: pending GitHub Actions.
