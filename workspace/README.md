@@ -4,12 +4,12 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical edita
 
 ## Current verified state
 
-- Latest permanent backup: [backup-291-8f87ced](https://github.com/Almogharari/automarket/releases/tag/backup-277-7b581d6).
-
-- GitHub Actions #291: 228 tests passed, 0 failed; clean ZIP restore and SHA-256 verification passed.
-- Mobile WebKit workflow #19: iPhone 13 emulation, 320px viewport, RTL, search field, desktop layout and JavaScript error checks passed.
-- Admin API authorization regression tests cover missing and invalid credentials.
-- Production preflight and deployment notes: `PRODUCTION_READINESS.md`.
+- Latest verified source baseline: v4.9.69.
+- GitHub Actions #296: **229 tests passed, 0 failed, 0 skipped**; doctor, UI and continuity checks passed. One expected warning: local `.env` is intentionally absent.
+- Mobile WebKit workflow #53: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search, desktop layout and no uncaught JavaScript errors.
+- Latest verified permanent backup: [backup-296-1f9e79c](https://github.com/Almogharari/automarket/releases/tag/backup-296-1f9e79c).
+- Backup SHA-256: `84a87cad6ff4393b7cf4437674c102ae64a58f7d61e37f507b7a2a832d0edac3`.
+- Latest input-hardening change: malformed favorite listing IDs are rejected with HTTP 400 before database lookup; regression coverage confirms no favorite is written.
 
 ## Local development
 
@@ -18,6 +18,7 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical edita
 - `npm run validate` runs doctor, UI syntax/structure, continuity and the complete test suite.
 - `npm run preflight:production` checks the production environment before deployment.
 - `npm run backup` creates a versioned workspace ZIP; `npm run verify-backup` verifies it.
+- The user's Windows machine does not need local npm for GitHub-based development validation; GitHub Actions runs the checks.
 
 ## Product constraints
 
@@ -29,4 +30,10 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical edita
 
 ## Production limitations
 
-Production hosting/domain and durable volume have not been selected or provisioned. Payment and outbound email/SMS providers are not connected. GitHub source backups do not contain live customer data or uploaded photos; production must have independent encrypted backups of both.
+- Production hosting/domain and durable volume have not been selected or provisioned.
+- Payment and outbound email/SMS providers are not connected.
+- GitHub source backups do not contain live customer data or uploaded photos; production must have independent encrypted backups of both.
+- A physical iPhone/Safari acceptance pass remains open; automated WebKit emulation is not a substitute.
+- Deployment and external integrations are intentionally not claimed complete until provider access, production secrets and explicit deployment approval are available.
+
+See `PRODUCTION_READINESS.md` for the deployment sequence and required environment.
