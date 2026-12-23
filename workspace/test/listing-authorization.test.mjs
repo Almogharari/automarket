@@ -294,6 +294,16 @@ test('business owners and team members cannot favorite their own business listin
     });
     assert.equal(buyerFavorite.status, 201, 'an independent buyer can favorite the business listing');
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=? AND user_id=?').get(listingId, buyerId).n, 1);
+
+    for (const invalidListingId of [17, '', null, {}, [listingId]]) {
+      const invalid = await fetch(base + '/api/me/favorites', {
+        method: 'POST', headers: buyer.headers,
+        body: JSON.stringify({ listing_id: invalidListingId })
+      });
+      assert.equal(invalid.status, 400, 'malformed listing IDs are rejected before database access');
+    }
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=? AND user_id=?').get(listingId, buyerId).n, 1,
+      'malformed favorite requests do not create or alter favorites');
   } finally {
     db.prepare('DELETE FROM favorites WHERE listing_id=?').run(listingId);
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId);

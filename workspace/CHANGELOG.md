@@ -1,3 +1,8 @@
+- 2026-12-23 — Favorite API listing ID validation
+- Favorite creation now rejects missing, non-string, blank and oversized listing IDs with HTTP 400 before querying SQLite.
+- Added HTTP regression coverage for numeric, blank, null, object and array IDs, including a no-write assertion.
+- Validation: pending GitHub Actions.
+
 - 2026-12-22 — Business tenant self-favorite and alert boundaries
 - Public listing collection and detail responses now mark a business listing as owned by the owner, admin and sales team accounts in that tenant, not only the owner login.
 - Favorite creation rejects self-favorites across the whole business tenant while preserving independent buyer favorites.

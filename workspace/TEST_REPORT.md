@@ -1,3 +1,7 @@
+- 2026-12-23 — Favorite API input validation
+- Added regression cases for malformed listing IDs and verified the request is rejected before any favorite is written.
+- Validation: pending GitHub Actions; no passing result is claimed yet.
+
 - 2026-12-22 — Business tenant self-favorite boundary
 - Added HTTP regression coverage for owner/admin/sales ownership markers in listing collection and detail responses, blocked tenant self-favorites, exclusion from own-tenant buyer alerts and successful external buyer notifications.
 - Validation: PASS — GitHub Actions #291, **228 tests passed, 0 failed**; WebKit workflow #50 passed. All backup workflow steps succeeded; ZIP integrity, SHA-256 and clean restore verified.
