@@ -3,6 +3,8 @@
 - Added Docker Compose with localhost-only port binding, mandatory external ADMIN_TOKEN and a persistent named volume shared by SQLite and uploaded photos.
 - Extended GitHub Actions to validate Compose configuration, build the image, run a production-mode container and verify health plus persistent storage.
 - Documented HTTPS reverse-proxy requirements and encrypted, coordinated live-data backup/restore; real hosting and production secrets remain unconfigured until provisioned.
+- Validation: PASS — GitHub Actions #300, 229 tests passed / 0 failed / 0 skipped; Docker Compose, production image, container health and persistent storage passed. WebKit workflow #58 passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a — SHA-256 `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`.
 
 - 2026-12-23 — Favorite API listing ID validation
 - Favorite creation rejects missing, null, non-string, blank and oversized listing IDs with HTTP 400 before querying SQLite.

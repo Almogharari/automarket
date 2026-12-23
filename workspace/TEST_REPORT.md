@@ -1,3 +1,10 @@
+- 2026-12-24 — Production Docker deployment baseline
+- Added a Node.js 22 production image and hardened Compose configuration: non-root user, read-only root filesystem, dropped capabilities, localhost-only port binding and a persistent named volume for SQLite plus uploaded photos.
+- GitHub Actions #300: **229 tests passed, 0 failed, 0 skipped**; doctor, UI, continuity, Compose config, image build, production container startup, health endpoint and persistent database/upload storage passed.
+- WebKit workflow #58: PASS.
+- Backup: ZIP integrity, SHA-256 and clean restore passed. Release: https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a.
+- SHA-256: `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`.
+
 - 2026-12-23 — Favorite API input validation
 - Added HTTP regression coverage for missing, null, numeric, blank, object, array and oversized listing IDs.
 - Verified malformed IDs return HTTP 400 before favorite creation; no favorite rows are written. A valid missing listing returns 404; a valid published listing can still be favorited.

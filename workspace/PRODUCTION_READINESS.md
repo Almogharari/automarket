@@ -1,6 +1,6 @@
 # AutoMarket — Production readiness
 
-Last reviewed: 2026-12-22  
+Last reviewed: 2026-12-24  
 Canonical source: `workspace/` on GitHub `main`.
 
 ## Runtime requirements
@@ -90,4 +90,4 @@ Before accepting real users:
 - Test restoring the database and uploads together into a separate volume and verify account login, listing details and image retrieval before treating the backup as valid.
 - Never store production secrets in the data backup or GitHub source release. Encrypt backups at rest and in transit.
 
-The GitHub Actions workflow now also builds the Docker image, validates Compose configuration, starts a production-mode container with an isolated CI-only secret, checks the health endpoint, and confirms that SQLite and upload paths are writable on persistent storage. This validates the container package, not a real hosting provider or public HTTPS deployment.
+Verified by GitHub Actions #300: Docker Compose configuration, image build, production-mode container startup, health endpoint and persistent SQLite/upload volume passed. The complete validation run also passed 229 tests (0 failed, 0 skipped); WebKit workflow #58 passed. Verified source backup: [backup-300-a2cdf1a](https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a), SHA-256 `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`. This validates the container package, not a real hosting provider or public HTTPS deployment.

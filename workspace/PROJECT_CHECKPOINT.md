@@ -3,7 +3,14 @@
 - Compose מחייב ADMIN_TOKEN חיצוני, קושר את השירות ל־localhost ומיועד לעבודה מאחורי reverse proxy עם HTTPS.
 - הורחב GitHub Actions לבדיקת Compose, בניית image, הרצת container במצב production, בדיקת health ואימות ספריות האחסון.
 - תיעוד פריסה וגיבוי נתונים חיים עודכן. פריסה ציבורית, ספק אחסון, דומיין וסודות production עדיין לא הוגדרו.
-- סטטוס בדיקות Docker: ממתין לריצת GitHub Actions לאחר commit.
+- בדיקות GitHub Actions #300: **229 עברו, 0 נכשלו, 0 דולגו**; Docker Compose config, בניית image, הפעלת container במצב production, health check ואחסון מתמיד — עברו. WebKit workflow #58 — עבר.
+
+# מצב מאומת — 2026-12-24
+- גרסה: v4.9.69.
+- GitHub Actions #300: 229 בדיקות עברו, 0 נכשלו, 0 דולגו; Docker image ו־container smoke test עברו; backup ZIP, SHA-256 ושחזור נקי עברו.
+- WebKit workflow #58: עבר.
+- גיבוי מאומת: [backup-300-a2cdf1a](https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a).
+- SHA-256: `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`.
 
 # AutoMarket — תוכנית עבודה פעילה
 
