@@ -53,6 +53,13 @@ jobs:
           npm run backup
           npm run verify-backup
 
+          cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME" "$GITHUB_WORKSPACE/"
+          cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME.sha256" "$GITHUB_WORKSPACE/"
+          rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='data' --exclude='backups' "$WORKSPACE/" "$GITHUB_WORKSPACE/workspace/"
+
+          echo "AUTOMARKET_VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "AUTOMARKET_ARCHIVE=$ARCHIVE_NAME" >> "$GITHUB_ENV"
+
       - name: Build and smoke-test the production container
         shell: bash
         run: |
@@ -97,12 +104,6 @@ jobs:
           done
           echo "PASS production container startup, health check and persistent storage"
 
-          cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME" "$GITHUB_WORKSPACE/"
-          cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME.sha256" "$GITHUB_WORKSPACE/"
-          rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='data' --exclude='backups' "$WORKSPACE/" "$GITHUB_WORKSPACE/workspace/"
-
-          echo "AUTOMARKET_VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "AUTOMARKET_ARCHIVE=$ARCHIVE_NAME" >> "$GITHUB_ENV"
 
       - name: Persist the validated source workspace
         shell: bash
