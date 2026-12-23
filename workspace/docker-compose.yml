@@ -1,0 +1,46 @@
+services:
+  automarket:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: automarket:4.9.69
+    container_name: automarket
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8787}:8787"
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set a unique ADMIN_TOKEN of at least 32 characters}
+      AUTOMARKET_DB: /var/lib/automarket/automarket.sqlite
+      AUTOMARKET_UPLOAD_DIR: /var/lib/automarket/uploads
+    volumes:
+      - automarket-data:/var/lib/automarket
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  automarket-data:
+    name: automarket-data

@@ -26,6 +26,32 @@ AUTOMARKET_UPLOAD_DIR=/var/lib/automarket/uploads
 # TRUST_PROXY=1
 ```
 
+## Container deployment (recommended baseline)
+
+The repository includes a production Docker image and Compose definition. From the `workspace/` directory on a Docker host:
+
+1. Install Docker Engine and the Docker Compose plugin; place the service behind a trusted HTTPS reverse proxy.
+2. Set `ADMIN_TOKEN` in the host's protected environment or secret manager. Use a unique random value of at least 32 characters; do not put it in source control or a committed `.env` file.
+3. Run `docker compose config --quiet` to validate configuration.
+4. Run `docker compose up -d --build`.
+5. Confirm `docker compose ps` reports the service healthy and `curl http://127.0.0.1:8787/api/health` returns HTTP 200 with version 4.9.69.
+6. Configure the HTTPS reverse proxy to forward to `127.0.0.1:8787`; do not expose port 8787 directly to the public internet.
+7. Verify login/logout, listing creation, photo upload/retrieval and administrator access through the HTTPS domain.
+
+The container runs as the unprivileged `node` user, uses a read-only root filesystem, drops Linux capabilities and stores SQLite plus uploaded photos in the named persistent volume `automarket-data`. The Compose port is bound to localhost by default. Change that only when a controlled network design requires it.
+
+Example start:
+
+```sh
+export ADMIN_TOKEN="$(openssl rand -hex 32)"
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+curl --fail http://127.0.0.1:8787/api/health
+```
+
+Keep the generated secret in the hosting platform's secret manager; do not paste it into GitHub, chat, or support logs. The Compose file requires the variable and will refuse to start without it.
+
 ## Deployment sequence
 
 1. Provision a Node.js 22+ service and a durable volume.
@@ -51,3 +77,17 @@ GitHub Releases back up source code and tests; they do **not** back up live cust
 ## Mobile verification
 
 The separate GitHub Actions WebKit workflow performs automated iPhone-sized WebKit emulation, RTL, search input, narrow viewport and desktop overflow checks. This is useful browser automation but is **not a physical iPhone/Safari test**. A final real-device pass still needs a deployed HTTPS URL and access to an iPhone.
+
+
+## Live-data backup and recovery requirements
+
+The named Docker volume contains both `automarket.sqlite` (including its SQLite WAL state) and uploaded photos. GitHub source ZIPs do not include this volume.
+
+Before accepting real users:
+- Configure encrypted, access-controlled, off-host backups/snapshots for the complete `automarket-data` volume. Retain multiple restore points and restrict access to the smallest operational group.
+- For a filesystem-level volume archive/snapshot, stop the service cleanly first (`docker compose stop automarket`), snapshot/archive the entire volume, then restart it (`docker compose start automarket`). This avoids copying a live SQLite database without its coordinated WAL state.
+- Automate the stop/snapshot/restart operation in the hosting platform or use a tested SQLite online-backup procedure; do not rely on manual snapshots.
+- Test restoring the database and uploads together into a separate volume and verify account login, listing details and image retrieval before treating the backup as valid.
+- Never store production secrets in the data backup or GitHub source release. Encrypt backups at rest and in transit.
+
+The GitHub Actions workflow now also builds the Docker image, validates Compose configuration, starts a production-mode container with an isolated CI-only secret, checks the health endpoint, and confirms that SQLite and upload paths are writable on persistent storage. This validates the container package, not a real hosting provider or public HTTPS deployment.

@@ -1,3 +1,9 @@
+## 2026-12-24 — Production Docker deployment baseline
+- Added a Node.js 22 production Docker image with an unprivileged runtime user, read-only root filesystem, dropped Linux capabilities and startup preflight.
+- Added Docker Compose with localhost-only port binding, mandatory external ADMIN_TOKEN and a persistent named volume shared by SQLite and uploaded photos.
+- Extended GitHub Actions to validate Compose configuration, build the image, run a production-mode container and verify health plus persistent storage.
+- Documented HTTPS reverse-proxy requirements and encrypted, coordinated live-data backup/restore; real hosting and production secrets remain unconfigured until provisioned.
+
 - 2026-12-23 — Favorite API listing ID validation
 - Favorite creation rejects missing, null, non-string, blank and oversized listing IDs with HTTP 400 before querying SQLite.
 - Added HTTP regression coverage for eight malformed input shapes, no-write behavior, missing listings and successful valid favorites.

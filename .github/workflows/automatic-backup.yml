@@ -53,6 +53,50 @@ jobs:
           npm run backup
           npm run verify-backup
 
+      - name: Build and smoke-test the production container
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORKSPACE="$RUNNER_TEMP/automarket/workspace"
+          export ADMIN_TOKEN="CI-only-not-a-production-secret-$(printf '%064d' 0)"
+          docker compose -f "$WORKSPACE/docker-compose.yml" config --quiet
+          docker build --pull -t automarket-ci "$WORKSPACE"
+          docker volume create automarket-ci-data >/dev/null
+          cleanup() {
+            docker rm -f automarket-ci >/dev/null 2>&1 || true
+            docker volume rm automarket-ci-data >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker run -d --name automarket-ci --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=16m \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -p 127.0.0.1:18787:8787 \
+            -e NODE_ENV=production -e PORT=8787 \
+            -e ADMIN_TOKEN="$ADMIN_TOKEN" \
+            -e AUTOMARKET_DB=/var/lib/automarket/automarket.sqlite \
+            -e AUTOMARKET_UPLOAD_DIR=/var/lib/automarket/uploads \
+            --mount source=automarket-ci-data,target=/var/lib/automarket \
+            automarket-ci >/dev/null
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18787/api/health > "$RUNNER_TEMP/automarket-health.json"; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              docker logs automarket-ci
+              exit 1
+            fi
+            sleep 2
+          done
+          node -e "const h=JSON.parse(require('node:fs').readFileSync(process.argv[1],'utf8')); if(h.ok!==true || h.version!=='4.9.69') process.exit(1); console.log('PASS container health:',h.version)" "$RUNNER_TEMP/automarket-health.json"
+          docker exec automarket-ci node -e "const fs=require('node:fs'); if(!fs.existsSync('/var/lib/automarket/automarket.sqlite') || !fs.statSync('/var/lib/automarket/uploads').isDirectory()) process.exit(1); console.log('PASS persistent database and upload volume')"
+          for attempt in $(seq 1 20); do
+            STATUS="$(docker inspect --format='{{.State.Health.Status}}' automarket-ci)"
+            [ "$STATUS" = healthy ] && break
+            [ "$attempt" -eq 20 ] && { docker logs automarket-ci; exit 1; }
+            sleep 2
+          done
+          echo "PASS production container startup, health check and persistent storage"
+
           cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME" "$GITHUB_WORKSPACE/"
           cp "$RUNNER_TEMP/automarket/backups/$ARCHIVE_NAME.sha256" "$GITHUB_WORKSPACE/"
           rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='data' --exclude='backups' "$WORKSPACE/" "$GITHUB_WORKSPACE/workspace/"

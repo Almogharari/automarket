@@ -1,3 +1,10 @@
+## מקבץ 2026-12-24 — הכנת Docker ל־Production
+- נוספו Dockerfile ו־docker-compose.yml להרצה על Node.js 22, משתמש לא־מורשה, filesystem לקריאה בלבד, הורדת Linux capabilities, בדיקת preflight ו־volume קבוע ל־SQLite ולתמונות.
+- Compose מחייב ADMIN_TOKEN חיצוני, קושר את השירות ל־localhost ומיועד לעבודה מאחורי reverse proxy עם HTTPS.
+- הורחב GitHub Actions לבדיקת Compose, בניית image, הרצת container במצב production, בדיקת health ואימות ספריות האחסון.
+- תיעוד פריסה וגיבוי נתונים חיים עודכן. פריסה ציבורית, ספק אחסון, דומיין וסודות production עדיין לא הוגדרו.
+- סטטוס בדיקות Docker: ממתין לריצת GitHub Actions לאחר commit.
+
 # AutoMarket — תוכנית עבודה פעילה
 
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.

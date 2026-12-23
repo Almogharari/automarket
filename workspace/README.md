@@ -11,6 +11,17 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical edita
 - Backup SHA-256: `84a87cad6ff4393b7cf4437674c102ae64a58f7d61e37f507b7a2a832d0edac3`.
 - Latest input-hardening change: malformed favorite listing IDs are rejected with HTTP 400 before database lookup; regression coverage confirms no favorite is written.
 
+## Production container
+
+A hardened Docker deployment is included:
+
+- `Dockerfile` runs the app as the unprivileged Node user on Node.js 22.
+- `docker-compose.yml` keeps SQLite and uploaded photos together in the named `automarket-data` volume, uses a read-only container filesystem, drops Linux capabilities and exposes the app only on localhost for a trusted HTTPS reverse proxy.
+- Set `ADMIN_TOKEN` in the deployment environment, then run `docker compose up -d --build`.
+- The GitHub backup workflow builds the image and tests startup, health and persistent storage on every main-branch update.
+
+See `PRODUCTION_READINESS.md` for deployment and live-data backup requirements.
+
 ## Local development
 
 - Node.js 22+ is required.
