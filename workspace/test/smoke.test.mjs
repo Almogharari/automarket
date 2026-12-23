@@ -1803,3 +1803,39 @@ test('v4.9.63 notification feed pagination is stable and isolated per account', 
     }
   }
 });
+
+test('v4.9.69 favorite creation rejects malformed listing IDs before lookup and never writes a favorite', async () => {
+  const now=new Date().toISOString();
+  const buyerId=randomUUID(), sellerId=randomUUID(), token=randomBytes(32).toString('base64url');
+  const listingId=randomUUID();
+  const cookie=`am_session=${token}`;
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(buyerId,'Favorite Input Buyer',`favorite-input-buyer-${buyerId}@example.test`,'0501234567','test-only',now);
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(sellerId,'Favorite Input Seller',`favorite-input-seller-${sellerId}@example.test`,'0501234567','test-only',now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(createHash('sha256').update(token).digest('hex'),buyerId,new Date(Date.now()+86400000).toISOString(),now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)")
+    .run(listingId,'Toyota','Corolla',2022,99000,24000,1,'Haifa','Favorite input validation test','0501234567',now,sellerId);
+  try {
+    const invalidPayloads=[{}, {listing_id:null}, {listing_id:123}, {listing_id:''}, {listing_id:'   '}, {listing_id:{}}, {listing_id:[]}, {listing_id:'x'.repeat(81)}];
+    for (const payload of invalidPayloads) {
+      const response=await fetch(base+'/api/me/favorites',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify(payload)});
+      assert.equal(response.status,400,`malformed listing_id should return 400: ${JSON.stringify(payload)}`);
+      assert.deepEqual(await response.json(),{error:'invalid_listing_id'});
+      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE user_id=?').get(buyerId).n,0,'invalid input must not create a favorite');
+    }
+    const missing=await fetch(base+'/api/me/favorites',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({listing_id:randomUUID()})});
+    assert.equal(missing.status,404);
+    assert.equal((await missing.json()).error,'listing_not_found');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE user_id=?').get(buyerId).n,0);
+    const valid=await fetch(base+'/api/me/favorites',{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({listing_id:listingId})});
+    assert.equal(valid.status,201);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE user_id=? AND listing_id=?').get(buyerId,listingId).n,1);
+  } finally {
+    db.prepare('DELETE FROM favorites WHERE user_id=? OR listing_id=?').run(buyerId,listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(buyerId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyerId,sellerId);
+  }
+});
