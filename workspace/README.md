@@ -36,14 +36,11 @@ Set `AUTOMARKET_BACKUP_KEY` to a unique random secret of at least 32 characters.
 Example scheduled/manual backup on the Docker host:
 
 ```sh
-docker compose stop automarket
-if docker compose --profile backup run --rm automarket-backup; then
-  docker compose start automarket
-else
-  docker compose start automarket
-  exit 1
-fi
+export AUTOMARKET_BACKUP_KEY="$(openssl rand -hex 32)" # store this in your secret manager
+scripts/backup-live-data.sh
 ```
+
+The wrapper validates the key and Compose configuration before stopping anything. If the app was running, it always attempts to restart it—even when the backup fails—and reports a restart failure explicitly. If the app was already stopped, it leaves it stopped.
 
 The `automarket-backups` volume is a separate local Docker volume, not an off-site backup. Before accepting real customer data, configure a scheduled encrypted copy of completed snapshots to an independent object-storage account or a different host, with access controls and lifecycle retention. Test a restore regularly.
 
