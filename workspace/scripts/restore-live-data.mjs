@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { createDecipheriv, createHash, scryptSync } from 'node:crypto';
+import { createDecipheriv, createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 import { access, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, sep, resolve } from 'node:path';
 
@@ -25,6 +25,10 @@ try {
 const manifest = JSON.parse(await readFile(join(snapshot, 'manifest.json'), 'utf8'));
 if (manifest.format !== 'automarket-encrypted-data-backup-v1' || manifest.encryption !== 'AES-256-GCM' || manifest.key_derivation !== 'scrypt' || !Array.isArray(manifest.files)) throw new Error('Unsupported or invalid backup manifest.');
 const key = scryptSync(secret, Buffer.from(manifest.salt, 'base64'), 32);
+const suppliedHmac = Buffer.from(String(manifest.manifest_hmac || ''), 'hex');
+const { manifest_hmac: _manifestHmac, ...unsignedManifest } = manifest;
+const expectedHmac = createHmac('sha256', key).update(JSON.stringify(unsignedManifest)).digest();
+if (suppliedHmac.length !== expectedHmac.length || !timingSafeEqual(suppliedHmac, expectedHmac)) throw new Error('Backup manifest authentication failed.');
 const dbParent = dirname(targetDb), uploadParent = dirname(targetUploads);
 await mkdir(dbParent, { recursive: true });
 await mkdir(uploadParent, { recursive: true });
@@ -33,11 +37,19 @@ const uploadStageRoot = await mkdtemp(join(uploadParent, '.automarket-restore-up
 const stagedDb = join(dbStageRoot, 'database.sqlite'), stagedUploads = join(uploadStageRoot, 'uploads');
 let installedDb = false;
 try {
+  await mkdir(stagedUploads, { recursive: true });
+  const seenPaths = new Set();
   for (const entry of manifest.files) {
+    if (seenPaths.has(entry.path)) throw new Error('Duplicate path in backup manifest.');
+    seenPaths.add(entry.path);
+    if ((entry.path === 'database.sqlite' && entry.encrypted_path !== 'database.sqlite.enc') || (entry.path.startsWith('uploads/') && entry.encrypted_path !== entry.path + '.enc')) throw new Error('Backup manifest path mapping is invalid.');
     if (typeof entry.path !== 'string' || typeof entry.encrypted_path !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256)) throw new Error('Invalid file entry in backup manifest.');
     const relativeEncrypted = entry.encrypted_path.split('/');
     if (relativeEncrypted.some(part => !part || part === '.' || part === '..' || part.includes('\\'))) throw new Error('Unsafe path in backup manifest.');
-    const encrypted = await readFile(join(snapshot, ...relativeEncrypted));
+    const encryptedFile = join(snapshot, ...relativeEncrypted);
+    const encryptedInfo = await lstat(encryptedFile);
+    if (!encryptedInfo.isFile() || encryptedInfo.isSymbolicLink()) throw new Error('Encrypted backup entries must be regular files.');
+    const encrypted = await readFile(encryptedFile);
     const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(entry.iv, 'base64'));
     decipher.setAuthTag(Buffer.from(entry.auth_tag, 'base64'));
     const plain = Buffer.concat([decipher.update(encrypted), decipher.final()]);

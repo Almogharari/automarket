@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { createCipheriv, createHash, randomBytes, scryptSync } from 'node:crypto';
+import { createCipheriv, createHash, createHmac, randomBytes, scryptSync } from 'node:crypto';
 import { access, cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +21,10 @@ const dbFile = resolve(dbPath), uploads = resolve(uploadPath), backups = resolve
 const inside = (parent, child) => { const rel = relative(parent, child); return rel === '' || (!rel.startsWith('..' + sep) && rel !== '..' && !isAbsolute(rel)); };
 if (inside(uploads, backups) || inside(backups, uploads) || inside(dirname(dbFile), backups)) throw new Error('Backup storage must be separate from the live database and upload storage.');
 await access(dbFile);
+const dbInfo = await lstat(dbFile);
+if (!dbInfo.isFile() || dbInfo.isSymbolicLink()) throw new Error('AUTOMARKET_DB must be a regular file, not a symlink.');
+const uploadInfo = await lstat(uploads);
+if (!uploadInfo.isDirectory() || uploadInfo.isSymbolicLink()) throw new Error('AUTOMARKET_UPLOAD_DIR must be a real directory, not a symlink.');
 const db = new DatabaseSync(dbFile);
 try {
   const integrity = db.prepare('PRAGMA integrity_check').get();
@@ -85,6 +89,7 @@ try {
     salt: salt.toString('base64'),
     files: files.map(file => file.manifest)
   };
+  manifest.manifest_hmac = createHmac('sha256', key).update(JSON.stringify(manifest)).digest('hex');
   await writeFile(join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   await rename(staging, destination);
   const snapshots = (await readdir(backups, { withFileTypes: true }))
