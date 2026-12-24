@@ -94,7 +94,7 @@ const hash=t=>createHash('sha256').update(t).digest('hex');
 function cookie(req){const raw=req.headers.cookie||'';const m=raw.match(/(?:^|;\s*)am_session=([A-Za-z0-9_-]+)/);return m?.[1]||'';}
 function userFor(req){const t=cookie(req);if(!t)return null;const tokenHash=hash(t),now=new Date().toISOString();const session=db.prepare('SELECT expires_at FROM sessions WHERE token_hash=?').get(tokenHash);if(!session)return null;if(session.expires_at<=now){db.prepare('DELETE FROM sessions WHERE token_hash=?').run(tokenHash);return null;}const row=db.prepare('SELECT id,name,email,phone,preferred_city FROM users WHERE id=(SELECT user_id FROM sessions WHERE token_hash=?)').get(tokenHash);return row||null;}
 function setCookie(res,t){res.setHeader('Set-Cookie',`am_session=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800${process.env.NODE_ENV==='production'?'; Secure':''}`);}
-function clearCookie(res){res.setHeader('Set-Cookie','am_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');}
+function clearCookie(res){res.setHeader('Set-Cookie',`am_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${process.env.NODE_ENV==='production'?'; Secure':''}`);}
 function isAdmin(req){const got=Buffer.from(req.headers['x-admin-token']||''),expected=Buffer.from(token);return !!token&&got.length===expected.length&&timingSafeEqual(got,expected);}
 const SELLER_PLANS={private:{type:'private',plan:'private',label:'מוכר פרטי',limit:5,seats:1},basic:{type:'business',plan:'basic',label:'עסק בסיסית',limit:15,seats:2},advanced:{type:'business',plan:'advanced',label:'עסק מתקדמת',limit:30,seats:5},premium:{type:'business',plan:'premium',label:'עסק פרימיום',limit:50,seats:10}};
 function sellerPlanFor(userId){const u=db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(userId);const key=u?.seller_type==='business'?u.business_plan:'private';return SELLER_PLANS[key]||SELLER_PLANS.private;}
@@ -238,9 +238,13 @@ const server=http.createServer(async(req,res)=>{try{
  res.setHeader('x-frame-options','DENY');
  res.setHeader('referrer-policy','strict-origin-when-cross-origin');
  res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');
+ // HSTS is emitted only for production HTTPS requests or an explicitly trusted TLS proxy.
+ const forwardedProto=process.env.TRUST_PROXY==='1'?String(req.headers['x-forwarded-proto']||'').split(',')[0].trim().toLowerCase():'';
+ const secureRequest=!!req.socket.encrypted||(process.env.TRUST_PROXY==='1'&&forwardedProto==='https');
+ if(process.env.NODE_ENV==='production'&&secureRequest)res.setHeader('strict-transport-security','max-age=31536000');
  const url=new URL(req.url,'http://localhost'),me=userFor(req);
  if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
- if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.69',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
+ if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.70',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
  if(req.method==='GET'&&url.pathname==='/api/me/team'){
   if(!me)return json(res,401,{error:'login_required'});const membership=teamOwnerForUser(me.id),ownerId=membership?.owner_id||me.id,role=membership?.role||'owner';if(role==='owner'&&sellerPlanFor(me.id).type!=='business')return json(res,403,{error:'business_plan_required'});
   const members=role==='sales'

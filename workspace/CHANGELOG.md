@@ -1,3 +1,10 @@
+## 2026-12-24 — Production security hardening (v4.9.70)
+- Logout and logout-all now clear the session cookie with the Secure attribute in production, matching the login cookie policy.
+- Added Strict-Transport-Security (one-year max-age) only for production requests confirmed as HTTPS directly or through an explicitly trusted TLS reverse proxy; plain HTTP does not receive HSTS.
+- Added regression tests for baseline browser security headers, trusted-proxy HSTS, production logout cookie attributes and HTTP behavior.
+- Bumped application and container release version to 4.9.70.
+- Validation: pending GitHub Actions; do not deploy until all checks pass.
+
 ## 2026-12-24 — Production Docker deployment baseline
 - Added a Node.js 22 production Docker image with an unprivileged runtime user, read-only root filesystem, dropped Linux capabilities and startup preflight.
 - Added Docker Compose with localhost-only port binding, mandatory external ADMIN_TOKEN and a persistent named volume shared by SQLite and uploaded photos.

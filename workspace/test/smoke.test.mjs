@@ -56,7 +56,7 @@ test('v3.95 applies baseline security headers to static and API responses and re
   const health = await fetch(base + '/api/health');
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await health.json()).version, '4.9.69');
+  assert.equal((await health.json()).version, '4.9.70');
 });
 
 
@@ -218,7 +218,7 @@ test('vehicle registry status describes configured sources without claiming a li
 test('health endpoint reports the current application version', async () => {
   const r = await fetch(base + '/api/health');
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).version, '4.9.69');
+  assert.equal((await r.json()).version, '4.9.70');
 });
 
 test('release version stays synchronized across package, server startup, API and visible page', async () => {
@@ -226,7 +226,7 @@ test('release version stays synchronized across package, server startup, API and
   const serverSource = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const health = await (await fetch(base + '/api/health')).json();
-  assert.equal(packageJson.version, '4.9.69');
+  assert.equal(packageJson.version, '4.9.70');
   assert.equal(health.version, packageJson.version);
   assert.ok(serverSource.includes('AutoMarket v' + packageJson.version + ' on http'));
   assert.ok(html.includes('גרסת אבטיפוס ' + packageJson.version));
@@ -1551,7 +1551,7 @@ test('bulk listing status and price operations roll back every earlier row when 
   }
 });
 
-test('v4.9.69 complete buyer and seller acceptance journey stays tenant-isolated', async () => {
+test('v4.9.70 complete buyer and seller acceptance journey stays tenant-isolated', async () => {
   const now = new Date().toISOString();
   const account = (name, email) => {
     const id = randomUUID(), token = randomBytes(32).toString('base64url');
@@ -1804,7 +1804,7 @@ test('v4.9.63 notification feed pagination is stable and isolated per account', 
   }
 });
 
-test('v4.9.69 favorite creation rejects malformed listing IDs before lookup and never writes a favorite', async () => {
+test('v4.9.70 favorite creation rejects malformed listing IDs before lookup and never writes a favorite', async () => {
   const now=new Date().toISOString();
   const buyerId=randomUUID(), sellerId=randomUUID(), token=randomBytes(32).toString('base64url');
   const listingId=randomUUID();

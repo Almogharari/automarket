@@ -94,7 +94,7 @@ jobs:
             fi
             sleep 2
           done
-          node -e "const h=JSON.parse(require('node:fs').readFileSync(process.argv[1],'utf8')); if(h.ok!==true || h.version!=='4.9.69') process.exit(1); console.log('PASS container health:',h.version)" "$RUNNER_TEMP/automarket-health.json"
+          node -e "const h=JSON.parse(require('node:fs').readFileSync(process.argv[1],'utf8')); if(h.ok!==true || h.version!=='4.9.70') process.exit(1); console.log('PASS container health:',h.version)" "$RUNNER_TEMP/automarket-health.json"
           docker exec automarket-ci node -e "const fs=require('node:fs'); if(!fs.existsSync('/var/lib/automarket/automarket.sqlite') || !fs.statSync('/var/lib/automarket/uploads').isDirectory()) process.exit(1); console.log('PASS persistent database and upload volume')"
           for attempt in $(seq 1 20); do
             STATUS="$(docker inspect --format='{{.State.Health.Status}}' automarket-ci)"

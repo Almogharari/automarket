@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: automarket:4.9.69
+    image: automarket:4.9.70
     container_name: automarket
     restart: unless-stopped
     init: true
