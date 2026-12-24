@@ -96,17 +96,17 @@ async function runBackupWrapper({ running = 'automarket', backupExit = 0, startE
   const fakeScript = [
     '#!/usr/bin/env bash',
     'set -u',
-    'printf "%s\\n" "$*" >> "$DOCKER_CALL_LOG"',
+    'printf "%s\n" "$*" >> "$DOCKER_CALL_LOG"',
     'case "$*" in',
     '  "compose config --quiet") exit 0 ;;',
-    '  "compose ps --status running --services") printf "%s\\n" "$FAKE_RUNNING_SERVICES"; exit 0 ;;',
+    '  "compose ps --status running --services") printf "%s\n" "$FAKE_RUNNING_SERVICES"; exit 0 ;;',
     '  "compose stop --timeout 30 automarket") exit 0 ;;',
     '  "compose --profile backup run --rm automarket-backup") exit "$FAKE_BACKUP_EXIT" ;;',
     '  "compose start automarket") exit "$FAKE_START_EXIT" ;;',
     '  *) echo "Unexpected docker arguments: $*" >&2; exit 90 ;;',
     'esac',
     ''
-  ].join('\\n');
+  ].join('\n');
   await writeFile(fakeDocker, fakeScript, { mode: 0o700 });
   const result = spawnSync('bash', [join(root, 'scripts', 'backup-live-data.sh')], {
     cwd: root, encoding: 'utf8',
@@ -115,7 +115,7 @@ async function runBackupWrapper({ running = 'automarket', backupExit = 0, startE
       AUTOMARKET_BACKUP_KEY: backupKey }
   });
   const calls = await readFile(logPath, 'utf8').catch(() => '');
-  return { ...result, calls: calls.trim().split('\\n').filter(Boolean) };
+  return { ...result, calls: calls.trim().split('\n').filter(Boolean) };
 }
 
 test('backup wrapper validates key before stopping the app', async () => {
