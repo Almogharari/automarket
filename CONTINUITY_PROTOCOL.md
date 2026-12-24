@@ -1,34 +1,46 @@
 # AutoMarket — continuity and recovery protocol
 
 ## Single source of truth
-- The public GitHub repository `Almogharari/automarket`, branch `main`, and its `workspace/` directory are the canonical source of truth.
-- The latest successful GitHub Release backup is the durable, versioned recovery archive. Its ZIP and SHA-256 sidecar must match the workspace validated in that run.
-- ChatGPT Library copies are optional secondary copies, not the canonical source. Temporary runtime files and chat history are never authoritative.
-- `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md`, `package.json`, server version strings, preview and tests must describe the same actual source.
+- Public GitHub repository `Almogharari/automarket`, branch `main`, and `workspace/` are canonical.
+- The latest successful GitHub Release backup is the durable recovery archive. It must include both ZIP and SHA-256 sidecar.
+- Chat history and temporary runtime files are never authoritative.
+- Root `PROJECT_CHECKPOINT.md` is the fast handoff; `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md`, package version, server version, preview and tests describe the actual source.
 
-## Mandatory workflow after every meaningful development batch
-1. Read the current `main/workspace/` source and checkpoint before changing code.
-2. Make changes only inside `workspace/` unless changing repository automation or root-level documentation.
-3. Add regression tests for changed behavior. Do not report a feature as complete until its code and tests exist.
-4. Run `npm run validate` from `workspace/` using Node.js 22 or newer. Record real output, warnings and anything not run.
-5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md`, and relevant README/version metadata when appropriate.
-6. Commit source changes to GitHub `main`. Do not ask the user to upload ZIP files.
-7. GitHub Actions automatically validates the workspace, runs `npm run backup` and `npm run verify-backup`, persists the validated workspace to `main/workspace/`, and publishes a permanent GitHub Release with the ZIP and SHA-256 sidecar.
-8. Verify the workflow run completed successfully and the Release contains both assets before reporting the backup as complete.
+## Mandatory development batch
+1. Read this protocol, both checkpoints, current workspace source and relevant tests before editing.
+2. Make changes inside `workspace/` unless changing repository automation or root handoff documentation.
+3. Add regression tests for changed behavior.
+4. Run `npm run validate` with Node.js 22+ in GitHub Actions. User's Windows machine must not be required to install npm.
+5. Update `CHANGELOG.md`, `PROJECT_CHECKPOINT.md`, `TEST_REPORT.md` and version metadata when appropriate.
+6. Commit source and documentation to `main`.
+7. Wait for every required GitHub Actions check to reach a terminal state. If pending, poll; if failed, inspect logs, fix and rerun. Never report success based on a queued/running job.
+8. Verify the newest release ZIP and SHA-256 sidecar exist and match the successful run before reporting backup complete.
+9. Only then give the user a short status update.
 
-## Recovery at the start of a new chat
-1. Read this protocol and the root `PROJECT_CHECKPOINT.md` from GitHub `main`.
-2. Inspect the latest successful GitHub Actions run and matching GitHub Release.
-3. Verify the release ZIP and SHA-256 asset exist; use repository `workspace/` as the editable source.
-4. Read `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md` and relevant Git history.
-5. Run `npm run validate` before continuing.
-6. If the latest source commit has no successful validation and backup, treat it as pending, not as a verified release.
+## New-chat recovery / handoff
+At the start of EVERY new chat:
+1. Read root `CONTINUITY_PROTOCOL.md` and `PROJECT_CHECKPOINT.md` from GitHub main.
+2. Read `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md` and package version from the current main branch.
+3. Inspect the latest commit, latest successful Actions runs (including all jobs/steps), and latest GitHub Release with both backup assets.
+4. Compare source commit, checkpoint, validation run and release; if they differ, resolve the mismatch before editing.
+5. Treat any newer unverified commit as pending work, not as a verified release.
+6. Continue from the newest verified workspace. Never rebuild or repeat completed features.
+7. Do not ask the user to upload archives; use GitHub directly.
+
+## ChatGPT conversation length safeguard
+- ChatGPT may impose a hard maximum conversation length. No assistant can disable or guarantee prevention of that platform limit.
+- Therefore, do not use chat history as the project's working memory.
+- After EACH meaningful development batch, commit a durable handoff update to root `PROJECT_CHECKPOINT.md` and update `workspace/PROJECT_CHECKPOINT.md` plus `TEST_REPORT.md` as applicable.
+- Keep root checkpoint concise and immediately actionable: current version, verified commit, test result, latest successful backup/release, exact remaining work and next action.
+- Before a chat becomes long, finish the current batch, wait for checks and backup to finish, then update and commit the handoff. Do not leave an undocumented half-finished state.
+- If the platform displays the maximum-length notice, start a new chat and paste the short handoff prompt from `CHAT_HANDOFF.md`. The new chat must verify GitHub live before continuing.
+- Do not promise that the UI warning will never appear; guarantee instead that project state is recoverable and work is not lost or restarted.
 
 ## Backup naming
-The workspace package version determines the archive name: `AutoMarket_v<version_with_underscores>_workspace.zip`. GitHub Release tags are unique run-based identifiers. Never overwrite an earlier release archive or reuse an existing release tag.
+The workspace package version determines the archive name: `AutoMarket_v<version_with_underscores>_workspace.zip`. Use unique run-based release tags. Never overwrite an earlier release.
 
 ## Product constraints
-AutoMarket remains a focused Israeli car classifieds marketplace, not a CRM. Preserve package limits and product constraints in `PROJECT_CHECKPOINT.md`. Seller claims must remain clearly distinct from independently verified information.
+AutoMarket is a focused Israeli vehicle classifieds marketplace, not a CRM. Preserve package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability; seller claims remain distinct from independently verified facts.
 
 ## Honest limitations
-The backup workflow preserves committed source and validates it, but does not deploy the site, provide production hosting, or prove real-device/browser acceptance. Secrets and local `.env` files are intentionally excluded from archives. No feature or backend change may be claimed unless it exists in the committed workspace and has supporting tests.
+Backups preserve committed source; they do not prove physical-device acceptance or public deployment. Secrets and local `.env` files are excluded. Never claim unverified features or tests.
