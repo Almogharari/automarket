@@ -1,3 +1,8 @@
+## 2026-12-24 — verified restart-safe live-data backup
+- GitHub Actions #325: **241 tests passed, 0 failed, 0 skipped**; five backup-wrapper scenarios, Docker production smoke test, persistent SQLite/upload storage, Bash syntax, ZIP integrity and clean restore passed.
+- WebKit workflow #83: PASS.
+- Permanent source backup: https://github.com/Almogharari/automarket/releases/tag/backup-325-c900a0b — SHA-256 `fc237f887092f1417050e122c812eff36bc05110d18056d5e3d42dcc7b91bf22`.
+
 ## 2026-12-24 — safer encrypted live-data backup orchestration
 - Added `scripts/backup-live-data.sh`; validates the backup key and Compose configuration before stopping AutoMarket, preserves an already-stopped service, and uses an EXIT trap to restart a running app after either backup success or failure.
 - Added five regression tests for invalid key, successful backup/restart, backup failure/restart, pre-stopped service and restart failure.
