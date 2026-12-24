@@ -59,7 +59,7 @@ test('production HTTPS behind a trusted TLS proxy gets HSTS and Secure logout co
   }
 });
 
-test('production HTTP without a trusted TLS proxy does not emit HSTS or a Secure cookie', async () => {
+test('production HTTP without a trusted TLS proxy does not emit HSTS but still clears cookies securely', async () => {
   const previousMode = process.env.NODE_ENV;
   const previousTrust = process.env.TRUST_PROXY;
   process.env.NODE_ENV = 'production';
@@ -74,7 +74,7 @@ test('production HTTP without a trusted TLS proxy does not emit HSTS or a Secure
     assert.equal(logout.status, 200);
     const cookie = logout.headers.get('set-cookie') || '';
     assert.match(cookie, /Max-Age=0/i);
-    assert.doesNotMatch(cookie, /Secure/i);
+    assert.match(cookie, /Secure/i);
   } finally {
     if (previousMode === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = previousMode;
     if (previousTrust === undefined) delete process.env.TRUST_PROXY; else process.env.TRUST_PROXY = previousTrust;
