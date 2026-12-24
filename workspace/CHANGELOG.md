@@ -1,3 +1,10 @@
+## 2026-12-24 — safer encrypted live-data backup orchestration
+- Added `scripts/backup-live-data.sh`; validates the backup key and Compose configuration before stopping AutoMarket, preserves an already-stopped service, and uses an EXIT trap to restart a running app after either backup success or failure.
+- Added five regression tests for invalid key, successful backup/restart, backup failure/restart, pre-stopped service and restart failure.
+- GitHub Actions #320: **241 tests passed, 0 failed, 0 skipped**; Docker production smoke test, persistent data paths, backup ZIP integrity and clean restore passed. Bash syntax validation passed.
+- WebKit workflow #78: PASS.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-320-d98cb47 — SHA-256 `61442cb9a9bcc3585d0ab4ef3b1f1940c2ac967c525f93198913046956600f37`.
+
 ## 2026-12-24 — Encrypted live-data backup and restore
 - Added an encrypted snapshot utility for the live SQLite database and uploaded photos. It requires a stopped service, checkpoints WAL, checks SQLite integrity and refuses symbolic links.
 - Each data file is protected with AES-256-GCM; a scrypt-derived key protects a manifest HMAC and per-file SHA-256 digests.
