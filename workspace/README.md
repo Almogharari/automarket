@@ -22,6 +22,36 @@ A hardened Docker deployment is included:
 
 See `PRODUCTION_READINESS.md` for deployment and live-data backup requirements.
 
+## Encrypted live-data backups
+
+Source-code releases do not contain customer records or uploaded car photos. The optional Compose backup service now creates encrypted snapshots of both:
+
+- SQLite database, after a WAL checkpoint and integrity check.
+- Every uploaded photo, with its relative path and SHA-256 digest.
+
+Snapshots use AES-256-GCM per file, a scrypt-derived key, and an authenticated manifest. The backup script refuses to run unless the application has been stopped and `AUTOMARKET_BACKUP_QUIESCED=YES` is set by the Compose backup profile. Default local retention is 14 snapshots.
+
+Set `AUTOMARKET_BACKUP_KEY` to a unique random secret of at least 32 characters. Store it in the hosting provider's secret manager, separately from both the app and the backup volume. If this key is lost, encrypted backups cannot be restored.
+
+Example scheduled/manual backup on the Docker host:
+
+```sh
+docker compose stop automarket
+if docker compose --profile backup run --rm automarket-backup; then
+  docker compose start automarket
+else
+  docker compose start automarket
+  exit 1
+fi
+```
+
+The `automarket-backups` volume is a separate local Docker volume, not an off-site backup. Before accepting real customer data, configure a scheduled encrypted copy of completed snapshots to an independent object-storage account or a different host, with access controls and lifecycle retention. Test a restore regularly.
+
+Restore is deliberately non-destructive: `scripts/restore-live-data.mjs` requires `AUTOMARKET_RESTORE_CONFIRM=YES`, a valid backup key, and an absent database plus an absent/empty upload target. Restore into a new empty data volume first, verify the restored app and photos, and only then promote that volume. It refuses to overwrite an existing database or non-empty upload directory.
+
+The test suite exercises encrypted backup creation, manifest and file integrity, SQLite integrity, photo restoration, wrong-key rejection and explicit confirmation guards.
+
+
 ## Local development
 
 - Node.js 22+ is required.

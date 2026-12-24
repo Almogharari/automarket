@@ -1,3 +1,13 @@
+## 2026-12-24 — Encrypted live-data backup and restore
+- Added AES-256-GCM encrypted snapshots of SQLite and uploaded photos, with scrypt-derived key, authenticated manifest and per-file SHA-256.
+- Backup requires explicit confirmation that the app is stopped; SQLite WAL is checkpointed and integrity checked.
+- Restore requires explicit confirmation, decrypts into staging, checks manifest authentication, file hashes, SQLite integrity and foreign keys, and refuses to overwrite existing data.
+- Added Compose backup profile and separate local backup volume with 14-snapshot default retention. Off-site replication remains a hosting setup requirement.
+- GitHub Actions #310: **236 passed, 0 failed, 0 skipped**; Docker Compose, image build, container health, persistent data paths passed. WebKit workflow #68: PASS.
+- Backup ZIP integrity and clean restore: PASS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-310-ae4cca3
+- SHA-256: `c50ce0f57b4c5c90299e7ebf56c83a7a9f5027015c503a6d8a61d11eb2f461f2`.
+
 ## 2026-12-24 — v4.9.70 production security hardening
 - Production logout and logout-all now clear the session cookie with the Secure attribute.
 - HSTS is sent only for production HTTPS requests directly or via an explicitly trusted TLS proxy; plain HTTP receives no HSTS.

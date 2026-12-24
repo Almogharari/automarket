@@ -1,11 +1,11 @@
 ## מצב מאומת — 2026-12-24 — v4.9.70
-- GitHub main (validated source snapshot): `5b2ec96969cdbb34202e1d91d90105c985748b3f`.
-- GitHub Actions #305: **232 בדיקות עברו, 0 נכשלו, 0 דולגו**; Doctor, UI, continuity, Docker Compose, בניית image, הפעלת container ב־Production, health ואחסון SQLite/תמונות מתמשך — עברו.
-- Mobile WebKit workflow #63: עבר.
-- גיבוי מקור מאומת: [backup-305-5b2ec96](https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96).
-- SHA-256: `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`.
-- אבטחה: cookie התנתקות כולל Secure ב־Production; HSTS נשלח רק בחיבור HTTPS ישיר או דרך TRUST_PROXY מהימן; נוספו בדיקות regression.
-- פריסה אמיתית, דומיין, ספק אחסון, גיבוי נתוני לקוחות מחוץ לשרת, תשלומים ודוא״ל/SMS עדיין לא הוגדרו.
+- GitHub Actions #310: **236 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות גיבוי ושחזור נתונים מוצפנים.
+- Docker Compose, בניית image, הפעלת container ב־Production, health ואחסון SQLite/תמונות מתמשך — עברו.
+- גיבוי מקור מאומת: [backup-310-ae4cca3](https://github.com/Almogharari/automarket/releases/tag/backup-310-ae4cca3).
+- SHA-256: `c50ce0f57b4c5c90299e7ebf56c83a7a9f5027015c503a6d8a61d11eb2f461f2`.
+- נוספו גיבוי ושחזור נתוני לקוחות מוצפנים; נדרש מפתח גיבוי סודי נפרד.
+- WebKit workflow #68: עבר.
+- גיבוי Off-site, ספק אחסון, דומיין, תשלומים ודוא״ל/SMS עדיין לא הוגדרו.
 
 # AutoMarket — תוכנית עבודה פעילה
 

@@ -65,7 +65,17 @@ Keep the generated secret in the hosting platform's secret manager; do not paste
 
 ## Backups and recovery
 
-GitHub Releases back up source code and tests; they do **not** back up live customer records or uploaded photos. Configure independent, encrypted, access-controlled snapshots of the durable volume. Test restoration of both the SQLite database and upload directory together. Keep production secrets in the hosting provider, not in source backups.
+GitHub Releases back up source code and tests; they do **not** back up live customer records or uploaded photos. The Compose file now includes an optional encrypted live-data backup service:
+
+- Set `AUTOMARKET_BACKUP_KEY` to a unique random secret of at least 32 characters; keep it in the host's secret manager, separate from GitHub and the backup volume.
+- The backup script requires a stopped application, checkpoints SQLite WAL, verifies database integrity, encrypts the database and all uploaded photos with AES-256-GCM, and authenticates its manifest.
+- Default retention is 14 local snapshots in the separate `automarket-backups` Docker volume.
+- Run a backup with `docker compose stop automarket`, then `docker compose --profile backup run --rm automarket-backup`, then restart the app even if the backup command fails.
+- The local backup volume is not off-site. Configure a scheduled encrypted copy to an independent object-storage account or different host before accepting real customer data.
+- Restore with `scripts/restore-live-data.mjs` into a new empty database/upload target. It requires `AUTOMARKET_RESTORE_CONFIRM=YES`, validates AES-GCM authentication, SHA-256 hashes, SQLite integrity and foreign keys, and refuses to overwrite existing data.
+- Test a full restore regularly and verify login, listing details and photo retrieval. Never lose the backup encryption key.
+
+Production backup/restore tests cover encryption, manifest authentication, wrong-key rejection, database integrity, uploaded photo recovery and explicit confirmation guards.
 
 ## External services and current limitations
 
