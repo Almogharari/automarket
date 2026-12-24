@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-if [[ -z "\${AUTOMARKET_BACKUP_KEY:-}" || \${#AUTOMARKET_BACKUP_KEY} -lt 32 ]]; then
+if [[ -z "${AUTOMARKET_BACKUP_KEY:-}" || ${#AUTOMARKET_BACKUP_KEY} -lt 32 ]]; then
   echo "FAIL AUTOMARKET_BACKUP_KEY must contain at least 32 characters; no service was stopped." >&2
   exit 1
 fi
