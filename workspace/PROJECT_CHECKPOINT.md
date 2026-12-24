@@ -1,16 +1,11 @@
-## מקבץ 2026-12-24 — הכנת Docker ל־Production
-- נוספו Dockerfile ו־docker-compose.yml להרצה על Node.js 22, משתמש לא־מורשה, filesystem לקריאה בלבד, הורדת Linux capabilities, בדיקת preflight ו־volume קבוע ל־SQLite ולתמונות.
-- Compose מחייב ADMIN_TOKEN חיצוני, קושר את השירות ל־localhost ומיועד לעבודה מאחורי reverse proxy עם HTTPS.
-- הורחב GitHub Actions לבדיקת Compose, בניית image, הרצת container במצב production, בדיקת health ואימות ספריות האחסון.
-- תיעוד פריסה וגיבוי נתונים חיים עודכן. פריסה ציבורית, ספק אחסון, דומיין וסודות production עדיין לא הוגדרו.
-- בדיקות GitHub Actions #300: **229 עברו, 0 נכשלו, 0 דולגו**; Docker Compose config, בניית image, הפעלת container במצב production, health check ואחסון מתמיד — עברו. WebKit workflow #58 — עבר.
-
-# מצב מאומת — 2026-12-24
-- גרסה: v4.9.69.
-- GitHub Actions #300: 229 בדיקות עברו, 0 נכשלו, 0 דולגו; Docker image ו־container smoke test עברו; backup ZIP, SHA-256 ושחזור נקי עברו.
-- WebKit workflow #58: עבר.
-- גיבוי מאומת: [backup-300-a2cdf1a](https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a).
-- SHA-256: `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`.
+## מצב מאומת — 2026-12-24 — v4.9.70
+- GitHub main (validated source snapshot): `5b2ec96969cdbb34202e1d91d90105c985748b3f`.
+- GitHub Actions #305: **232 בדיקות עברו, 0 נכשלו, 0 דולגו**; Doctor, UI, continuity, Docker Compose, בניית image, הפעלת container ב־Production, health ואחסון SQLite/תמונות מתמשך — עברו.
+- Mobile WebKit workflow #63: עבר.
+- גיבוי מקור מאומת: [backup-305-5b2ec96](https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96).
+- SHA-256: `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`.
+- אבטחה: cookie התנתקות כולל Secure ב־Production; HSTS נשלח רק בחיבור HTTPS ישיר או דרך TRUST_PROXY מהימן; נוספו בדיקות regression.
+- פריסה אמיתית, דומיין, ספק אחסון, גיבוי נתוני לקוחות מחוץ לשרת, תשלומים ודוא״ל/SMS עדיין לא הוגדרו.
 
 # AutoMarket — תוכנית עבודה פעילה
 

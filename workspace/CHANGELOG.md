@@ -3,7 +3,8 @@
 - Added Strict-Transport-Security (one-year max-age) only for production requests confirmed as HTTPS directly or through an explicitly trusted TLS reverse proxy; plain HTTP does not receive HSTS.
 - Added regression tests for baseline browser security headers, trusted-proxy HSTS, production logout cookie attributes and HTTP behavior.
 - Bumped application and container release version to 4.9.70.
-- Validation: pending GitHub Actions; do not deploy until all checks pass.
+- Validation: PASS — GitHub Actions #305, **232 tests passed, 0 failed, 0 skipped**; production Docker smoke test, backup ZIP integrity and clean restore passed. WebKit workflow #63 passed.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96 — SHA-256 `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`.
 
 ## 2026-12-24 — Production Docker deployment baseline
 - Added a Node.js 22 production Docker image with an unprivileged runtime user, read-only root filesystem, dropped Linux capabilities and startup preflight.

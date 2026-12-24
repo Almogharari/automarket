@@ -1,3 +1,13 @@
+## 2026-12-24 — v4.9.70 production security hardening
+- Production logout and logout-all now clear the session cookie with the Secure attribute.
+- HSTS is sent only for production HTTPS requests directly or via an explicitly trusted TLS proxy; plain HTTP receives no HSTS.
+- Regression tests cover baseline security headers, trusted-proxy HSTS and logout cookie flags.
+- GitHub Actions #305: **232 passed, 0 failed, 0 skipped**; doctor, UI, continuity, Docker Compose, image build, production container health and persistent SQLite/upload storage passed.
+- WebKit workflow #63: PASS.
+- Backup ZIP integrity, SHA-256 and clean restore: PASS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96
+- SHA-256: `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`.
+
 - 2026-12-24 — Production Docker deployment baseline
 - Added a Node.js 22 production image and hardened Compose configuration: non-root user, read-only root filesystem, dropped capabilities, localhost-only port binding and a persistent named volume for SQLite plus uploaded photos.
 - GitHub Actions #300: **229 tests passed, 0 failed, 0 skipped**; doctor, UI, continuity, Compose config, image build, production container startup, health endpoint and persistent database/upload storage passed.

@@ -34,7 +34,7 @@ The repository includes a production Docker image and Compose definition. From t
 2. Set `ADMIN_TOKEN` in the host's protected environment or secret manager. Use a unique random value of at least 32 characters; do not put it in source control or a committed `.env` file.
 3. Run `docker compose config --quiet` to validate configuration.
 4. Run `docker compose up -d --build`.
-5. Confirm `docker compose ps` reports the service healthy and `curl http://127.0.0.1:8787/api/health` returns HTTP 200 with version 4.9.69.
+5. Confirm `docker compose ps` reports the service healthy and `curl http://127.0.0.1:8787/api/health` returns HTTP 200 with version 4.9.70.
 6. Configure the HTTPS reverse proxy to forward to `127.0.0.1:8787`; do not expose port 8787 directly to the public internet.
 7. Verify login/logout, listing creation, photo upload/retrieval and administrator access through the HTTPS domain.
 
@@ -90,4 +90,4 @@ Before accepting real users:
 - Test restoring the database and uploads together into a separate volume and verify account login, listing details and image retrieval before treating the backup as valid.
 - Never store production secrets in the data backup or GitHub source release. Encrypt backups at rest and in transit.
 
-Verified by GitHub Actions #300: Docker Compose configuration, image build, production-mode container startup, health endpoint and persistent SQLite/upload volume passed. The complete validation run also passed 229 tests (0 failed, 0 skipped); WebKit workflow #58 passed. Verified source backup: [backup-300-a2cdf1a](https://github.com/Almogharari/automarket/releases/tag/backup-300-a2cdf1a), SHA-256 `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`. This validates the container package, not a real hosting provider or public HTTPS deployment.
+Verified by GitHub Actions #305: Docker Compose configuration, image build, production-mode container startup, health endpoint and persistent SQLite/upload volume passed. The full validation run passed 232 tests (0 failed, 0 skipped); WebKit workflow #63 passed. Verified source backup: [backup-305-5b2ec96](https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96), SHA-256 `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`. This validates the container package, not a real hosting provider or public HTTPS deployment.

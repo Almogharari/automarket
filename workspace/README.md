@@ -1,14 +1,14 @@
-# AutoMarket v4.9.69
+# AutoMarket v4.9.70
 
 Hebrew-first RTL vehicle classifieds marketplace for Israel. The canonical editable source is this `workspace/` directory on GitHub `main`.
 
 ## Current verified state
 
-- Latest verified source baseline: v4.9.69.
-- GitHub Actions #300: **229 tests passed, 0 failed, 0 skipped**; doctor, UI, continuity and production Docker container smoke tests passed. One expected warning: local `.env` is intentionally absent.
-- Mobile WebKit workflow #58: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search, desktop layout and no uncaught JavaScript errors.
-- Latest verified permanent backup: [backup-300-a2cdf1a](https://github.com/Almogharari/automarket/releases/tag/backup-296-1f9e79c).
-- Backup SHA-256: `ac70541dc1e2fc91809b28f1c36a0723212fb07ca210b11cf6cd66b69ede2448`.
+- Latest verified source baseline: v4.9.70.
+- GitHub Actions #305: **232 tests passed, 0 failed, 0 skipped**; doctor, UI, continuity, production Docker build/startup/health and persistent SQLite/upload storage passed. One expected warning: local `.env` is intentionally absent.
+- Mobile WebKit workflow #63: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, search, desktop layout and no uncaught JavaScript errors.
+- Latest verified permanent backup: [backup-305-5b2ec96](https://github.com/Almogharari/automarket/releases/tag/backup-305-5b2ec96).
+- Backup SHA-256: `73287477336cdc588dbda6729983bc28431b58eb22319e9739d6cbcf2f623ec2`.
 - Latest input-hardening change: malformed favorite listing IDs are rejected with HTTP 400 before database lookup; regression coverage confirms no favorite is written.
 
 ## Production container
