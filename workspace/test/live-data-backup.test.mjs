@@ -26,7 +26,7 @@ before(async () => {
   backupPath = join(temp, 'backups');
   await mkdir(uploadPath, { recursive: true });
   const db = new DatabaseSync(dbPath);
-  db.exec('CREATE TABLE sample(id INTEGER PRIMARY KEY, value TEXT NOT NULL); INSERT INTO sample(value) VALUES("before backup");');
+  db.exec("CREATE TABLE sample(id INTEGER PRIMARY KEY, value TEXT NOT NULL); INSERT INTO sample(value) VALUES('before backup');");
   db.close();
   await writeFile(join(uploadPath, 'car-photo.jpg'), Buffer.from('fake-image-bytes'));
   const result = run('backup-live-data.mjs', { AUTOMARKET_BACKUP_QUIESCED: 'YES' });
