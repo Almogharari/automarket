@@ -11,7 +11,7 @@ const required = [
   'server.mjs', 'public/index.html', `AutoMarket_v${versionUnderscore}_preview.html`,
   'README.md', 'CHANGELOG.md', 'PROJECT_CHECKPOINT.md', 'CONTINUITY_PROTOCOL.md',
   'RECOVERY_NOTES.md', 'TEST_REPORT.md', 'scripts/create-backup.mjs',
-  'scripts/production-preflight.mjs',
+  'scripts/production-preflight.mjs', 'scripts/backup-live-data.sh',
   'scripts/mobile-browser-check.mjs',
   'PRODUCTION_READINESS.md',
   'test/admin-authorization.test.mjs',
