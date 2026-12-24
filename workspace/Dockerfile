@@ -9,7 +9,7 @@ WORKDIR /app
 
 COPY --chown=node:node server.mjs ./server.mjs
 COPY --chown=node:node public ./public
-COPY --chown=node:node scripts/production-preflight.mjs ./scripts/production-preflight.mjs
+COPY --chown=node:node scripts/ ./scripts/
 
 RUN mkdir -p /var/lib/automarket/uploads \
     && chown -R node:node /var/lib/automarket /app

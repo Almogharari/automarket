@@ -35,12 +35,35 @@ services:
       timeout: 5s
       start_period: 10s
       retries: 3
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "5"
+
+  automarket-backup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: automarket:4.9.70
+    profiles: ["backup"]
+    command: ["node", "scripts/backup-live-data.mjs"]
+    environment:
+      NODE_ENV: production
+      AUTOMARKET_DB: /var/lib/automarket/automarket.sqlite
+      AUTOMARKET_UPLOAD_DIR: /var/lib/automarket/uploads
+      AUTOMARKET_BACKUP_DIR: /var/backups/automarket
+      AUTOMARKET_BACKUP_KEY: ${AUTOMARKET_BACKUP_KEY:?Set a unique AUTOMARKET_BACKUP_KEY of at least 32 characters}
+      AUTOMARKET_BACKUP_QUIESCED: "YES"
+      AUTOMARKET_BACKUP_RETENTION: ${AUTOMARKET_BACKUP_RETENTION:-14}
+    volumes:
+      - automarket-data:/var/lib/automarket
+      - automarket-backups:/var/backups/automarket
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size:16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   automarket-data:
     name: automarket-data
+  automarket-backups:
+    name: automarket-backups
