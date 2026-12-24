@@ -70,7 +70,7 @@ GitHub Releases back up source code and tests; they do **not** back up live cust
 - Set `AUTOMARKET_BACKUP_KEY` to a unique random secret of at least 32 characters; keep it in the host's secret manager, separate from GitHub and the backup volume.
 - The backup script requires a stopped application, checkpoints SQLite WAL, verifies database integrity, encrypts the database and all uploaded photos with AES-256-GCM, and authenticates its manifest.
 - Default retention is 14 local snapshots in the separate `automarket-backups` Docker volume.
-- Run a backup with `docker compose stop automarket`, then `docker compose --profile backup run --rm automarket-backup`, then restart the app even if the backup command fails.
+- Run `scripts/backup-live-data.sh` on the Docker host. It validates the encryption key and Compose configuration before stopping the service, then uses an EXIT trap to restart the app if it was running—even if backup fails. If the app was already stopped, its state is preserved.
 - The local backup volume is not off-site. Configure a scheduled encrypted copy to an independent object-storage account or different host before accepting real customer data.
 - Restore with `scripts/restore-live-data.mjs` into a new empty database/upload target. It requires `AUTOMARKET_RESTORE_CONFIRM=YES`, validates AES-GCM authentication, SHA-256 hashes, SQLite integrity and foreign keys, and refuses to overwrite existing data.
 - Test a full restore regularly and verify login, listing details and photo retrieval. Never lose the backup encryption key.
