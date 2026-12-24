@@ -1,3 +1,14 @@
+## Verified continuity handoff — 2026-12-24 — v4.9.70
+- Current main handoff commit: 09af6f9d40903cbadc8aa66c6dec885d00ddf3ac.
+- Continuity protocol and new-chat handoff instructions were committed; GitHub Actions #334 completed SUCCESS.
+- All seven substantive backup workflow steps passed: reconstruct/validate/package, production-container smoke test, persist workspace, publish permanent release and upload secondary artifact.
+- Verified release: https://github.com/Almogharari/automarket/releases/tag/backup-334-09af6f9
+- Release includes workspace ZIP and SHA-256 sidecar. It contains the handoff documents and full v4.9.70 workspace.
+- Latest recorded full application validation remains Actions #325: 241 tests passed, 0 failed, 0 skipped; WebKit #83 passed.
+- This handoff/docs-only update does not change application behavior or version.
+- Remaining launch blockers: physical iPhone/Safari acceptance; choose/provision hosting, domain, persistent storage and secrets; select/connect payment and email/SMS providers; configure off-site encrypted customer-data backups.
+- Continue from GitHub main/workspace. Do not restart or repeat completed work. User does not need local npm.
+
 ## מצב מאומת אחרון — 2026-12-24 — v4.9.70
 - GitHub Actions #325: **241 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל חמישה תרחישים חדשים לגיבוי נתונים בטוח.
 - Docker Compose, בניית image, הפעלת container ב־Production, health ואחסון SQLite/תמונות מתמשך — עברו.

@@ -1,3 +1,9 @@
+## 2026-12-24 — continuity handoff and recovery safeguard
+- Added root checkpoint, mandatory continuity/recovery protocol and CHAT_HANDOFF.md for reliable new-chat continuation.
+- GitHub Actions #334: SUCCESS; all seven substantive backup steps passed, including workspace validation/package, production-container smoke test, persistence and permanent release publication.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-334-09af6f9 — ZIP and SHA-256 sidecar present.
+- Application code unchanged. Latest full application validation: #325, 241 passed / 0 failed / 0 skipped; WebKit #83 passed.
+
 ## 2026-12-24 — verified restart-safe live-data backup
 - GitHub Actions #325: **241 tests passed, 0 failed, 0 skipped**; five backup-wrapper scenarios, Docker production smoke test, persistent SQLite/upload storage, Bash syntax, ZIP integrity and clean restore passed.
 - WebKit workflow #83: PASS.
