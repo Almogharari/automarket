@@ -88,3 +88,66 @@ test('restore requires explicit confirmation before touching target paths', asyn
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /AUTOMARKET_RESTORE_CONFIRM=YES/);
 });
+
+async function runBackupWrapper({ running = 'automarket', backupExit = 0, startExit = 0, backupKey = key } = {}) {
+  const fakeBin = await mkdtemp(join(temp, 'fake-docker-'));
+  const logPath = join(fakeBin, 'calls.log');
+  const fakeDocker = join(fakeBin, 'docker');
+  const fakeScript = [
+    '#!/usr/bin/env bash',
+    'set -u',
+    'printf "%s\\n" "$*" >> "$DOCKER_CALL_LOG"',
+    'case "$*" in',
+    '  "compose config --quiet") exit 0 ;;',
+    '  "compose ps --status running --services") printf "%s\\n" "$FAKE_RUNNING_SERVICES"; exit 0 ;;',
+    '  "compose stop --timeout 30 automarket") exit 0 ;;',
+    '  "compose --profile backup run --rm automarket-backup") exit "$FAKE_BACKUP_EXIT" ;;',
+    '  "compose start automarket") exit "$FAKE_START_EXIT" ;;',
+    '  *) echo "Unexpected docker arguments: $*" >&2; exit 90 ;;',
+    'esac',
+    ''
+  ].join('\\n');
+  await writeFile(fakeDocker, fakeScript, { mode: 0o700 });
+  const result = spawnSync('bash', [join(root, 'scripts', 'backup-live-data.sh')], {
+    cwd: root, encoding: 'utf8',
+    env: { ...process.env, PATH: fakeBin + ':' + (process.env.PATH || ''), DOCKER_CALL_LOG: logPath,
+      FAKE_RUNNING_SERVICES: running, FAKE_BACKUP_EXIT: String(backupExit), FAKE_START_EXIT: String(startExit),
+      AUTOMARKET_BACKUP_KEY: backupKey }
+  });
+  const calls = await readFile(logPath, 'utf8').catch(() => '');
+  return { ...result, calls: calls.trim().split('\\n').filter(Boolean) };
+}
+
+test('backup wrapper validates key before stopping the app', async () => {
+  const result = await runBackupWrapper({ backupKey: 'too-short' });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /at least 32 characters/);
+  assert.deepEqual(result.calls, []);
+});
+
+test('backup wrapper restarts a running app after successful backup', async () => {
+  const result = await runBackupWrapper();
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.deepEqual(result.calls, ['compose config --quiet', 'compose ps --status running --services',
+    'compose stop --timeout 30 automarket', 'compose --profile backup run --rm automarket-backup', 'compose start automarket']);
+});
+
+test('backup wrapper restarts a running app when encrypted backup fails', async () => {
+  const result = await runBackupWrapper({ backupExit: 23 });
+  assert.equal(result.status, 23);
+  assert.match(result.stdout, /restarted/);
+  assert.equal(result.calls.at(-1), 'compose start automarket');
+});
+
+test('backup wrapper preserves an app that was already stopped', async () => {
+  const result = await runBackupWrapper({ running: '' });
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.deepEqual(result.calls, ['compose config --quiet', 'compose ps --status running --services',
+    'compose --profile backup run --rm automarket-backup']);
+});
+
+test('backup wrapper reports a restart failure', async () => {
+  const result = await runBackupWrapper({ startExit: 17 });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /could not be restarted/);
+});
