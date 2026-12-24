@@ -99,6 +99,7 @@ jobs:
           docker exec automarket-ci node -e "const fs=require('node:fs'); if(!fs.existsSync('/var/lib/automarket/automarket.sqlite') || !fs.statSync('/var/lib/automarket/uploads').isDirectory()) process.exit(1); console.log('PASS persistent database and upload volume')"
           docker exec automarket-ci node --check scripts/backup-live-data.mjs
           docker exec automarket-ci node --check scripts/restore-live-data.mjs
+          bash -n "$WORKSPACE/scripts/backup-live-data.sh"
           for attempt in $(seq 1 20); do
             STATUS="$(docker inspect --format='{{.State.Health.Status}}' automarket-ci)"
             [ "$STATUS" = healthy ] && break
