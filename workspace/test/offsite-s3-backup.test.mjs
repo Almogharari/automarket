@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { uploadSnapshotToS3 } from '../scripts/offsite-s3-backup.mjs';
 
-let temp, server, endpoint, received;
+let temp, server, endpoint, received, responseStatus = 200;
 
 before(async () => {
   temp = await mkdtemp(join(tmpdir(), 'automarket-offsite-s3-'));
@@ -17,7 +17,7 @@ before(async () => {
     request.on('data', chunk => chunks.push(chunk));
     request.on('end', () => {
       received.push({ method: request.method, url: request.url, headers: request.headers, body: Buffer.concat(chunks) });
-      response.writeHead(200).end();
+      response.writeHead(responseStatus).end();
     });
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -88,6 +88,76 @@ test('remote object storage rejects plaintext HTTP endpoints', async () => {
     uploadSnapshotToS3('/snapshot-does-not-need-to-exist', { env: config({ AUTOMARKET_OFFSITE_ENDPOINT: 'http://storage.example.com' }) }),
     /must use HTTPS/
   );
+});
+
+test('live backup uploads encrypted objects to S3 and retains a local restore point', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { spawn } = await import('node:child_process');
+  const { readdir } = await import('node:fs/promises');
+  const live = join(temp, 'integration-live');
+  const dbPath = join(live, 'automarket.sqlite');
+  const uploadPath = join(live, 'uploads');
+  const backupPath = join(temp, 'integration-backups');
+  await mkdir(uploadPath, { recursive: true });
+  const db = new DatabaseSync(dbPath);
+  db.exec("CREATE TABLE sample(id INTEGER PRIMARY KEY, value TEXT NOT NULL); INSERT INTO sample(value) VALUES('sensitive-data');");
+  db.close();
+  await writeFile(join(uploadPath, 'vehicle-photo.jpg'), 'private-photo-bytes');
+  received = [];
+  responseStatus = 200;
+
+  const result = await new Promise(resolve => {
+    const child = spawn(process.execPath, [join(root, 'scripts', 'backup-live-data.mjs')], {
+      cwd: root,
+      env: { ...process.env, AUTOMARKET_DB: dbPath, AUTOMARKET_UPLOAD_DIR: uploadPath, AUTOMARKET_BACKUP_DIR: backupPath,
+        AUTOMARKET_BACKUP_KEY: 'integration-backup-key-with-more-than-32-characters', AUTOMARKET_BACKUP_QUIESCED: 'YES',
+        ...config() }
+    });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', chunk => { stdout += chunk; });
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.on('close', status => resolve({ status, stdout, stderr }));
+  });
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.match(result.stdout, /PASS encrypted off-site backup/);
+  assert.equal(received.length, 3);
+  assert.match(received.at(-1).url, /manifest\.json$/);
+  const snapshots = await readdir(backupPath);
+  assert.equal(snapshots.filter(name => name.startsWith('automarket-data-')).length, 1);
+});
+
+test('failed off-site upload keeps the encrypted local snapshot and returns failure', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { spawn } = await import('node:child_process');
+  const { readdir } = await import('node:fs/promises');
+  const live = join(temp, 'failed-upload-live');
+  const dbPath = join(live, 'automarket.sqlite');
+  const uploadPath = join(live, 'uploads');
+  const backupPath = join(temp, 'failed-upload-backups');
+  await mkdir(uploadPath, { recursive: true });
+  const db = new DatabaseSync(dbPath);
+  db.exec("CREATE TABLE sample(id INTEGER PRIMARY KEY, value TEXT NOT NULL);");
+  db.close();
+  responseStatus = 503;
+  received = [];
+
+  const result = await new Promise(resolve => {
+    const child = spawn(process.execPath, [join(root, 'scripts', 'backup-live-data.mjs')], {
+      cwd: root,
+      env: { ...process.env, AUTOMARKET_DB: dbPath, AUTOMARKET_UPLOAD_DIR: uploadPath, AUTOMARKET_BACKUP_DIR: backupPath,
+        AUTOMARKET_BACKUP_KEY: 'integration-backup-key-with-more-than-32-characters', AUTOMARKET_BACKUP_QUIESCED: 'YES',
+        ...config() }
+    });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', chunk => { stdout += chunk; });
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.on('close', status => resolve({ status, stdout, stderr }));
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Local encrypted snapshot remains available/);
+  const snapshots = await readdir(backupPath);
+  assert.equal(snapshots.filter(name => name.startsWith('automarket-data-')).length, 1);
+  responseStatus = 200;
 });
 
 test('off-site uploader rejects symbolic links before uploading any object', async () => {

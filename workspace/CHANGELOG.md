@@ -1,3 +1,9 @@
+## 2026-12-26 — encrypted off-site backup publishing
+- Added optional AWS Signature V4 upload of already AES-256-GCM-encrypted live-data snapshots to S3-compatible object storage without adding runtime dependencies.
+- Uploads the authenticated manifest last; partial configuration, unsafe paths, symlinks and non-HTTPS remote endpoints fail closed.
+- Local encrypted snapshot remains available if remote upload fails; the existing wrapper still restores the application service.
+- Added mock object-storage tests; final GitHub Actions validation pending.
+
 ## 2026-12-25 — handoff verification refreshed
 - Recorded automatic backup #343 as successful with ZIP and SHA-256 sidecar verified.
 - Recorded mobile WebKit workflow #99 as successful for mobile and desktop browser checks.

@@ -64,6 +64,7 @@ async function collectFiles(directory, prefix = '') {
     const info = await lstat(absolute);
     if (info.isSymbolicLink()) throw new Error('Symbolic links are not allowed in off-site snapshots: ' + (prefix ? prefix + '/' : '') + entry.name);
     const rel = prefix ? prefix + '/' + entry.name : entry.name;
+    if (rel.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\\\'))) throw new Error('Unsafe path in off-site snapshot: ' + rel);
     if (info.isDirectory()) found.push(...await collectFiles(absolute, rel));
     else if (info.isFile()) found.push({ absolute, relativePath: rel.split(sep).join('/') });
     else throw new Error('Unsupported file type in off-site snapshot: ' + rel);
@@ -127,6 +128,8 @@ export async function uploadSnapshotToS3(snapshotDirectory, { env = process.env,
   const snapshot = resolve(snapshotDirectory);
   const snapshotName = basename(snapshot);
   if (!snapshotName.startsWith('automarket-data-')) throw new Error('Snapshot directory name is invalid.');
+  const snapshotInfo = await lstat(snapshot);
+  if (!snapshotInfo.isDirectory() || snapshotInfo.isSymbolicLink()) throw new Error('Off-site snapshot must be a real directory, not a symlink.');
   const files = await collectFiles(snapshot);
   const manifest = files.find(file => file.relativePath === 'manifest.json');
   if (!manifest) throw new Error('Off-site snapshot is missing manifest.json.');
