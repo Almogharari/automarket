@@ -6,6 +6,11 @@
 - Chat history and temporary runtime files are never authoritative.
 - Root `PROJECT_CHECKPOINT.md` is the fast handoff; `workspace/PROJECT_CHECKPOINT.md`, `CHANGELOG.md`, `TEST_REPORT.md`, package version, server version, preview and tests describe the actual source.
 
+## Cost and provisioning constraint
+- Continue coding, testing and source backups through GitHub Actions without paid services when requested.
+- Never create paid accounts, provision hosting/object storage, deploy publicly or incur charges without the user's explicit approval.
+- GitHub Releases back up source only, not live customer records or uploaded photos.
+
 ## Mandatory development batch
 1. Read this protocol, both checkpoints, current workspace source and relevant tests before editing.
 2. Make changes inside `workspace/` unless changing repository automation or root handoff documentation.

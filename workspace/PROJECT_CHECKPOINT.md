@@ -1,12 +1,13 @@
 ## Verified continuity handoff — 2026-12-26 — v4.9.70
-- Verified source commit: ac743ecfdcb8f0b2c7de6d4e318c93f35435582e.
-- GitHub Actions backup #348: SUCCESS; all seven substantive steps passed.
-- Full validation #348: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #104: SUCCESS.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec
-- Workspace ZIP: 4,450,746 bytes; SHA-256: 9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3.
-- Added optional S3-compatible off-site upload for already AES-256-GCM encrypted snapshots; authenticated manifest uploads last. Mock integration and failure-preservation tests passed.
-- Real bucket/provider, credentials, lifecycle retention, schedule and remote restore test remain unconfigured. App version remains 4.9.70.
-- New chats must verify GitHub main, Actions and release assets live before editing. No local npm or ZIP upload required.
+- Verified source commit: fd10e58d4c955e469ceedd582369ec7a15ea2232.
+- GitHub Actions backup #352: SUCCESS; reconstruction, validation, production-container smoke test, persistence, permanent release and artifact upload passed.
+- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #108: SUCCESS, including accessible-name checks.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58
+- Workspace ZIP: 4,452,786 bytes; SHA-256: 0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a.
+- Fixed missing accessible names on the admin token field and seller profile dialog; WebKit now checks visible buttons, fields and dialogs.
+- Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
+- S3-compatible encrypted off-site publishing is implemented and mock-tested only; no real provider/restore is configured.
+- New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
 
 ## Verified continuity handoff — 2026-12-24 — v4.9.70
 - Current main handoff commit: 09af6f9d40903cbadc8aa66c6dec885d00ddf3ac.

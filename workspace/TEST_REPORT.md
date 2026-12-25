@@ -1,3 +1,13 @@
+## 2026-12-26 — accessible controls and dialogs
+- Added WebKit accessibility smoke checks for visible buttons, form fields and dialogs.
+- Fixed missing accessible names on the admin token input and seller profile dialog.
+- Kept the v4.9.70 preview synchronized byte-for-byte with public/index.html.
+- GitHub Actions #352: **248 tests passed, 0 failed, 0 skipped**; workspace reconstruction, production-container smoke test, permanent release and artifact upload passed.
+- Mobile WebKit #108: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout, no uncaught JavaScript errors and all visible controls/dialogs expose accessible names.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58
+- ZIP SHA-256: `0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a`.
+- Paid hosting/object storage remain intentionally unprovisioned; development and CI continue without cost.
+
 ## 2026-12-26 — encrypted S3-compatible off-site backup
 - Added optional AWS Signature V4 uploads for encrypted live-data snapshots; no runtime dependencies added.
 - Uploads AES-256-GCM encrypted objects and publishes the authenticated manifest last. Remote HTTP, incomplete credentials, unsafe paths and symbolic links are rejected.

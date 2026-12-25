@@ -1,3 +1,12 @@
+## 2026-12-26 — accessible controls and dialogs verified
+- Added WebKit accessibility smoke checks for visible buttons, form fields and dialogs.
+- Fixed the admin token field accessible name and labelled the seller profile dialog.
+- Synchronized the v4.9.70 preview with the live UI source.
+- GitHub Actions #352: 248 tests passed, 0 failed, 0 skipped; production container, workspace reconstruction and permanent backup passed.
+- Mobile WebKit #108 passed mobile, narrow viewport, desktop, JavaScript-error and accessible-name checks.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58; ZIP SHA-256: 0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a.
+- Hosting and off-site storage remain unprovisioned by choice; continue development/CI without paid services.
+
 ## 2026-12-26 — encrypted off-site backup publishing verified
 - S3-compatible object storage publishing integrated into the encrypted live-data backup workflow.
 - 248 tests passed, 0 failed, 0 skipped in GitHub Actions #348; mock object-storage upload and failure-preservation tests included.

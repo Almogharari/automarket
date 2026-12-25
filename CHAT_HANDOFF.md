@@ -6,28 +6,31 @@ Continue the existing AutoMarket project. Do not restart, rebuild completed feat
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
-- Verified source commit: ac743ecfdcb8f0b2c7de6d4e318c93f35435582e
-- GitHub Actions backup #348: SUCCESS; all substantive steps passed.
+- Verified source commit: fd10e58d4c955e469ceedd582369ec7a15ea2232
+- GitHub Actions backup #352: SUCCESS; all substantive steps passed.
 - Full validation: 248 passed / 0 failed / 0 skipped.
-- Mobile WebKit workflow #104: SUCCESS; mobile and desktop checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec
+- Mobile WebKit workflow #108: SUCCESS; mobile, desktop and accessible-name smoke checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: 9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3.
+- ZIP SHA-256: 0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a
 
 ## Latest work
-- Added optional AWS Signature V4 publishing of encrypted live-data snapshots to S3-compatible object storage.
-- The uploader sends only AES-256-GCM encrypted files, publishes the authenticated manifest last, rejects partial credentials/unsafe paths/non-HTTPS endpoints and preserves the local snapshot if remote upload fails.
-- Docker Compose passes off-site credentials only to the backup container; .env.example and production readiness docs describe configuration.
-- Mock S3 tests verify successful upload, manifest-last ordering, HTTPS enforcement, partial configuration rejection and local snapshot retention after remote failure.
-- Real provider bucket/credentials, lifecycle retention, scheduling and a real remote restore test are still pending. No production credentials have been selected or configured.
+- Added WebKit accessibility smoke checks for visible buttons, form fields and dialogs.
+- Fixed missing accessible names on the admin token field and seller profile dialog.
+- Kept the v4.9.70 preview byte-for-byte synchronized with public/index.html.
+- 248 application tests passed; production container smoke test and permanent source backup passed.
+- Encrypted S3-compatible live-data backup uploader remains optional and mock-tested only; no real bucket or remote restore is configured.
+
+## Cost constraint
+Continue development and testing using GitHub Actions without paid hosting/object storage. Do not create paid accounts, provision services, deploy publicly or incur charges without explicit approval. GitHub Releases preserve source, not live customer data.
 
 ## Mandatory start procedure
-1. Read CONTINUITY_PROTOCOL.md, PROJECT_CHECKPOINT.md, this file, workspace/PROJECT_CHECKPOINT.md, workspace/CHANGELOG.md, workspace/TEST_REPORT.md, workspace/package.json and workspace/PRODUCTION_READINESS.md from current main.
-2. Verify current main commit, latest Actions runs and every job/step, and latest Release with both backup assets. Do not assume the values above remain latest.
-3. Resolve any source/checkpoint/test/backup mismatch before editing.
-4. Continue from the newest verified workspace. Work in large end-to-end batches, add regression tests and update durable handoff docs.
+1. Read CONTINUITY_PROTOCOL.md, PROJECT_CHECKPOINT.md, this file, workspace/PROJECT_CHECKPOINT.md, workspace/CHANGELOG.md, workspace/TEST_REPORT.md, workspace/package.json and workspace/PRODUCTION_READINESS.md.
+2. Verify current main commit, latest Actions runs and every job/step, and latest Release with both backup assets.
+3. Resolve source/checkpoint/test/backup mismatches before editing.
+4. Continue from newest verified workspace. Work in large end-to-end batches, add regression tests and update durable handoff docs.
 5. User cannot install npm on Windows; run Node.js 22+ validation in GitHub Actions.
-6. Wait for every required check to reach a terminal state; inspect and fix failures; rerun. Never claim pending checks passed.
+6. Wait for all required checks to finish; inspect/fix failures; rerun. Never claim pending checks passed.
 7. Verify a new permanent ZIP + SHA-256 backup before reporting completion.
 
 ## Product boundaries and preferences
@@ -36,7 +39,7 @@ AutoMarket is a simple Israeli vehicle classifieds marketplace, not a CRM. Prese
 ## Remaining launch blockers
 - Physical iPhone/Safari acceptance.
 - Hosting provider, domain, persistent volume and production secrets; no public deployment yet.
-- Off-site object-storage provider, bucket credentials, lifecycle retention, scheduled execution and real restore test.
+- Off-site object-storage provider, bucket credentials, lifecycle retention, scheduling and real restore test.
 - Payment, email and SMS providers not connected.
 
-ChatGPT may still impose a maximum conversation length; it cannot be disabled. The GitHub handoff and verified releases preserve project state so a new chat can resume without losing work.
+ChatGPT may impose a maximum conversation length; it cannot be disabled. GitHub handoff and verified releases preserve project state so a new chat can resume without losing work.
