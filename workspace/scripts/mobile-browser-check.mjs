@@ -44,7 +44,7 @@ try {
     const hasName = element => {
       const labelledBy = element.getAttribute('aria-labelledby');
       const referencedName = labelledBy && labelledBy.split(/\\s+/).some(id => document.getElementById(id)?.textContent.trim());
-      return Boolean(element.getAttribute('aria-label')?.trim() || referencedName || element.getAttribute('title')?.trim() || element.labels?.length || element.innerText?.trim() || element.value?.trim());
+      return Boolean(element.getAttribute('aria-label')?.trim() || referencedName || element.getAttribute('title')?.trim() || element.labels?.length || element.textContent?.trim() || element.value?.trim());
     };
     const unnamedButtons = [...document.querySelectorAll('button')].filter(element => visible(element) && !hasName(element))
       .map(element => element.outerHTML.slice(0, 180));
