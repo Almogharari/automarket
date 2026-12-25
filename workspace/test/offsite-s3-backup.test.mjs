@@ -4,9 +4,11 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { uploadSnapshotToS3 } from '../scripts/offsite-s3-backup.mjs';
 
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let temp, server, endpoint, received, responseStatus = 200;
 
 before(async () => {

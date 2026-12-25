@@ -64,7 +64,7 @@ async function collectFiles(directory, prefix = '') {
     const info = await lstat(absolute);
     if (info.isSymbolicLink()) throw new Error('Symbolic links are not allowed in off-site snapshots: ' + (prefix ? prefix + '/' : '') + entry.name);
     const rel = prefix ? prefix + '/' + entry.name : entry.name;
-    if (rel.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\\\'))) throw new Error('Unsafe path in off-site snapshot: ' + rel);
+    if (rel.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\'))) throw new Error('Unsafe path in off-site snapshot: ' + rel);
     if (info.isDirectory()) found.push(...await collectFiles(absolute, rel));
     else if (info.isFile()) found.push({ absolute, relativePath: rel.split(sep).join('/') });
     else throw new Error('Unsupported file type in off-site snapshot: ' + rel);
