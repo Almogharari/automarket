@@ -1,3 +1,14 @@
+## 2026-12-26 — encrypted S3-compatible off-site backup
+- Added optional AWS Signature V4 uploads for encrypted live-data snapshots; no runtime dependencies added.
+- Uploads AES-256-GCM encrypted objects and publishes the authenticated manifest last. Remote HTTP, incomplete credentials, unsafe paths and symbolic links are rejected.
+- Local encrypted snapshot is retained if remote upload fails; backup wrapper restarts the service through its existing exit trap.
+- Mock object-storage integration tests cover successful upload, manifest-last ordering, configuration validation and failure preservation.
+- GitHub Actions #348: **248 tests passed, 0 failed, 0 skipped**; production container smoke test, source reconstruction/package and permanent backup passed.
+- Mobile WebKit workflow #104: PASS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec
+- ZIP SHA-256: `9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3`.
+- Real provider credentials, bucket lifecycle/retention, scheduling and remote restore remain unconfigured.
+
 ## 2026-12-25 — verified handoff baseline refresh
 - Automatic backup #343: SUCCESS; workspace reconstruction/validation/package, production-container smoke test, persistence, permanent release and secondary artifact upload passed.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-343-eacfb2f; workspace ZIP and SHA-256 sidecar verified.

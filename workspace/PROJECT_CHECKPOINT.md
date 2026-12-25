@@ -1,13 +1,11 @@
-## Verified continuity handoff — 2026-12-25 — v4.9.70
-- Application-code baseline: 438f36d321b65acbc829a455ffe558597764a9e5; latest handoff/docs commit before this refresh: eacfb2f9bc5128cb9e2547ee2a09eb8e26530c6c.
-- Automatic backup #343: SUCCESS; reconstruction/validation/package, production-container smoke test, workspace persistence, permanent release and secondary artifact upload all passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-343-eacfb2f
-- Assets: AutoMarket_v4_9_70_workspace.zip (4,436,329 bytes) and SHA-256 sidecar (99 bytes).
-- ZIP SHA-256: d35902447eb1f272836021c3c8dfc0751fce0ddad6929a9a7d70be98ba261399.
-- Mobile WebKit workflow #99: SUCCESS; all steps passed, including mobile and desktop browser checks.
-- Latest recorded full app suite remains #325: 241 passed / 0 failed / 0 skipped. Backup #343 reconstruction/validation and production-container smoke test passed.
-- Documentation-only handoff refresh; application behavior/version remains unchanged.
-- Remaining launch blockers: physical iPhone/Safari acceptance; choose/provision hosting, domain, persistent storage and secrets; connect payment/email/SMS; configure encrypted off-site live-data backups and test restore.
+## Verified continuity handoff — 2026-12-26 — v4.9.70
+- Verified source commit: ac743ecfdcb8f0b2c7de6d4e318c93f35435582e.
+- GitHub Actions backup #348: SUCCESS; all seven substantive steps passed.
+- Full validation #348: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #104: SUCCESS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec
+- Workspace ZIP: 4,450,746 bytes; SHA-256: 9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3.
+- Added optional S3-compatible off-site upload for already AES-256-GCM encrypted snapshots; authenticated manifest uploads last. Mock integration and failure-preservation tests passed.
+- Real bucket/provider, credentials, lifecycle retention, schedule and remote restore test remain unconfigured. App version remains 4.9.70.
 - New chats must verify GitHub main, Actions and release assets live before editing. No local npm or ZIP upload required.
 
 ## Verified continuity handoff — 2026-12-24 — v4.9.70
@@ -86,9 +84,17 @@
 - ~~אימות קלט ביצירת מועדפים — מזהה מודעה חסר, ריק, ארוך מדי או מטיפוס שגוי נדחה ב־400 לפני חיפוש המודעה; בדיקות HTTP מוודאות שלא נוצר מועדף.~~
 
 ## משימות פתוחות
-1. **בדיקה פיזית ב־iPhone וב־Safari** — אמולציית WebKit עברה; נותר לבדוק במכשיר אמיתי, כולל טפסים, תפריטים, העלאת תמונות, התחברות והתנהגות ברשת סלולרית.
-2. **פריסה אמיתית ל־production** — נדרשת בחירת ספק אחסון, דומיין, volume מתמיד והגדרת סודות production. לא בוצעה פריסה ללא פרטי הסביבה והאישור.
-3. **חיבור שירותים חיצוניים** — תשלומים ודוא״ל/SMS אינם מחוברים; נדרש לבחור ספקים ולספק הרשאות/מפתחות לפני הפעלה. התראות בתוך האפליקציה פועלות בנפרד.
+1. **בדיקה פיזית ב־iPhone וב־Safari** — טפסים, תפריטים, העלאת תמונות, התחברות והתנהגות ברשת סלולרית.
+2. **פריסה אמיתית ל־production** — בחירת ספק אחסון, דומיין, volume מתמיד והגדרת סודות production; לאחר מכן פריסה ובדיקות HTTPS.
+3. **הפעלת גיבוי off-site אמיתי** — בחירת ספק S3-compatible, יצירת bucket ומפתחות מוגבלים, הגדרת versioning/lifecycle ותזמון; לבצע העלאה ושחזור אמיתיים.
+4. **חיבור שירותים חיצוניים** — בחירת ספקי תשלומים ודוא״ל/SMS, חיבור webhook מאומת, התאמות וזיכויים ובדיקת מסירה.
+
+## מצב מאומת אחרון
+- GitHub Actions #348: **248 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות העלאה ל־S3 מדומה, כשל העלאה ושמירת הגיבוי המקומי, Docker production smoke test ויצירת ZIP.
+- WebKit workflow #104: **עבר** — בדיקות מובייל ומחשב הושלמו.
+- גיבוי מאומת: [backup-348-ac743ec](https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec), כולל ZIP ו־SHA-256.
+- SHA-256: `9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3`.
+- גרסת האפליקציה: **v4.9.70**.
 
 ## מצב מאומת אחרון
 - מסמכי התוכנית, הדוח וה־checkpoint סונכרנו יחד לאחר אימות #295 ו־WebKit #53.

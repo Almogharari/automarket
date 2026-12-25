@@ -2,18 +2,24 @@
 
 Continue the existing AutoMarket project. Do not restart, rebuild completed features, or rely on chat history.
 
-## Verified handoff baseline — 2026-12-25
+## Verified handoff baseline — 2026-12-26
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
-- Application-code baseline: 438f36d321b65acbc829a455ffe558597764a9e5
-- Latest handoff/docs commit at baseline: eacfb2f9bc5128cb9e2547ee2a09eb8e26530c6c
-- Automatic backup #343: SUCCESS; all substantive steps passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-343-eacfb2f
+- Verified source commit: ac743ecfdcb8f0b2c7de6d4e318c93f35435582e
+- GitHub Actions backup #348: SUCCESS; all substantive steps passed.
+- Full validation: 248 passed / 0 failed / 0 skipped.
+- Mobile WebKit workflow #104: SUCCESS; mobile and desktop checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: d35902447eb1f272836021c3c8dfc0751fce0ddad6929a9a7d70be98ba261399
-- Mobile WebKit workflow #99: SUCCESS; mobile and desktop browser checks passed.
-- Latest recorded full application suite: Actions #325 — 241 passed / 0 failed / 0 skipped. Backup #343 reconstruction/validation and production-container smoke test also passed.
+- ZIP SHA-256: 9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3.
+
+## Latest work
+- Added optional AWS Signature V4 publishing of encrypted live-data snapshots to S3-compatible object storage.
+- The uploader sends only AES-256-GCM encrypted files, publishes the authenticated manifest last, rejects partial credentials/unsafe paths/non-HTTPS endpoints and preserves the local snapshot if remote upload fails.
+- Docker Compose passes off-site credentials only to the backup container; .env.example and production readiness docs describe configuration.
+- Mock S3 tests verify successful upload, manifest-last ordering, HTTPS enforcement, partial configuration rejection and local snapshot retention after remote failure.
+- Real provider bucket/credentials, lifecycle retention, scheduling and a real remote restore test are still pending. No production credentials have been selected or configured.
 
 ## Mandatory start procedure
 1. Read CONTINUITY_PROTOCOL.md, PROJECT_CHECKPOINT.md, this file, workspace/PROJECT_CHECKPOINT.md, workspace/CHANGELOG.md, workspace/TEST_REPORT.md, workspace/package.json and workspace/PRODUCTION_READINESS.md from current main.
@@ -30,7 +36,7 @@ AutoMarket is a simple Israeli vehicle classifieds marketplace, not a CRM. Prese
 ## Remaining launch blockers
 - Physical iPhone/Safari acceptance.
 - Hosting provider, domain, persistent volume and production secrets; no public deployment yet.
+- Off-site object-storage provider, bucket credentials, lifecycle retention, scheduled execution and real restore test.
 - Payment, email and SMS providers not connected.
-- Encrypted off-site backups for live customer data and photos must be configured and restore-tested.
 
 ChatGPT may still impose a maximum conversation length; it cannot be disabled. The GitHub handoff and verified releases preserve project state so a new chat can resume without losing work.

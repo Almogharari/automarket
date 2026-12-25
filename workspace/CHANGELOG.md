@@ -1,3 +1,10 @@
+## 2026-12-26 — encrypted off-site backup publishing verified
+- S3-compatible object storage publishing integrated into the encrypted live-data backup workflow.
+- 248 tests passed, 0 failed, 0 skipped in GitHub Actions #348; mock object-storage upload and failure-preservation tests included.
+- Mobile WebKit #104 passed; production container smoke test and permanent backup #348 passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec (workspace ZIP + SHA-256).
+- Real provider provisioning, remote lifecycle retention, scheduling and restore test remain pending; app version remains 4.9.70.
+
 ## 2026-12-26 — encrypted off-site backup publishing
 - Added optional AWS Signature V4 upload of already AES-256-GCM-encrypted live-data snapshots to S3-compatible object storage without adding runtime dependencies.
 - Uploads the authenticated manifest last; partial configuration, unsafe paths, symlinks and non-HTTPS remote endpoints fail closed.

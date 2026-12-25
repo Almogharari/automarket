@@ -1,6 +1,6 @@
 # AutoMarket — Production readiness
 
-Last reviewed: 2026-12-24  
+Last reviewed: 2026-12-26  
 Canonical source: `workspace/` on GitHub `main`.
 
 ## Runtime requirements
@@ -103,4 +103,4 @@ Before accepting real users:
 - Test restoring the database and uploads together into a separate volume and verify account login, listing details and image retrieval before treating the backup as valid.
 - Never store production secrets in the data backup or GitHub source release. Encrypt backups at rest and in transit.
 
-Verified application validation: GitHub Actions #325 — 241 tests passed, 0 failed, 0 skipped; five backup-wrapper scenarios, Docker Compose configuration, production container health, persistent SQLite/upload storage, Bash syntax, backup ZIP integrity and clean restore passed. Mobile WebKit workflow #99 passed, including container initialization, Node/WebKit verification, Playwright installation and mobile/desktop browser checks. Automatic source backup #343 — SUCCESS; all seven substantive steps passed, including reconstruction/validation/package and production-container smoke test. Release: [backup-343-eacfb2f](https://github.com/Almogharari/automarket/releases/tag/backup-343-eacfb2f), with workspace ZIP and SHA-256 sidecar. These checks validate the application package and automated browser emulation, not a real hosting provider, public HTTPS deployment or physical iPhone/Safari acceptance.
+Verified application validation: GitHub Actions #348 — 248 tests passed, 0 failed, 0 skipped; includes mock S3-compatible uploads, manifest-last publication, fail-closed configuration and local snapshot preservation after remote failure. Docker Compose configuration, production container health, persistent SQLite/upload storage, workspace reconstruction/package and permanent ZIP + SHA-256 backup passed. Mobile WebKit workflow #104 passed for mobile and desktop checks. Release: [backup-348-ac743ec](https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec). Real object-storage credentials, provider-side lifecycle retention, scheduled execution and a remote download/restore test have not yet been configured or performed. Physical iPhone/Safari acceptance and public production deployment also remain outstanding.
