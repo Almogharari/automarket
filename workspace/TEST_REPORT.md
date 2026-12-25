@@ -1,3 +1,10 @@
+## 2026-12-25 — verified continuity handoff refresh
+- Root checkpoint, workspace checkpoint and CHAT_HANDOFF.md synchronized to current main commit 438f36d321b65acbc829a455ffe558597764a9e5 and latest automatic backup #337.
+- Actions #337: SUCCESS; all seven substantive steps passed, including workspace reconstruction/validation/package and production-container smoke test.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-337-438f36d — ZIP and SHA-256 sidecar verified.
+- ZIP SHA-256: b2093c92923746c3b7fb415ee0714ce5eb61d3d06db96f8dce63d27f7b90e338.
+- No application code or test behavior changed. Latest recorded full suite remains #325: 241 passed / 0 failed / 0 skipped; latest recorded WebKit #92 passed.
+
 ## 2026-12-24 — continuity handoff and recovery safeguard
 - Added root checkpoint, mandatory continuity/recovery protocol and CHAT_HANDOFF.md for reliable new-chat continuation.
 - GitHub Actions #334: SUCCESS; all seven substantive backup steps passed, including workspace validation/package, production-container smoke test, persistence and permanent release publication.
