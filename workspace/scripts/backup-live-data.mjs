@@ -3,6 +3,7 @@ import { createCipheriv, createHash, createHmac, randomBytes, scryptSync } from 
 import { access, cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { uploadSnapshotToS3 } from './offsite-s3-backup.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -96,6 +97,13 @@ try {
     .filter(entry => entry.isDirectory() && entry.name.startsWith('automarket-data-'))
     .map(entry => entry.name).sort().reverse();
   for (const old of snapshots.slice(retention)) await rm(join(backups, old), { recursive: true, force: true });
+  try {
+    const remote = await uploadSnapshotToS3(destination);
+    if (remote) console.log(`PASS encrypted off-site backup: s3://${remote.bucket}/${remote.manifestKey} (${remote.filesUploaded} files; manifest uploaded last)`);
+    else console.log('SKIP off-site backup is not configured; encrypted snapshot is stored locally only.');
+  } catch (error) {
+    throw new Error(`Local encrypted snapshot remains available at ${destination}; off-site upload failed: ${error.message}`);
+  }
   console.log(`PASS encrypted data backup: ${destination}`);
   console.log(`Files protected: ${files.length}; retention: ${retention}`);
 } catch (error) {
