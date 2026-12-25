@@ -39,6 +39,23 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base, { waitUntil: 'domcontentloaded' });
   await page.locator('#q').waitFor({ state: 'visible' });
+  const accessibility = await page.evaluate(() => {
+    const visible = element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden';
+    const hasName = element => {
+      const labelledBy = element.getAttribute('aria-labelledby');
+      const referencedName = labelledBy && labelledBy.split(/\\s+/).some(id => document.getElementById(id)?.textContent.trim());
+      return Boolean(element.getAttribute('aria-label')?.trim() || referencedName || element.getAttribute('title')?.trim() || element.labels?.length || element.innerText?.trim() || element.value?.trim());
+    };
+    const unnamedButtons = [...document.querySelectorAll('button')].filter(element => visible(element) && !hasName(element))
+      .map(element => element.outerHTML.slice(0, 180));
+    const unnamedFields = [...document.querySelectorAll('input:not([type="hidden"]),select,textarea')].filter(element => visible(element) && !hasName(element))
+      .map(element => element.outerHTML.slice(0, 180));
+    const unnamedDialogs = [...document.querySelectorAll('dialog,[role="dialog"]')].filter(element => !element.hasAttribute('aria-label') && !element.hasAttribute('aria-labelledby'))
+      .map(element => element.id || element.tagName);
+    return { unnamedButtons, unnamedFields, unnamedDialogs };
+  });
+  assert.deepEqual(accessibility, { unnamedButtons: [], unnamedFields: [], unnamedDialogs: [] },
+    `visible controls and dialogs expose accessible names: ${JSON.stringify(accessibility)}`);
   const mobile = await page.evaluate(() => ({
     width: innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
