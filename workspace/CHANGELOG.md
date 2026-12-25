@@ -1,3 +1,9 @@
+## 2026-12-25 — refreshed durable project handoff
+- Synchronized root checkpoint, workspace checkpoint and CHAT_HANDOFF.md with live GitHub state.
+- Latest verified automatic backup #337 completed successfully; all seven substantive workflow steps passed.
+- Permanent release: https://github.com/Almogharari/automarket/releases/tag/backup-337-438f36d (workspace ZIP + SHA-256 sidecar).
+- Documentation-only update; application version remains 4.9.70.
+
 ## 2026-12-24 — durable new-chat continuity handoff
 - Added a mandatory recovery protocol, concise root checkpoint and CHAT_HANDOFF.md so future chats resume from the verified GitHub workspace rather than chat history.
 - GitHub Actions #334: SUCCESS; all seven substantive steps passed, including workspace reconstruction/validation/package, production-container smoke test, workspace persistence, permanent release and secondary artifact upload.
