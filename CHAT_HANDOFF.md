@@ -1,23 +1,35 @@
 # AutoMarket — new chat handoff
 
-Continue the existing AutoMarket project. Do not restart, rebuild completed features, or rely on chat history alone.
+Continue the existing AutoMarket project. Do not restart, rebuild completed features, or rely on chat history.
 
-1. Open and read the current files from GitHub main:
-   - CONTINUITY_PROTOCOL.md
-   - PROJECT_CHECKPOINT.md
-   - CHAT_HANDOFF.md
-   - workspace/PROJECT_CHECKPOINT.md
-   - workspace/CHANGELOG.md
-   - workspace/TEST_REPORT.md
-2. Verify the latest main commit, latest GitHub Actions run and every job/step, and latest GitHub Release. Confirm the release contains both ZIP and SHA-256 sidecar.
-3. Compare the source commit, workspace version, test report and backup. Resolve any mismatch before changing code.
-4. Continue from the latest verified state, using large end-to-end batches. Add regression tests and update checkpoint/report files.
-5. Wait for all checks to finish. Fix failures and rerun. Never claim a running check passed.
-6. Commit to GitHub. Verify the new successful backup release before reporting completion.
-7. The user cannot install npm on their Windows machine; run validation in GitHub Actions with Node.js 22+.
-8. Keep explanations short and report only verified results. Preserve AutoMarket's scope as a simple Israeli vehicle marketplace, not a CRM.
+## Verified state — 2026-12-25
+- Repository: https://github.com/Almogharari/automarket
+- Branch: main
+- Canonical source: workspace/
+- Application version: v4.9.70
+- Verified source commit: 438f36d321b65acbc829a455ffe558597764a9e5
+- Latest automatic backup: Actions #337 — SUCCESS; all seven substantive steps passed.
+- Latest release: https://github.com/Almogharari/automarket/releases/tag/backup-337-438f36d
+- Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
+- ZIP SHA-256: b2093c92923746c3b7fb415ee0714ce5eb61d3d06db96f8dce63d27f7b90e338
+- Latest recorded full test suite: Actions #325 — 241 passed / 0 failed / 0 skipped. Latest recorded WebKit acceptance workflow #92 passed. Actions #337 reconstruction/validation and production-container smoke test also passed.
 
-Current verified handoff (2026-12-24): workspace v4.9.70; latest source commit 76a67cc37bf014fb41dc0c6e40ecfe6455e6d4f1; validation recorded as 241 passed / 0 failed / 0 skipped (Actions #325); latest backup Actions #331 SUCCESS; release backup-331-76a67cc:
-https://github.com/Almogharari/automarket/releases/tag/backup-331-76a67cc
+## Mandatory start procedure
+1. Read CONTINUITY_PROTOCOL.md, PROJECT_CHECKPOINT.md, this file, workspace/PROJECT_CHECKPOINT.md, workspace/CHANGELOG.md, workspace/TEST_REPORT.md, workspace/package.json and workspace/PRODUCTION_READINESS.md from current main.
+2. Verify current main commit, latest Actions run and every job/step, and latest release with both assets. Do not assume the values above remain latest.
+3. Resolve any source/checkpoint/test/backup mismatch before editing.
+4. Continue from the latest verified workspace. Work in large end-to-end batches, add regression tests and update durable handoff docs.
+5. User cannot install npm on Windows; run Node.js 22+ validation in GitHub Actions.
+6. Wait for every required check to reach terminal success; inspect and fix failures; rerun. Never claim pending checks passed.
+7. Verify a new permanent ZIP + SHA-256 backup before reporting completion.
 
-Important: ChatGPT may still show its platform maximum-length notice; that limit cannot be disabled from a conversation. The durable GitHub handoff is designed so a new chat can resume without losing project state.
+## Product boundaries and user preferences
+AutoMarket is a simple Israeli vehicle classifieds marketplace, not a CRM. Preserve package quotas: private 5 listings/1 user; basic 15/2; advanced 30/5; premium 50/10. Keep team access simple. Buyer decides vehicle suitability; distinguish seller claims from independently verified facts. Hebrew RTL, mobile-first, polished UX. Work in large batches, concise Hebrew, no repeated completed work, no requests to upload backups.
+
+## Remaining launch blockers
+- Physical iPhone/Safari acceptance.
+- Hosting provider, domain, persistent volume and production secrets; no public deployment yet.
+- Payment, email and SMS providers not connected.
+- Encrypted off-site backups for live customer data and photos must be configured and restore-tested.
+
+ChatGPT may still impose a maximum conversation length; it cannot be disabled. The GitHub handoff and verified releases preserve the project state so a new chat can resume without losing work.
