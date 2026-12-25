@@ -1,3 +1,8 @@
+## 2026-12-25 — handoff verification refreshed
+- Recorded automatic backup #343 as successful with ZIP and SHA-256 sidecar verified.
+- Recorded mobile WebKit workflow #99 as successful for mobile and desktop browser checks.
+- Application version remains 4.9.70; this is a documentation-only update.
+
 ## 2026-12-25 — refreshed durable project handoff
 - Synchronized root checkpoint, workspace checkpoint and CHAT_HANDOFF.md with live GitHub state.
 - Latest verified automatic backup #337 completed successfully; all seven substantive workflow steps passed.

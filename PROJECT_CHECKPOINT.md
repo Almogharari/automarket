@@ -1,19 +1,21 @@
 # AutoMarket — Project Checkpoint
 
-Last verified: 2026-12-25
+Last handoff refresh: 2026-12-25
 Repository: Almogharari/automarket
 Branch: main
 Canonical editable source: workspace/
 Application version: v4.9.70
-Verified source commit: 438f36d321b65acbc829a455ffe558597764a9e5
+Application-code baseline: 438f36d321b65acbc829a455ffe558597764a9e5
+Latest handoff/docs commit before this refresh: eacfb2f9bc5128cb9e2547ee2a09eb8e26530c6c
 
-## Current verified state
-- Latest automatic backup: GitHub Actions #337 — SUCCESS; all seven substantive workflow steps completed successfully, including workspace reconstruction/validation/package, production-container smoke test, workspace persistence, permanent release publication and secondary artifact upload.
-- Latest permanent source backup: https://github.com/Almogharari/automarket/releases/tag/backup-337-438f36d
-- Release assets verified: AutoMarket_v4_9_70_workspace.zip (4,435,129 bytes) and AutoMarket_v4_9_70_workspace.zip.sha256 (99 bytes).
-- ZIP SHA-256: b2093c92923746c3b7fb415ee0714ce5eb61d3d06db96f8dce63d27f7b90e338.
-- Latest recorded full application validation: Actions #325 — 241 passed, 0 failed, 0 skipped. Latest WebKit run recorded in workspace readiness notes: #92 passed. Backup #337's reconstruction/validation and production-container smoke-test steps also passed.
-- Current source commit is a documentation correction only; application behavior and version remain unchanged.
+## Verified checks at handoff
+- Automatic backup #343: SUCCESS; reconstruction/validation/package, production-container smoke test, workspace persistence, permanent release publication and secondary artifact upload all passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-343-eacfb2f
+- Assets: AutoMarket_v4_9_70_workspace.zip (4,436,329 bytes) and .sha256 sidecar (99 bytes).
+- ZIP SHA-256: d35902447eb1f272836021c3c8dfc0751fce0ddad6929a9a7d70be98ba261399.
+- Mobile WebKit workflow #99: SUCCESS; container initialization, checkout, Node/WebKit verification, Playwright install and mobile/desktop browser checks all passed.
+- Latest recorded full app test suite: Actions #325 — 241 passed, 0 failed, 0 skipped. Backup #343's reconstruction/validation and production smoke test passed as well.
+- Version remains v4.9.70; this handoff refresh is documentation-only.
 
 ## Remaining before launch
 1. Physical iPhone/Safari acceptance: forms, menus, photo upload, sign-in and cellular network behavior.
@@ -26,7 +28,7 @@ Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first; no
 
 ## Continuity rules
 - Read CONTINUITY_PROTOCOL.md and CHAT_HANDOFF.md first, then current workspace checkpoint, changelog, test report and package version.
-- Verify current main commit, latest Actions jobs and latest Release assets before editing.
+- Verify current main commit, latest Actions jobs and latest Release assets before editing; values above are the verified handoff baseline, not a substitute for live checks.
 - Continue from workspace/; never rebuild completed features or ask the user to upload ZIPs.
 - User cannot install/use npm locally on Windows. Run validation through GitHub Actions with Node.js 22+.
 - Every meaningful batch: add regression tests, update checkpoint/report, commit, wait for all checks to finish, verify ZIP + SHA-256 backup.
