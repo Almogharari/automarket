@@ -1,3 +1,14 @@
+## Verified continuity handoff — 2026-12-25 — v4.9.70
+- Current main source commit: 438f36d321b65acbc829a455ffe558597764a9e5.
+- Latest automatic backup Actions #337: SUCCESS; all seven substantive steps passed, including reconstruct/validate/package, production-container smoke test, workspace persistence, permanent release and secondary artifact upload.
+- Latest verified source archive: https://github.com/Almogharari/automarket/releases/tag/backup-337-438f36d
+- Release assets: AutoMarket_v4_9_70_workspace.zip (4,435,129 bytes) and SHA-256 sidecar (99 bytes).
+- ZIP SHA-256: b2093c92923746c3b7fb415ee0714ce5eb61d3d06db96f8dce63d27f7b90e338.
+- Latest recorded full app suite remains Actions #325: 241 passed / 0 failed / 0 skipped. Latest recorded WebKit #92 passed.
+- This continuity update does not change app behavior/version.
+- Remaining launch blockers: physical iPhone/Safari acceptance; choose/provision hosting, domain, persistent storage and secrets; connect payment/email/SMS; configure encrypted off-site live-data backups and test restore.
+- New chats must verify GitHub main, Actions and release assets live before editing. No local npm or ZIP upload required.
+
 ## Verified continuity handoff — 2026-12-24 — v4.9.70
 - Current main handoff commit: 09af6f9d40903cbadc8aa66c6dec885d00ddf3ac.
 - Continuity protocol and new-chat handoff instructions were committed; GitHub Actions #334 completed SUCCESS.
