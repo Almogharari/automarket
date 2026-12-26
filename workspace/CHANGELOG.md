@@ -1,3 +1,11 @@
+## 2026-12-26 — extended WebKit accessibility checks
+- WebKit now checks accessible names on visible links as well as buttons, fields and dialogs.
+- Added checks for alt attributes on every image, page title and exactly one main landmark.
+- WebKit #110 passed mobile iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no horizontal overflow and no uncaught JavaScript errors.
+- Backup #355: 248 tests passed, 0 failed, 0 skipped; production-container smoke test and permanent ZIP/SHA-256 release passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-355-9876beb.
+- Application version remains v4.9.70; no paid services provisioned.
+
 ## 2026-12-26 — accessible controls and dialogs verified
 - Added WebKit accessibility smoke checks for visible buttons, form fields and dialogs.
 - Fixed the admin token field accessible name and labelled the seller profile dialog.

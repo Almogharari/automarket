@@ -1,13 +1,14 @@
 ## Verified continuity handoff — 2026-12-26 — v4.9.70
-- Verified source commit: fd10e58d4c955e469ceedd582369ec7a15ea2232.
-- GitHub Actions backup #352: SUCCESS; reconstruction, validation, production-container smoke test, persistence, permanent release and artifact upload passed.
-- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #108: SUCCESS, including accessible-name checks.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58
-- Workspace ZIP: 4,452,786 bytes; SHA-256: 0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a.
-- Fixed missing accessible names on the admin token field and seller profile dialog; WebKit now checks visible buttons, fields and dialogs.
+- Latest validated application commit: 9876beba1eabe007ef147b1d92d1a53e1dd0bf4e.
+- GitHub Actions backup #355: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
+- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #110: SUCCESS.
+- WebKit accessibility checks now cover visible buttons, fields, dialogs, links, image alt attributes, page title and exactly one main landmark; mobile and desktop checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-355-9876beb
+- Workspace ZIP: 4,452,730 bytes; SHA-256: 4b68f76e3d1c6b42e713dd92411c70587796356717d6489e9ba18a65dea61aac.
 - Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
-- S3-compatible encrypted off-site publishing is implemented and mock-tested only; no real provider/restore is configured.
+- S3-compatible encrypted off-site publishing remains mock-tested only; no live provider/restore configured.
 - New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
+
 
 ## Verified continuity handoff — 2026-12-24 — v4.9.70
 - Current main handoff commit: 09af6f9d40903cbadc8aa66c6dec885d00ddf3ac.
@@ -52,6 +53,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~הרחבת בדיקות נגישות ב־WebKit — שמות נגישים לקישורים ולכפתורים, alt לכל התמונות, כותרת מסמך ואזור main יחיד; בדיקות מובייל ומחשב עברו.~~
 - ~~תיקון זיהוי מודעות העסק בחשבונות צוות — בעלים, מנהל ומכירות מזוהים כבעלי מודעת העסק ברשימות ובמסך הפרטים; חסימת הוספת מודעת העסק למועדפים של משתמשי אותו עסק, תוך שמירה על אפשרות לקונה חיצוני. נוספו בדיקות HTTP.~~
 - ~~תיקון אימות תאריך חזרה בפעולת bulk של פניות — תאריכים לא קיימים מוחזרים כ־400 במקום שגיאת שרת; נוספו בדיקות לתאריך בלתי אפשרי ולתאריך בפורמט תקין אך מחוץ ללוח השנה, ללא שינוי נתונים.~~
 - ~~הקשחת Origin נגד CSRF — השוואת מקור הבקשה כוללת גם פרוטוקול ולא רק host; תמיכה בפרוקסי TLS רק כשהוגדר TRUST_PROXY. נוספו בדיקות למניעת עקיפת same-host בין HTTP ל־HTTPS.~~

@@ -6,20 +6,19 @@ Continue the existing AutoMarket project. Do not restart, rebuild completed feat
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
-- Verified source commit: fd10e58d4c955e469ceedd582369ec7a15ea2232
-- GitHub Actions backup #352: SUCCESS; all substantive steps passed.
+- Latest validated application commit: 9876beba1eabe007ef147b1d92d1a53e1dd0bf4e
+- GitHub Actions backup #355: SUCCESS; all substantive stages passed.
 - Full validation: 248 passed / 0 failed / 0 skipped.
-- Mobile WebKit workflow #108: SUCCESS; mobile, desktop and accessible-name smoke checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58
+- Mobile WebKit workflow #110: SUCCESS; mobile, desktop and extended accessibility checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-355-9876beb
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: 0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a
+- ZIP SHA-256: 4b68f76e3d1c6b42e713dd92411c70587796356717d6489e9ba18a65dea61aac
 
 ## Latest work
-- Added WebKit accessibility smoke checks for visible buttons, form fields and dialogs.
-- Fixed missing accessible names on the admin token field and seller profile dialog.
-- Kept the v4.9.70 preview byte-for-byte synchronized with public/index.html.
-- 248 application tests passed; production container smoke test and permanent source backup passed.
-- Encrypted S3-compatible live-data backup uploader remains optional and mock-tested only; no real bucket or remote restore is configured.
+- Expanded WebKit accessibility checks to cover visible links, image alt attributes, page title and exactly one main landmark, in addition to buttons, form fields and dialogs.
+- Mobile and desktop WebKit checks passed; no uncaught frontend JavaScript errors or horizontal overflow.
+- No app runtime behavior or version changed in this test-only batch.
+- Encrypted S3-compatible live-data backup remains optional and mock-tested only; no real provider/bucket/remote restore configured.
 
 ## Cost constraint
 Continue development and testing using GitHub Actions without paid hosting/object storage. Do not create paid accounts, provision services, deploy publicly or incur charges without explicit approval. GitHub Releases preserve source, not live customer data.
