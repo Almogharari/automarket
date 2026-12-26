@@ -2,6 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+test('buyer saved vehicles provide distinct empty and no-match recovery actions', () => {
+  assert.match(html, /buyerFavoritesCache\.length\?'<div class="empty-state"><h3>לא נמצאו רכבים מתאימים<\/h3>/);
+  assert.match(html, /data-clear-favorite-filters/);
+  assert.match(html, /filter\.value='all';renderBuyerFavoriteCards\(\);search\?\.focus\(\)/);
+  assert.match(html, /עוד לא שמרת רכבים/);
+  assert.match(html, /href="#carsSection">לחיפוש רכבים/);
+});
+
 test('seller navigation is focused on marketplace essentials, not CRM tasks', () => {
   assert.doesNotMatch(html, /id="myWorkQueue"/);
   assert.match(html, /simple-inquiries/);
