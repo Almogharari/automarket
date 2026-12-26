@@ -1,3 +1,12 @@
+## v4.9.70 — buyer saved-vehicles empty-state recovery (2026-12-26)
+- A truly empty saved-vehicles list now directs the buyer back to vehicle search.
+- A search/filter combination with no matches now offers a one-tap reset of both controls and restores focus to the search input.
+- Added regression coverage; standalone preview remains byte-identical to the served UI.
+- GitHub Actions #361: 249 tests passed, 0 failed, 0 skipped; production container smoke test, workspace reconstruction, clean restore and permanent backup passed.
+- Mobile WebKit #116: PASS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72; ZIP SHA-256: `ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a`.
+- No version bump, paid service or public deployment.
+
 ## v4.9.70 — buyer search URL restoration fix and browser acceptance (2026-12-26)
 - Fixed initialization order so shareable search filters are restored before the first listing request; the first fetch can no longer overwrite the requested filter state.
 - Kept `public/index.html` and `AutoMarket_v4_9_70_preview.html` byte-identical.

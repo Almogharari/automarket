@@ -1,11 +1,11 @@
 ## Verified continuity handoff — 2026-12-26 — v4.9.70
-- Latest validated application commit: 338832c896950070c2742f194388db9753a03533.
-- GitHub Actions backup #359: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
-- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #114: SUCCESS.
+- Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490.
+- GitHub Actions backup #361: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
+- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #116: SUCCESS.
 - WebKit also verifies real buyer search interactions: shareable URL creation, invalid price range rejection, quick budget toggle, SUV category shortcut and restoration of selected filters after reload.
 - Fixed startup order so URL filters are restored before the initial listing fetch; preview and served HTML are byte-identical.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c
-- Workspace ZIP: 4,454,800 bytes; SHA-256: 28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72
+- Workspace ZIP: 4,457,846 bytes; SHA-256: ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a.
 - Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
 - S3-compatible encrypted off-site publishing remains mock-tested only; no live provider/restore configured.
 - New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
@@ -54,6 +54,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~שיפור אזור הרכבים השמורים לקונה — הפרדה בין רשימה ריקה באמת לבין חיפוש/סינון ללא תוצאות, עם קיצור דרך לחיפוש או איפוס מסננים; נוסף regression test.~~
 - ~~תיקון שחזור חיפוש קונה לאחר רענון — פרמטרי URL נטענים לפני בקשת המודעות הראשונה; בדיקות WebKit מכסות חיפוש, מסננים, קיצור קטגוריה ושחזור לאחר reload.~~
 - ~~הרחבת בדיקות נגישות ב־WebKit — שמות נגישים לקישורים ולכפתורים, alt לכל התמונות, כותרת מסמך ואזור main יחיד; בדיקות מובייל ומחשב עברו.~~
 - ~~תיקון זיהוי מודעות העסק בחשבונות צוות — בעלים, מנהל ומכירות מזוהים כבעלי מודעת העסק ברשימות ובמסך הפרטים; חסימת הוספת מודעת העסק למועדפים של משתמשי אותו עסק, תוך שמירה על אפשרות לקונה חיצוני. נוספו בדיקות HTTP.~~
@@ -95,10 +96,10 @@
 4. **חיבור שירותים חיצוניים** — בחירת ספקי תשלומים ודוא״ל/SMS, חיבור webhook מאומת, התאמות וזיכויים ובדיקת מסירה.
 
 ## מצב מאומת אחרון
-- GitHub Actions #348: **248 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות העלאה ל־S3 מדומה, כשל העלאה ושמירת הגיבוי המקומי, Docker production smoke test ויצירת ZIP.
-- WebKit workflow #104: **עבר** — בדיקות מובייל ומחשב הושלמו.
-- גיבוי מאומת: [backup-348-ac743ec](https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec), כולל ZIP ו־SHA-256.
-- SHA-256: `9473485a8c20cb7d8567e8c758bcffe15e9dfe050f56bb0524fc4d453e12dfb3`.
+- GitHub Actions #361: **249 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות העלאה ל־S3 מדומה, כשל העלאה ושמירת הגיבוי המקומי, Docker production smoke test ויצירת ZIP.
+- WebKit workflow #116: **עבר** — בדיקות מובייל ומחשב הושלמו.
+- גיבוי מאומת: [backup-361-b53df72](https://github.com/Almogharari/automarket/releases/tag/backup-348-ac743ec), כולל ZIP ו־SHA-256.
+- SHA-256: `ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a`.
 - גרסת האפליקציה: **v4.9.70**.
 
 ## מצב מאומת אחרון

@@ -6,20 +6,23 @@ Continue the existing AutoMarket project. Do not restart, rebuild completed feat
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
-- Latest validated application commit: 338832c896950070c2742f194388db9753a03533
-- GitHub Actions backup #359: SUCCESS; all substantive stages passed.
+- Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490
+- GitHub Actions backup #361: SUCCESS; all substantive stages passed.
 - Full validation: 248 passed / 0 failed / 0 skipped.
-- Mobile WebKit workflow #114: SUCCESS; mobile, desktop and extended accessibility checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c
+- Mobile WebKit workflow #116: SUCCESS; mobile, desktop and extended accessibility checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: 28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9
+- ZIP SHA-256: ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a
 
 ## Latest work
+- Improved the buyer saved-vehicles screen: a buyer with no saved cars now gets a clear route back to search; filtered searches with no matches now offer one-tap reset of the search and filter.
+- Added a regression test; full validation increased to 249 passed, 0 failed, 0 skipped. WebKit #116 and backup #361 passed.
 - Fixed a real buyer-search restoration bug: query-string filters now restore before the initial listing fetch, preventing the first response from overwriting them.
 - Added WebKit coverage for hero search URL, invalid price-range validation, quick budget filter toggle, SUV category shortcut and filter restoration after reload.
 - Served HTML and v4.9.70 preview remain byte-identical.
 - Expanded WebKit accessibility checks to cover visible links, image alt attributes, page title and exactly one main landmark, in addition to buttons, form fields and dialogs.
 - Mobile and desktop WebKit checks passed; no uncaught frontend JavaScript errors or horizontal overflow.
+- Preview and served HTML remain byte-identical.
 - No app runtime behavior or version changed in this test-only batch.
 - Encrypted S3-compatible live-data backup remains optional and mock-tested only; no real provider/bucket/remote restore configured.
 
