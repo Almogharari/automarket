@@ -2,7 +2,7 @@
 - A truly empty saved-vehicles list now directs the buyer back to vehicle search.
 - A search/filter combination with no matches now offers a one-tap reset of both controls and restores focus to the search input.
 - Added regression coverage; standalone preview remains byte-identical to the served UI.
-- GitHub Actions #361: 249 tests passed, 0 failed, 0 skipped; production container smoke test, workspace reconstruction, clean restore and permanent backup passed.
+- GitHub Actions #362: 249 tests passed, 0 failed, 0 skipped; production container smoke test, workspace reconstruction, clean restore and permanent backup passed.
 - Mobile WebKit #117: PASS.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17; ZIP SHA-256: `90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8`.
 - No version bump, paid service or public deployment.
