@@ -52,10 +52,23 @@ try {
       .map(element => element.outerHTML.slice(0, 180));
     const unnamedDialogs = [...document.querySelectorAll('dialog,[role="dialog"]')].filter(element => !element.hasAttribute('aria-label') && !element.hasAttribute('aria-labelledby'))
       .map(element => element.id || element.tagName);
-    return { unnamedButtons, unnamedFields, unnamedDialogs };
+    const unnamedLinks = [...document.querySelectorAll('a[href]')].filter(element => visible(element) &&
+      !(element.getAttribute('aria-label')?.trim() || element.getAttribute('aria-labelledby')?.split(/\\s+/).some(id => document.getElementById(id)?.textContent.trim()) ||
+        element.getAttribute('title')?.trim() || element.textContent?.trim() ||
+        [...element.querySelectorAll('img[alt],svg[aria-label],svg title')].some(node => (node.getAttribute('alt') || node.getAttribute('aria-label') || node.textContent)?.trim())))
+      .map(element => element.outerHTML.slice(0, 180));
+    const imagesWithoutAlt = [...document.querySelectorAll('img')].filter(element => !element.hasAttribute('alt'))
+      .map(element => element.outerHTML.slice(0, 180));
+    return {
+      unnamedButtons, unnamedFields, unnamedDialogs, unnamedLinks, imagesWithoutAlt,
+      pageTitle: document.title.trim(),
+      mainLandmarks: document.querySelectorAll('main,[role="main"]').length
+    };
   });
-  assert.deepEqual(accessibility, { unnamedButtons: [], unnamedFields: [], unnamedDialogs: [] },
-    `visible controls and dialogs expose accessible names: ${JSON.stringify(accessibility)}`);
+  assert.deepEqual(accessibility, {
+    unnamedButtons: [], unnamedFields: [], unnamedDialogs: [], unnamedLinks: [], imagesWithoutAlt: [],
+    pageTitle: 'AutoMarket — קונים רכב בראש שקט', mainLandmarks: 1
+  }, `visible controls, links, images and page landmarks expose accessible names: ${JSON.stringify(accessibility)}`);
   const mobile = await page.evaluate(() => ({
     width: innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
