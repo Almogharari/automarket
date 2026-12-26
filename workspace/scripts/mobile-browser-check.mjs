@@ -93,6 +93,8 @@ try {
   await page.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota');
   assert.equal(new URL(page.url()).searchParams.get('q'), 'Toyota', 'hero search is reflected in a shareable URL');
 
+  await page.locator('#toggleFilters').click();
+  await page.locator('#filterMinPrice').waitFor({ state: 'visible' });
   await page.locator('#filterMinPrice').fill('80000');
   await page.locator('#filterMaxPrice').fill('50000');
   await page.locator('#applyFilters').click();
