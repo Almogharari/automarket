@@ -7,16 +7,16 @@ Continue the existing AutoMarket project. Do not restart, rebuild completed feat
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
 - Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490
-- GitHub Actions backup #362: SUCCESS; all substantive stages passed.
+- GitHub Actions backup #364: SUCCESS; all substantive stages passed.
 - Full validation: 249 passed / 0 failed / 0 skipped.
-- Mobile WebKit workflow #117: SUCCESS; mobile, desktop and extended accessibility checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17
+- Mobile WebKit workflow #119: SUCCESS; mobile, desktop and extended accessibility checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: 90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8
+- ZIP SHA-256: 2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544
 
 ## Latest work
 - Improved the buyer saved-vehicles screen: a buyer with no saved cars now gets a clear route back to search; filtered searches with no matches now offer one-tap reset of the search and filter.
-- Added a regression test; full validation increased to 249 passed, 0 failed, 0 skipped. WebKit #117 and backup #362 passed.
+- Added a regression test; full validation increased to 249 passed, 0 failed, 0 skipped. WebKit #119 and backup #364 passed.
 - Fixed a real buyer-search restoration bug: query-string filters now restore before the initial listing fetch, preventing the first response from overwriting them.
 - Added WebKit coverage for hero search URL, invalid price-range validation, quick budget filter toggle, SUV category shortcut and filter restoration after reload.
 - Served HTML and v4.9.70 preview remain byte-identical.

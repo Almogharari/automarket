@@ -1,11 +1,11 @@
 ## Verified continuity handoff — 2026-12-26 — v4.9.70
 - Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490.
-- GitHub Actions backup #362: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
-- Full validation: 249 tests passed, 0 failed, 0 skipped. Mobile WebKit #117: SUCCESS.
+- GitHub Actions backup #364: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
+- Full validation: 249 tests passed, 0 failed, 0 skipped. Mobile WebKit #119: SUCCESS.
 - WebKit also verifies real buyer search interactions: shareable URL creation, invalid price range rejection, quick budget toggle, SUV category shortcut and restoration of selected filters after reload.
 - Fixed startup order so URL filters are restored before the initial listing fetch; preview and served HTML are byte-identical.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17
-- Workspace ZIP: 4,459,142 bytes; SHA-256: 90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a
+- Workspace ZIP: 4,459,136 bytes; SHA-256: 2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544.
 - Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
 - S3-compatible encrypted off-site publishing remains mock-tested only; no live provider/restore configured.
 - New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
@@ -96,10 +96,10 @@
 4. **חיבור שירותים חיצוניים** — בחירת ספקי תשלומים ודוא״ל/SMS, חיבור webhook מאומת, התאמות וזיכויים ובדיקת מסירה.
 
 ## מצב מאומת אחרון
-- GitHub Actions #362: **249 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות העלאה ל־S3 מדומה, כשל העלאה ושמירת הגיבוי המקומי, Docker production smoke test ויצירת ZIP.
-- WebKit workflow #117: **עבר** — בדיקות מובייל ומחשב הושלמו.
-- גיבוי מאומת: [backup-362-3583f17](https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17), כולל ZIP ו־SHA-256.
-- SHA-256: `90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8`.
+- GitHub Actions #364: **249 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות העלאה ל־S3 מדומה, כשל העלאה ושמירת הגיבוי המקומי, Docker production smoke test ויצירת ZIP.
+- WebKit workflow #119: **עבר** — בדיקות מובייל ומחשב הושלמו.
+- גיבוי מאומת: [backup-364-853638a](https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a), כולל ZIP ו־SHA-256.
+- SHA-256: `2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544`.
 - גרסת האפליקציה: **v4.9.70**.
 
 ## מצב מאומת אחרון
