@@ -943,6 +943,7 @@ const draftFileInput=document.querySelector('#listingDraftFile');document.queryS
 restoreDraftButton?.addEventListener('click',()=>applyListingDraft(readListingDraft()));document.querySelector('#clearListingDraft')?.addEventListener('click',()=>clearListingDraft());
 listingForm?.addEventListener('input',scheduleListingDraftSave);listingForm?.addEventListener('change',scheduleListingDraftSave);window.addEventListener('pagehide',()=>{clearTimeout(listingDraftTimer);if(currentUser)saveListingDraft();});
 function initializeListingDraft(){const existingListingDraft=readListingDraft();if(existingListingDraft?.values&&Object.values(existingListingDraft.values).some(v=>String(v).trim())){restoreDraftButton.hidden=false;setDraftStatus('נמצאה טיוטה שמורה מה־30 ימים האחרונים בחשבון הזה ובמכשיר הנוכחי.');}else{restoreDraftButton.hidden=true;setDraftStatus(currentUser?'פרטי הטופס נשמרים אוטומטית במכשיר הזה בלבד למשך עד 30 ימים. תמונות שנבחרו אינן נשמרות בטיוטה; יש לבחור אותן שוב לאחר שחזור.':'התחבר כדי לשמור טיוטה אוטומטית.');}updateListingPreview();}
+if(location.search)restoreSearchFromUrl();
 refreshMe();load();restoreCompareSelection();renderRecentlyViewed();
 
 // v3.14 finishing: shareable searches, non-blocking feedback, and contextual mobile navigation.
@@ -955,7 +956,6 @@ window.addEventListener('popstate',event=>{
  restoreSearchFromUrl();
  load('replace').finally(()=>{requestAnimationFrame(()=>window.scrollTo(0,targetScrollY));});
 });
-if(location.search)restoreSearchFromUrl();
 const dockLinks=[...document.querySelectorAll('.mobile-dock a')];if('IntersectionObserver'in window&&dockLinks.length){const sections=dockLinks.map(a=>({link:a,section:document.querySelector(a.getAttribute('href'))})).filter(x=>x.section);const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){for(const x of sections){if(x.section===entry.target)x.link.setAttribute('aria-current','location');else x.link.removeAttribute('aria-current');}}},{rootMargin:'-25% 0px -60% 0px',threshold:0});sections.forEach(x=>observer.observe(x.section));}
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){event.preventDefault();document.querySelector('#q')?.focus();}});
 
