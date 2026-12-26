@@ -89,6 +89,34 @@ try {
     'mobile search field stays within the viewport');
   await page.locator('#q').fill('Toyota');
   assert.equal(await page.locator('#q').inputValue(), 'Toyota', 'mobile search field accepts text');
+  await page.locator('#search').click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota');
+  assert.equal(new URL(page.url()).searchParams.get('q'), 'Toyota', 'hero search is reflected in a shareable URL');
+
+  await page.locator('#filterMinPrice').fill('80000');
+  await page.locator('#filterMaxPrice').fill('50000');
+  await page.locator('#applyFilters').click();
+  await page.locator('#searchValidation').waitFor({ state: 'visible' });
+  assert.match(await page.locator('#searchValidation').textContent(), /הערך המינימלי לא יכול להיות גדול/);
+  assert.equal(new URL(page.url()).searchParams.get('q'), 'Toyota', 'invalid filter ranges do not replace the current search URL');
+
+  await page.locator('#clearFilters').click();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('q') && !new URL(location.href).searchParams.has('maxPrice'));
+  await page.locator('[data-filter="budget"]').click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('maxPrice') === '50000');
+  assert.equal(await page.locator('#filterMaxPrice').inputValue(), '50000', 'budget shortcut applies its matching filter');
+  assert.equal(await page.locator('[data-filter="budget"]').getAttribute('class').then(value => value.includes('active')), true, 'budget shortcut exposes its active state');
+  await page.locator('[data-filter="budget"]').click();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('maxPrice'));
+
+  await page.locator('.v350-category[data-query="SUV"]').click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('bodyType') === 'SUV');
+  assert.equal(await page.locator('#filterBodyType').inputValue(), 'SUV', 'vehicle category shortcut applies the real body-type filter');
+  assert.equal(await page.locator('.v350-category[data-query="SUV"]').getAttribute('aria-pressed'), 'true', 'selected category is announced as pressed');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('#q').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#filterBodyType').inputValue(), 'SUV', 'shareable search filters are restored after reload');
+
   await page.setViewportSize({ width: 320, height: 740 });
   await page.waitForTimeout(100);
   const narrow = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
