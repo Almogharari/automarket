@@ -1,3 +1,13 @@
+## 2026-12-26 — buyer search interaction and URL restoration regression
+- Added WebKit mobile browser assertions for hero search URL synchronization, invalid min/max price range rejection without replacing the current URL, budget quick-filter activation/deactivation, SUV category shortcut state, and filter restoration after a full page reload.
+- The new reload regression exposed a real initialization-order defect: the first listing fetch could run before query-string filters were restored and overwrite the selected filter state.
+- Fixed the startup order in the served HTML and synchronized v4.9.70 preview byte-for-byte.
+- Mobile WebKit workflow #114: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout, all buyer-search interactions and no uncaught JavaScript errors.
+- GitHub Actions backup #359: **248 tests passed, 0 failed, 0 skipped**; production container health, persistent storage, workspace reconstruction, clean restore and permanent ZIP/SHA-256 release passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c.
+- ZIP: 4,454,800 bytes; SHA-256: `28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9`.
+- Application version remains 4.9.70; no paid infrastructure or public deployment.
+
 ## 2026-12-26 — expanded WebKit accessibility audit
 - Extended browser smoke checks to validate accessible names for visible links, alt attributes on all images, a non-empty page title and exactly one main landmark, in addition to visible buttons, fields and dialogs.
 - Mobile WebKit workflow #110: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no horizontal overflow, no uncaught JS errors and all accessibility assertions passed.

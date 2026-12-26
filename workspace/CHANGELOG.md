@@ -1,3 +1,11 @@
+## v4.9.70 — buyer search URL restoration fix and browser acceptance (2026-12-26)
+- Fixed initialization order so shareable search filters are restored before the first listing request; the first fetch can no longer overwrite the requested filter state.
+- Kept `public/index.html` and `AutoMarket_v4_9_70_preview.html` byte-identical.
+- Expanded mobile WebKit acceptance to cover hero search URL synchronization, invalid price-range rejection, budget quick-filter toggle, SUV category shortcut and filter restoration after reload.
+- WebKit #114: PASS. GitHub Actions backup #359: 248 tests passed, 0 failed, 0 skipped; production container smoke test, workspace reconstruction, clean restore and permanent release passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c; ZIP SHA-256: `28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9`.
+- No package version change and no paid services provisioned.
+
 ## 2026-12-26 — extended WebKit accessibility checks
 - WebKit now checks accessible names on visible links as well as buttons, fields and dialogs.
 - Added checks for alt attributes on every image, page title and exactly one main landmark.

@@ -1,10 +1,11 @@
 ## Verified continuity handoff — 2026-12-26 — v4.9.70
-- Latest validated application commit: 9876beba1eabe007ef147b1d92d1a53e1dd0bf4e.
-- GitHub Actions backup #355: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
-- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #110: SUCCESS.
-- WebKit accessibility checks now cover visible buttons, fields, dialogs, links, image alt attributes, page title and exactly one main landmark; mobile and desktop checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-355-9876beb
-- Workspace ZIP: 4,452,730 bytes; SHA-256: 4b68f76e3d1c6b42e713dd92411c70587796356717d6489e9ba18a65dea61aac.
+- Latest validated application commit: 338832c896950070c2742f194388db9753a03533.
+- GitHub Actions backup #359: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
+- Full validation: 248 tests passed, 0 failed, 0 skipped. Mobile WebKit #114: SUCCESS.
+- WebKit also verifies real buyer search interactions: shareable URL creation, invalid price range rejection, quick budget toggle, SUV category shortcut and restoration of selected filters after reload.
+- Fixed startup order so URL filters are restored before the initial listing fetch; preview and served HTML are byte-identical.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c
+- Workspace ZIP: 4,454,800 bytes; SHA-256: 28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9.
 - Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
 - S3-compatible encrypted off-site publishing remains mock-tested only; no live provider/restore configured.
 - New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
@@ -53,6 +54,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~תיקון שחזור חיפוש קונה לאחר רענון — פרמטרי URL נטענים לפני בקשת המודעות הראשונה; בדיקות WebKit מכסות חיפוש, מסננים, קיצור קטגוריה ושחזור לאחר reload.~~
 - ~~הרחבת בדיקות נגישות ב־WebKit — שמות נגישים לקישורים ולכפתורים, alt לכל התמונות, כותרת מסמך ואזור main יחיד; בדיקות מובייל ומחשב עברו.~~
 - ~~תיקון זיהוי מודעות העסק בחשבונות צוות — בעלים, מנהל ומכירות מזוהים כבעלי מודעת העסק ברשימות ובמסך הפרטים; חסימת הוספת מודעת העסק למועדפים של משתמשי אותו עסק, תוך שמירה על אפשרות לקונה חיצוני. נוספו בדיקות HTTP.~~
 - ~~תיקון אימות תאריך חזרה בפעולת bulk של פניות — תאריכים לא קיימים מוחזרים כ־400 במקום שגיאת שרת; נוספו בדיקות לתאריך בלתי אפשרי ולתאריך בפורמט תקין אך מחוץ ללוח השנה, ללא שינוי נתונים.~~

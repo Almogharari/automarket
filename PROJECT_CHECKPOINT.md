@@ -5,16 +5,17 @@ Repository: Almogharari/automarket
 Branch: main
 Canonical editable source: workspace/
 Application version: v4.9.70
-Latest validated application commit: 9876beba1eabe007ef147b1d92d1a53e1dd0bf4e
+Latest validated application commit: 338832c896950070c2742f194388db9753a03533
 
 ## Current verified state
-- GitHub Actions automatic backup #355: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
+- GitHub Actions automatic backup #359: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
 - Full validation: **248 tests passed, 0 failed, 0 skipped**.
-- Mobile WebKit workflow #110: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
-- Latest permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-355-9876beb
-- Release assets: AutoMarket_v4_9_70_workspace.zip (4,452,730 bytes) and SHA-256 sidecar.
-- ZIP SHA-256: 4b68f76e3d1c6b42e713dd92411c70587796356717d6489e9ba18a65dea61aac
-- Expanded WebKit accessibility checks to cover visible links, image alt attributes, page title and exactly one main landmark. Existing mobile/desktop layout and JS-error checks remain green.
+- Mobile WebKit workflow #114: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
+- Latest permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-359-338832c
+- Release assets: AutoMarket_v4_9_70_workspace.zip (4,454,800 bytes) and SHA-256 sidecar.
+- ZIP SHA-256: 28cb89c70df6d27f6cf5da83f24829351ac08c0a838bd2701cc3ee17902957f9
+- Fixed initial-load ordering so shareable buyer filters are restored before the first listing request; kept the v4.9.70 preview byte-identical to the served UI.
+- WebKit #114 now exercises search URL creation, invalid range rejection, budget shortcut activation/deactivation, SUV category selection and filter restoration after reload.
 - Optional S3-compatible encrypted off-site backup is implemented and mock-tested only; no paid storage has been provisioned and no live remote restore has been performed.
 
 ## Cost decision
