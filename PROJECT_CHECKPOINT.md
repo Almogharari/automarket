@@ -8,12 +8,12 @@ Application version: v4.9.70
 Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490
 
 ## Current verified state
-- GitHub Actions automatic backup #361: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
+- GitHub Actions automatic backup #362: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
 - Full validation: **248 tests passed, 0 failed, 0 skipped**.
-- Mobile WebKit workflow #116: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
-- Latest permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72
-- Release assets: AutoMarket_v4_9_70_workspace.zip (4,457,846 bytes) and SHA-256 sidecar.
-- ZIP SHA-256: ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a
+- Mobile WebKit workflow #117: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
+- Latest permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17
+- Release assets: AutoMarket_v4_9_70_workspace.zip (4,459,142 bytes) and SHA-256 sidecar.
+- ZIP SHA-256: 90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8
 - Fixed initial-load ordering so shareable buyer filters are restored before the first listing request; kept the v4.9.70 preview byte-identical to the served UI.
 - Buyer saved-vehicles view now distinguishes a truly empty favorites list from a search/filter with no matches, with direct recovery actions; regression suite increased to 249 tests.
 - WebKit #114 now exercises search URL creation, invalid range rejection, budget shortcut activation/deactivation, SUV category selection and filter restoration after reload.

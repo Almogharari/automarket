@@ -3,8 +3,8 @@
 - A search/filter combination with no matches now offers a one-tap reset of both controls and restores focus to the search input.
 - Added regression coverage; standalone preview remains byte-identical to the served UI.
 - GitHub Actions #361: 249 tests passed, 0 failed, 0 skipped; production container smoke test, workspace reconstruction, clean restore and permanent backup passed.
-- Mobile WebKit #116: PASS.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72; ZIP SHA-256: `ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a`.
+- Mobile WebKit #117: PASS.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17; ZIP SHA-256: `90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8`.
 - No version bump, paid service or public deployment.
 
 ## v4.9.70 — buyer search URL restoration fix and browser acceptance (2026-12-26)

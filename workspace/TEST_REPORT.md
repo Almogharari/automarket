@@ -3,10 +3,10 @@
 - Truly empty favorites now provide a direct return to vehicle search; no-match results provide a one-tap clear-search-and-filter action and return focus to the search field.
 - Added a regression test for both states and the reset behavior.
 - Kept the standalone v4.9.70 preview byte-identical to `public/index.html`.
-- GitHub Actions backup #361: **249 tests passed, 0 failed, 0 skipped**; workspace reconstruction, production-container health/persistent storage, clean restore and permanent ZIP/SHA-256 release passed.
-- Mobile WebKit #116: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-361-b53df72.
-- ZIP: 4,457,846 bytes; SHA-256: `ba8ede9ee8712400a4d09b56750ff29fddd42a1e2f8eb752dd4a0c80d8fd6d1a`.
+- GitHub Actions backup #362: **249 tests passed, 0 failed, 0 skipped**; workspace reconstruction, production-container health/persistent storage, clean restore and permanent ZIP/SHA-256 release passed.
+- Mobile WebKit #117: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-362-3583f17.
+- ZIP: 4,459,142 bytes; SHA-256: `90578d87b0d631614afb0109e81fc1ff520a1adf2c438c7b1d809354cacd93e8`.
 - Application version remains v4.9.70; no paid infrastructure or public deployment.
 
 ## 2026-12-26 — buyer search interaction and URL restoration regression
