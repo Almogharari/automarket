@@ -224,11 +224,52 @@ try {
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
   const publishedByAdminUi = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(publishedByAdminUi.status, 200, 'admin panel approval publishes the pending listing');
+  // Create a real buyer report in the authenticated buyer session, then resolve it in the admin UI.
+  const createdReport = await buyerPage.evaluate(async listingId => {
+    const response = await fetch('/api/listings/report', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ listing_id: listingId, reason: 'פרטים שגויים', message: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' })
+    });
+    return { status: response.status, data: await response.json() };
+  }, pendingListing.id);
+  assert.equal(createdReport.status, 201, 'authenticated buyer can submit a report for the published listing');
   await page.locator('#loadReports').click();
-  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'));
+  const reportCard = page.locator('#adminResults .item').filter({ hasText: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' }).first();
+  await reportCard.waitFor({ state: 'visible', timeout: 10000 });
+  await reportCard.locator('button[onclick*="resolveReport"][onclick*="resolved"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'), null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('הדיווח סומן כטופל.'), null, { timeout: 10000 });
+  const reportState = await fetch(base + '/api/admin/reports/' + encodeURIComponent(createdReport.data.id), {
+    headers: { 'x-admin-token': 'webkit-test-admin-token' }
+  });
+  assert.equal(reportState.status, 200, 'admin report queue refreshes after resolving the report');
+  const resolvedReportData = await reportState.json();
+  assert.equal(resolvedReportData.items.length, 0, 'resolved report no longer appears in the open queue');
+
+  // Submit a real seller package request, approve it through the admin panel, and verify persisted quotas.
+  const planRequest = await page.evaluate(async () => {
+    const response = await fetch('/api/me/plan-request', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ plan: 'premium' })
+    });
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(planRequest.status, 201, 'seller can submit a Premium package request');
   await page.locator('#loadPlanRequests').click();
-  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין בקשות חבילה שממתינות לבדיקה.'));
-  assert.deepEqual(errors, [], 'admin queue loading and moderation produce no uncaught browser errors');
+  const planCard = page.locator('#adminResults .item').filter({ hasText: 'WebKit Seller' }).first();
+  await planCard.waitFor({ state: 'visible', timeout: 10000 });
+  await planCard.locator('button[onclick*="reviewPlanRequest"][onclick*="approve"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין בקשות חבילה שממתינות לבדיקה.'), null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('החבילה עודכנה בהצלחה.'), null, { timeout: 10000 });
+  const sellerPlan = await page.evaluate(async () => {
+    const response = await fetch('/api/me/plan');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(sellerPlan.status, 200, 'seller can read the newly approved package');
+  assert.equal(sellerPlan.data.plan, 'premium', 'admin UI approval updates the seller package');
+  assert.equal(sellerPlan.data.limit, 50, 'approved Premium package exposes the 50-listing quota');
+  assert.equal(sellerPlan.data.seat_limit, 10, 'approved Premium package exposes the 10-user quota');
+  assert.deepEqual(errors, [], 'admin queues, report resolution and package approval produce no uncaught browser errors');
 
   const buyerContext = await browser.newContext({ ...devices['iPhone 13'] });
   const buyerPage = await buyerContext.newPage();
