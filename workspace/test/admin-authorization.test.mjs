@@ -123,8 +123,9 @@ test('admin plan review approves packages atomically, rejects requests without c
     assert.equal(approvedData.usage.plan, 'premium');
     assert.equal(approvedData.usage.limit, 50);
     assert.equal(approvedData.usage.seat_limit, 10);
-    assert.deepEqual(db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(basicSeller),
-      { seller_type: 'business', business_plan: 'premium' });
+    const approvedSeller = db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(basicSeller);
+    assert.equal(approvedSeller.seller_type, 'business');
+    assert.equal(approvedSeller.business_plan, 'premium');
     assert.equal(db.prepare('SELECT status,reviewed_at FROM seller_plan_requests WHERE id=?').get(approvedRequest).status, 'approved');
     assert.ok(db.prepare('SELECT reviewed_at FROM seller_plan_requests WHERE id=?').get(approvedRequest).reviewed_at);
 
@@ -139,8 +140,9 @@ test('admin plan review approves packages atomically, rejects requests without c
     });
     assert.equal(rejected.status, 200);
     assert.equal((await rejected.json()).status, 'rejected');
-    assert.deepEqual(db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(rejectedSeller),
-      { seller_type: 'business', business_plan: 'basic' }, 'rejection preserves the existing package');
+    const unchangedSeller = db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(rejectedSeller);
+    assert.equal(unchangedSeller.seller_type, 'business', 'rejection preserves seller type');
+    assert.equal(unchangedSeller.business_plan, 'basic', 'rejection preserves the existing package');
     const rejectedRow = db.prepare('SELECT status,admin_note,reviewed_at FROM seller_plan_requests WHERE id=?').get(rejectedRequest);
     assert.equal(rejectedRow.status, 'rejected');
     assert.equal(rejectedRow.admin_note, 'נדרשים פרטים נוספים');
