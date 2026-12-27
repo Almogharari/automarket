@@ -270,7 +270,7 @@ const server=http.createServer(async(req,res)=>{try{
    if(me.email.toLowerCase()!==invite.email.toLowerCase()){db.exec('ROLLBACK');return json(res,403,{error:'invite_email_mismatch'});}
    if(teamOwnerForUser(me.id)){db.exec('ROLLBACK');return json(res,409,{error:'already_in_team'});}
    if(sellerPlanFor(me.id).type==='business'){db.exec('ROLLBACK');return json(res,409,{error:'business_owner_cannot_join_team'});}
-   // This invitation already reserves a seat. Accepting it only converts the reservation into membership, so a later plan downgrade must not invalidate it.
+   const seats=sellerSeatUsage(invite.owner_id);if(seats.used>seats.limit){db.exec('ROLLBACK');return json(res,409,{error:'team_seat_limit_reached',seat_limit:seats.limit,seat_used:seats.member_count,seat_pending:seats.pending_invites,seat_reserved:seats.used});}
    db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(invite.owner_id,me.id,invite.role,now);
    const accepted=db.prepare('UPDATE seller_team_invites SET accepted_at=? WHERE id=? AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at>?').run(now,invite.id,now);
    if(accepted.changes!==1)throw new Error('invite_accept_conflict');

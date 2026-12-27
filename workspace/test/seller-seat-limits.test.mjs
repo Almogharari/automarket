@@ -296,16 +296,19 @@ test('plan downgrade preserves existing inventory, members and reserved invitati
     assert.equal(newListing.status, 409);
     assert.equal((await newListing.json()).error, 'listing_quota_reached');
 
-    const accepted = await fetch(base + '/api/me/team/accept', {
+    const acceptanceBlocked = await fetch(base + '/api/me/team/accept', {
       method: 'POST',
       headers: { cookie: `am_session=${invitedSession}`, 'content-type': 'application/json' },
       body: JSON.stringify({ token: invite.invite_token })
     });
-    assert.equal(accepted.status, 200, 'a previously reserved invitation remains valid after downgrade');
+    assert.equal(acceptanceBlocked.status, 409, 'an over-capacity pending invitation stays reserved but cannot be accepted until capacity is restored');
+    const blockedData = await acceptanceBlocked.json();
+    assert.equal(blockedData.error, 'team_seat_limit_reached');
+    assert.equal(blockedData.seat_reserved, 3);
     const team = await (await fetch(base + '/api/me/team', { headers: ownerHeaders })).json();
     assert.equal(team.seats.limit, 2);
-    assert.equal(team.seats.member_count, 3);
-    assert.equal(team.seats.pending_invites, 0);
+    assert.equal(team.seats.member_count, 2);
+    assert.equal(team.seats.pending_invites, 1);
     assert.equal(team.seats.used, 3);
 
     const extraInvite = await fetch(base + '/api/me/team/invites', {
