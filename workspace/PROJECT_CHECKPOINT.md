@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller team boundary audit
+- Latest verified code commit: `e2396dc17bd8775ad43544951a3f54dd6da89e12`; application version remains v4.9.72.
+- Added HTTP integration coverage proving sales members see only their own roster entry and no pending invitations; business admins see only their tenant roster; cross-tenant invite revocation does not change the foreign invite; owners cannot remove a member of another business; self-removal is rejected; same-tenant admin can remove a sales member.
+- GitHub Actions backup #405: **261 tests passed, 0 failed, 0 skipped**. Doctor, UI/source checks, continuity, ZIP integrity, SHA-256, clean restore, production container health and persistent storage passed.
+- Mobile WebKit #160: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-405-e2396dc](https://github.com/Almogharari/automarket/releases/tag/backup-405-e2396dc); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,932,907 bytes), SHA-256 `48bdb3413eff4ca54d41da8b656a20f5473e6ee914f99abd12a9282d27a98945`.
+- Next: continue auditing business/team permissions and remaining admin/package acceptance. Keep the platform a simple classifieds marketplace; do not expand into CRM. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 buyer/seller privacy regression
 - Latest verified code commit: `d14cf5707366d052e21ec83f93173e0d7238eb46`; application version remains v4.9.72.
 - Added an HTTP integration regression proving buyer sent-inquiry history is scoped to the authenticated buyer, anonymous history is denied, sellers cannot mutate another business's inquiry by guessing its ID, notification feeds are account-scoped, and one buyer cannot mark another buyer's notification as read.
