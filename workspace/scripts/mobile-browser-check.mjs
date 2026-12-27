@@ -252,6 +252,15 @@ try {
   assert.ok(sellerInbox.notifications.items.some(item => item.type === 'inquiry' && item.listing_id === pendingListing.id),
     'seller receives an inquiry notification for the contacted listing');
 
+  // Inquiry notification opens the exact matching seller inbox card and marks only that notification read.
+  await page.locator('#myNotifications').click();
+  const inquiryNotice = page.locator('.notification-item').filter({ has: page.getByText('התקבלה פנייה חדשה') }).first();
+  await inquiryNotice.waitFor({ state: 'visible', timeout: 10000 });
+  await inquiryNotice.locator('.notification-action').click();
+  await page.locator(`[data-inquiry-id="${buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id}"]`).waitFor({ state: 'visible', timeout: 10000 });
+  assert.equal(await inquiryNotice.getAttribute('style'), 'opacity:.7', 'opening the inquiry notification marks it read');
+  await page.locator('#myInquiries').click();
+
   // Seller follow-up: update the inquiry status and set a simple return-call reminder.
   await page.locator('#myInquiries').click();
   const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;

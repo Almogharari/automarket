@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS app_secrets(name TEXT PRIMARY KEY,value TEXT NOT NULL
 CREATE INDEX IF NOT EXISTS idx_listing_views_listing_date ON listing_views(listing_id,view_date);
 CREATE INDEX IF NOT EXISTS idx_listing_review_history ON listing_review_history(listing_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_listing_activity_owner ON listing_activity(owner_id,listing_id,created_at DESC);
-CREATE TABLE IF NOT EXISTS notifications(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,listing_id TEXT REFERENCES listings(id) ON DELETE CASCADE,type TEXT NOT NULL,title TEXT NOT NULL,message TEXT NOT NULL,old_price INTEGER,new_price INTEGER,read_at TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS notifications(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,listing_id TEXT REFERENCES listings(id) ON DELETE CASCADE,inquiry_id TEXT REFERENCES inquiries(id) ON DELETE CASCADE,type TEXT NOT NULL,title TEXT NOT NULL,message TEXT NOT NULL,old_price INTEGER,new_price INTEGER,read_at TEXT,created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id,created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_new_listing_notification_unique ON notifications(user_id,listing_id,type) WHERE type='new_listing';
 CREATE TABLE IF NOT EXISTS notification_preferences(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,new_listings INTEGER NOT NULL DEFAULT 1,price_drops INTEGER NOT NULL DEFAULT 1,listing_updates INTEGER NOT NULL DEFAULT 1,inquiries INTEGER NOT NULL DEFAULT 1,updated_at TEXT NOT NULL);
@@ -42,6 +42,7 @@ CREATE INDEX IF NOT EXISTS idx_seller_listing_tasks_owner ON seller_listing_task
 CREATE INDEX IF NOT EXISTS idx_team_invites_owner ON seller_team_invites(owner_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_inquiry_assignments_assignee ON inquiry_assignments(assignee_id,owner_id);`);
 // Remove expired sessions during startup; expired tokens must not accumulate indefinitely.
+const notificationCols=db.prepare('PRAGMA table_info(notifications)').all().map(x=>x.name);if(!notificationCols.includes('inquiry_id'))db.exec('ALTER TABLE notifications ADD COLUMN inquiry_id TEXT REFERENCES inquiries(id) ON DELETE CASCADE');
 db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(new Date().toISOString());
 
 // The product supports one business membership per login. Keep the oldest legacy membership before enforcing that invariant.
@@ -550,7 +551,7 @@ const server=http.createServer(async(req,res)=>{try{
   if(!me)return json(res,401,{error:'login_required'});
   const rawLimit=url.searchParams.get('limit');let limit=rawLimit===null?100:Number(rawLimit);if(!Number.isInteger(limit)||limit<1||limit>100)return json(res,400,{error:'invalid_notification_limit'});
   let cursor=null;const rawCursor=url.searchParams.get('cursor');if(rawCursor){try{const decoded=JSON.parse(Buffer.from(rawCursor,'base64url').toString('utf8'));if(!decoded||typeof decoded.created_at!=='string'||typeof decoded.id!=='string'||decoded.id.length>100||!Number.isFinite(Date.parse(decoded.created_at))||new Date(decoded.created_at).toISOString()!==decoded.created_at)throw Error('bad_cursor');cursor=decoded;}catch{return json(res,400,{error:'invalid_notification_cursor'});}}
-  const query=`SELECT n.id,n.listing_id,n.type,n.title,n.message,n.old_price,n.new_price,n.read_at,n.created_at,l.status AS listing_status FROM notifications n LEFT JOIN listings l ON l.id=n.listing_id WHERE n.user_id=? ${cursor?'AND (n.created_at<? OR (n.created_at=? AND n.id<?))':''} ORDER BY n.created_at DESC,n.id DESC LIMIT ?`;
+  const query=`SELECT n.id,n.listing_id,n.inquiry_id,n.type,n.title,n.message,n.old_price,n.new_price,n.read_at,n.created_at,l.status AS listing_status FROM notifications n LEFT JOIN listings l ON l.id=n.listing_id WHERE n.user_id=? ${cursor?'AND (n.created_at<? OR (n.created_at=? AND n.id<?))':''} ORDER BY n.created_at DESC,n.id DESC LIMIT ?`;
   const params=cursor?[me.id,cursor.created_at,cursor.created_at,cursor.id,limit+1]:[me.id,limit+1];const rows=db.prepare(query).all(...params);const hasMore=rows.length>limit;const items=rows.slice(0,limit);const last=items.at(-1);const nextCursor=hasMore&&last?Buffer.from(JSON.stringify({created_at:last.created_at,id:last.id})).toString('base64url'):null;const unread=db.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND read_at IS NULL').get(me.id).n;return json(res,200,{items,unread,has_more:hasMore,next_cursor:nextCursor});
  }
  const notificationDelete=url.pathname.match(/^\/api\/me\/notifications\/([\w-]+)$/);if(notificationDelete&&req.method==='DELETE'){if(!me)return json(res,401,{error:'login_required'});const r=db.prepare('DELETE FROM notifications WHERE id=? AND user_id=?').run(notificationDelete[1],me.id);return json(res,200,{ok:true,deleted:r.changes});}
