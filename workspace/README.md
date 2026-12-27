@@ -5,18 +5,18 @@ Hebrew-first RTL vehicle classifieds marketplace for Israel. Canonical editable 
 ## Latest verified development batch — 2026-12-27
 
 - Seller inventory cards explain the next action for published, pending-review, needs-changes, rejected, paused and sold listings. Correction-required listings have a direct edit/resubmit action; rejected listings direct sellers to create a corrected new listing; pending review explains that no action is required.
-- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
-- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-376-30980f7
+- ZIP SHA-256: `5703b66ea3cfbe62ae233c57a95f04e5d6b7e8dfa52d772dfec9108ae7c0d7ec`.
 
 ## Current verified state
 
-- Source commit: `64983aade73585fa5f3e72d3ce3b9e6d17918520`.
-- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Source commit: `30980f7f5e2f801ce5399c1e870ef1149d46d558`.
+- GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
-- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-376-30980f7
+- ZIP SHA-256: `5703b66ea3cfbe62ae233c57a95f04e5d6b7e8dfa52d772dfec9108ae7c0d7ec`.
 
 - Seller publishing status guidance is covered by four new regression tests. The standalone preview is byte-identical to the served UI.
 

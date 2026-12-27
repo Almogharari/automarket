@@ -2,9 +2,9 @@
 - Added clear next steps to seller inventory cards for pending review, corrections required, rejected, paused, sold and published listings.
 - Correction-required listings now show a direct edit-and-resubmit action; rejected listings explain that a new corrected listing is needed; pending listings explicitly say no action is required while review is underway.
 - Added responsive status guidance and regression coverage. No backend transitions, package limits, paid services or deployment settings changed.
-- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Permanent backup: [backup-375-64983aa](https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,679,186 bytes), SHA-256 `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Permanent backup: [backup-376-30980f7](https://github.com/Almogharari/automarket/releases/tag/backup-376-30980f7); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,680,318 bytes), SHA-256 `5703b66ea3cfbe62ae233c57a95f04e5d6b7e8dfa52d772dfec9108ae7c0d7ec`.
 
 ## v4.9.70 — seller bulk action status safety (2026-12-27)
 - Bulk price updates and pausing are enabled only when all selected ads are published; resubmission requires all selected ads to be paused; marking sold accepts only published/paused ads.

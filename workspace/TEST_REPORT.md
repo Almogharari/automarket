@@ -1,7 +1,7 @@
 ## 2026-12-27 — v4.9.71 verified seller publishing status guidance
-- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
-- Permanent backup: [backup-375-64983aa](https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,679,186 bytes), SHA-256 `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Permanent backup: [backup-376-30980f7](https://github.com/Almogharari/automarket/releases/tag/backup-376-30980f7); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,680,318 bytes), SHA-256 `5703b66ea3cfbe62ae233c57a95f04e5d6b7e8dfa52d772dfec9108ae7c0d7ec`.
 - All 4 new seller-publishing guidance regression tests passed as part of the 256-test suite.
 - Source and standalone preview are byte-identical. GitHub Actions backup workflow #375 and WebKit workflow #130 both completed successfully.
 
