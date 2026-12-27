@@ -124,7 +124,7 @@ test('home page serves Hebrew RTL interface', async () => {
   assert.equal(r.status, 200);
   assert.match(html, /lang="he" dir="rtl"/);
   assert.match(html, /AutoMarket/);
-  assert.match(html, /גרסת אבטיפוס 4\.9\.72/);
+  assert.match(html, /גרסת אבטיפוס 4\.9\.73/);
   assert.match(html, /id="photoViewer"/);
   assert.match(html, /openPhotoViewer/);
   assert.match(html, /detail-completeness-track/);
