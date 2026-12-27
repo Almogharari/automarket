@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller inquiry notification routing
+- Latest validated code commit: `d50cab36ff7f1761d83ee7e963e93db2e2e3d6c5`; application version remains v4.9.72.
+- Seller inquiry notifications now retain the exact inquiry ID. Selecting “מעבר לפנייה” marks that notification read, opens the seller inbox, and focuses the matching inquiry card (not merely the listing, which may have multiple inquiries).
+- Notification schema migration adds nullable `inquiry_id` for existing installations; notification feed remains scoped to the authenticated user. Existing seller inquiry authorization and tenant checks remain in force.
+- Mobile WebKit #158: **PASS** — full seller publication and buyer inquiry journey, exact inquiry-notification navigation, read-state verification, status/reminder update and closure. Hebrew RTL, iPhone 13 emulation, 320px mobile and desktop checks passed. Emulation is not physical iPhone/Safari acceptance.
+- GitHub Actions backup #403: **259 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, continuity with 18 handoff artifacts, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore all passed.
+- Permanent backup: [backup-403-d50cab3](https://github.com/Almogharari/automarket/releases/tag/backup-403-d50cab3); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,926,467 bytes), SHA-256 `72d7288c94bdbf9a6f21510655c1dbb33545b188e6ba9228919d8e8c38ad7cb2`.
+- No paid services or public deployment. Physical iPhone/Safari acceptance remains outstanding.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 simple seller inquiry follow-up
 - Latest main commit: `bb9057c0a3c9c09d30ca730a8ba1321855479014`; application version remains v4.9.72.
 - Seller inbox now supports a deliberately simple workflow: direct phone/WhatsApp contact, status update (new/contacted/closed), and an optional follow-up date. It does not add CRM-style private-note editors, contact logs, activity timelines, lead assignments or buyer-update editors.

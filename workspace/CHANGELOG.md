@@ -1,3 +1,9 @@
+## v4.9.72 — seller inquiry notification routing (2026-12-27)
+- Added exact inquiry references to seller inquiry notifications and a direct “מעבר לפנייה” action.
+- Opening the action marks the notification read and focuses the matching seller inbox card.
+- Added a backward-compatible SQLite migration and extended mobile browser E2E coverage.
+- Mobile WebKit #158 passed; backup #403 verified 259 tests, production smoke and clean restore.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 simple seller inquiry follow-up
 - Latest main commit: `bb9057c0a3c9c09d30ca730a8ba1321855479014`; application version remains v4.9.72.
 - Seller inbox now supports a deliberately simple workflow: direct phone/WhatsApp contact, status update (new/contacted/closed), and an optional follow-up date. It does not add CRM-style private-note editors, contact logs, activity timelines, lead assignments or buyer-update editors.
