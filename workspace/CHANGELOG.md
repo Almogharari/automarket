@@ -1,3 +1,10 @@
+## v4.9.72 — seller publishing browser journey verified (2026-12-27)
+- Expanded the WebKit browser checks into an actual seller UI journey: registration, required-field validation, wizard progression, photo selection and preview, live listing preview, quality confirmation, listing submission, transient upload failure and retry.
+- GitHub Actions backup #388: 259 tests passed, 0 failed; Mobile WebKit #143 passed. Existing server integration coverage verifies photo storage and moderation privacy.
+- Permanent backup: [backup-388-0a10ed2](https://github.com/Almogharari/automarket/releases/tag/backup-388-0a10ed2).
+- ZIP SHA-256: `84afa09d601a3a684c44aa20f5f6c9b209d32c1cbffbc9ba48729a50fd130b5f`.
+- App version remains v4.9.72. No paid services or public deployment.
+
 ## v4.9.72 — seller listing and photo publication journey verified (2026-12-27)
 - Added end-to-end integration coverage for the full initial publishing path: create a listing, upload a photo, verify the listing and photo remain private while pending review, approve as admin, verify public search and photo access, and verify seller notification and inventory state.
 - GitHub Actions backup #384: 259 tests passed, 0 failed; Mobile WebKit #139 passed.

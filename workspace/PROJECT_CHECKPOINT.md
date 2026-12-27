@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller browser publishing journey
+- Latest validated source commit: `0a10ed226e20cc8b2cb237b87969ef484acde11c`.
+- GitHub Actions backup #388: **259 tests passed, 0 failed**; doctor, UI checks, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore all passed.
+- Mobile WebKit #143: **PASS** — iPhone 13 emulation plus real browser seller journey: account registration, required-field wizard validation, all three publishing steps, photo selection/preview, live listing preview, quality-review confirmation, listing submission, simulated transient photo-upload failure and successful retry. Mobile/desktop layout, RTL, 320px viewport and no uncaught JS errors also passed. This is browser emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-388-0a10ed2](https://github.com/Almogharari/automarket/releases/tag/backup-388-0a10ed2); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,910,564 bytes).
+- ZIP SHA-256: `84afa09d601a3a684c44aa20f5f6c9b209d32c1cbffbc9ba48729a50fd130b5f`.
+- New browser coverage exercises the seller-facing publication interface; server integration tests separately verify actual photo storage, pending privacy and publication access control.
+- App version remains v4.9.72. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller listing + photo publication
 - Latest validated source commit: `a6df253640a9ab210c02b637c319667f1728fb87`.
 - GitHub Actions backup #384: **259 tests passed, 0 failed**; doctor 5 passed, 0 failed, 1 expected warning because CI intentionally has no local `.env`; continuity check passed with 18 handoff artifacts; production container health and persistent storage passed; backup ZIP integrity, SHA-256 and clean restore passed.

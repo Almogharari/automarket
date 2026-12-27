@@ -1,3 +1,11 @@
+## 2026-12-27 — v4.9.72 seller publishing browser journey — VERIFIED
+- GitHub Actions backup #388: **259 tests passed, 0 failed**; doctor, UI/source, continuity, production container and clean restore checks passed.
+- Mobile WebKit #143: PASS — full seller UI journey covers account registration, required-field wizard validation, three-step progression, photo selection/preview, live preview, quality confirmation, listing submission and simulated transient photo-upload failure followed by successful retry.
+- Mobile/desktop layout, Hebrew RTL, 320px viewport and no uncaught page errors passed. This is WebKit emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-388-0a10ed2](https://github.com/Almogharari/automarket/releases/tag/backup-388-0a10ed2); ZIP size 4,910,564 bytes.
+- ZIP SHA-256: `84afa09d601a3a684c44aa20f5f6c9b209d32c1cbffbc9ba48729a50fd130b5f`.
+- Existing HTTP integration journey independently verifies actual photo upload, privacy while pending review and public access after approval.
+
 ## 2026-12-27 — v4.9.72 seller listing and photo publication — VERIFIED
 - GitHub Actions backup #384: **259 tests passed, 0 failed**; doctor 5 passed, 0 failed, 1 expected warning (no local `.env` in CI); UI/source checks and continuity check passed with 18 handoff artifacts.
 - Production container startup/health and persistent SQLite/uploads passed. ZIP integrity, SHA-256 and clean restore passed.
