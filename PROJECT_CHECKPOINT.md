@@ -5,42 +5,33 @@ Repository: Almogharari/automarket
 Branch: main
 Canonical editable source: workspace/
 Application version: v4.9.70
-Latest validated application commit: b3fc0a5aaaa60cee7f2820c6615370b035093552
+Latest validated application commit: 59c917868fdf53a9cc906405cf6282d4d35b7aa0
 
 ## Current verified state
-- Latest source change in progress: seller bulk actions now validate selection status before enabling operations; awaiting GitHub Actions.
-- Previous successful baseline: backup #366 and WebKit #121; 250 tests passed, 0 failed, 0 skipped.
-- Previous release: https://github.com/Almogharari/automarket/releases/tag/backup-366-b3fc0a5; ZIP SHA-256 `aa5f4e2c30480eed138da9bbaa0d654311f61f4f63b9f22e4f8f1d19b1b1e49d`.
-
-- GitHub Actions automatic backup #364: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
-- Full validation: **248 tests passed, 0 failed, 0 skipped**.
-- Mobile WebKit workflow #119: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
-- Latest permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a
-- Release assets: AutoMarket_v4_9_70_workspace.zip (4,459,136 bytes) and SHA-256 sidecar.
-- ZIP SHA-256: 2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544
-- Fixed initial-load ordering so shareable buyer filters are restored before the first listing request; kept the v4.9.70 preview byte-identical to the served UI.
-- Buyer saved-vehicles view now distinguishes a truly empty favorites list from a search/filter with no matches, with direct recovery actions; regression suite increased to 249 tests.
-- WebKit #114 now exercises search URL creation, invalid range rejection, budget shortcut activation/deactivation, SUV category selection and filter restoration after reload.
-- Optional S3-compatible encrypted off-site backup is implemented and mock-tested only; no paid storage has been provisioned and no live remote restore has been performed.
+- Seller inventory bulk actions are status-aware: price changes and pausing require all selected listings to be published; resubmission requires all selected listings to be paused; marking sold accepts published/paused listings only.
+- The select-visible checkbox now reflects checked, partially checked and empty states. Filtering/searching resets selection and recalculates action availability.
+- Regression tests cover action eligibility and filter-reset behavior.
+- GitHub Actions backup #370: SUCCESS; **252 tests passed, 0 failed, 0 skipped**.
+- Production container startup, health check, persistent database/uploads, clean restore, ZIP integrity, SHA-256 and source/preview identity passed.
+- Mobile WebKit #125: SUCCESS; iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors passed.
+- Latest verified code backup: https://github.com/Almogharari/automarket/releases/tag/backup-370-59c9178
+- ZIP: AutoMarket_v4_9_70_workspace.zip (4,462,806 bytes).
+- ZIP SHA-256: `ed8eaa1d8fd2fc61357d0a05cbb657f5f2bf7adb1dbddaf3ae619a7faf02a337`.
+- Served HTML and standalone preview are byte-identical.
+- No paid infrastructure was provisioned and no public deployment was performed.
 
 ## Cost decision
-- Continue development and validation through GitHub Actions without paid hosting or object storage.
-- Do not create paid accounts, provision services, deploy publicly or incur charges without explicit approval.
-- GitHub source releases do not back up future live customer data/photos.
+Continue development, validation and source backups through GitHub Actions without paid services. Do not provision hosting, object storage, domains, paid accounts or public deployment without explicit approval. GitHub Releases preserve source, not future live customer records/photos.
 
 ## Remaining before launch
 1. Physical iPhone/Safari acceptance: forms, menus, photo upload, sign-in and cellular behavior.
-2. Choose/provision hosting, domain, durable storage and production secrets; deploy over HTTPS only after explicit approval.
-3. If approved later, provision S3-compatible storage, lifecycle retention and scheduled encrypted backups; perform a real remote restore.
-4. Connect payment and email/SMS providers; verify webhooks, reconciliation, refunds and delivery.
-
-## Product constraints
-Focused Israeli vehicle classifieds marketplace, Hebrew RTL and mobile-first; not a CRM. Package limits: private 5 ads/1 user; basic 15/2; advanced 30/5; premium 50/10. Buyer decides suitability. Seller declarations remain distinct from independently verified facts.
+2. Select hosting/domain, durable storage and production secrets; public HTTPS deployment only after explicit approval.
+3. If approved, configure encrypted off-site customer-data backup, retention, schedule and real remote restore.
+4. Connect and validate payment, email and SMS providers, including webhooks, reconciliation, refunds and delivery.
 
 ## Continuity rules
-- Read CONTINUITY_PROTOCOL.md and CHAT_HANDOFF.md first, then current workspace checkpoint, changelog, test report and package version.
-- Verify current main commit, latest Actions jobs and latest Release assets before editing.
-- Continue from workspace/; never rebuild completed features or ask the user to upload ZIPs.
-- User cannot use npm locally on Windows. Run validation through GitHub Actions with Node.js 22+.
-- Every meaningful batch: add regression tests, update checkpoint/report, commit, wait for all checks, verify ZIP + SHA-256 backup.
-- Never claim a running check passed. Keep Hebrew updates concise and work in large batches.
+- At every new chat, verify live main, latest Actions jobs/steps, latest release assets and this checkpoint.
+- Continue from workspace/; never rebuild completed features or request manual ZIP uploads.
+- Run validation in GitHub Actions with Node.js 22+; the user's Windows machine does not have npm.
+- After each meaningful batch, add regression tests, update handoff docs, wait for every workflow and verify ZIP + SHA-256.
+- Chat length limits cannot be disabled; durable GitHub state and release backups make the project recoverable.

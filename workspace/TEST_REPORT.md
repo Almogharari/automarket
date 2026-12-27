@@ -1,6 +1,12 @@
 ## 2026-12-27 — seller bulk action status safety
-- Disabled bulk controls unless every selected listing is in a status supported by that operation; price changes and pause require published, resume requires paused, and sold accepts published/paused.
-- Visible-selection checkbox now reports checked, indeterminate and empty states. Regression coverage added. GitHub Actions validation pending.
+- Disabled bulk controls unless every selected listing is in a status supported by that operation: price/pause require published, resume requires paused, and sold accepts published/paused.
+- Select-visible now reflects checked, partially checked and empty states. Search/status/age filter changes clear selection and recalculate bulk action eligibility.
+- Added regression coverage for status compatibility, partial selection and filter reset.
+- GitHub Actions backup #370: **252 tests passed, 0 failed, 0 skipped**; production container startup/health, persistent database/uploads, clean restore, ZIP integrity, SHA-256 and preview/source identity passed.
+- Mobile WebKit #125: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-370-59c9178.
+- ZIP: 4,462,806 bytes; SHA-256: `ed8eaa1d8fd2fc61357d0a05cbb657f5f2bf7adb1dbddaf3ae619a7faf02a337`.
+- Application version remains v4.9.70; no paid infrastructure or public deployment.
 
 - Seller inventory now clears the selected-count indicator and visible-selection checkbox whenever search, status or age filters change; this prevents stale bulk-action feedback after the displayed cards are replaced.
 ## 2026-12-26 — buyer saved-vehicles empty-state recovery

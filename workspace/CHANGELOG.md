@@ -1,3 +1,11 @@
+## v4.9.70 — seller bulk action status safety (2026-12-27)
+- Bulk price updates and pausing are enabled only when all selected ads are published; resubmission requires all selected ads to be paused; marking sold accepts only published/paused ads.
+- Select-visible now reports checked, indeterminate and empty states. Filtering/searching clears selection and recalculates bulk action eligibility.
+- Added regression coverage. GitHub Actions backup #370: 252 tests passed, 0 failed, 0 skipped; production container, persistent storage, clean restore, ZIP/SHA and source/preview identity passed.
+- WebKit #125: PASS. Release: https://github.com/Almogharari/automarket/releases/tag/backup-370-59c9178.
+- ZIP SHA-256: `ed8eaa1d8fd2fc61357d0a05cbb657f5f2bf7adb1dbddaf3ae619a7faf02a337`.
+- No version bump, paid services or public deployment.
+
 - Seller bulk management now enables only actions compatible with every selected listing status: price updates and pausing for published ads, resubmission for paused ads, and sold marking for published/paused ads. The visible-selection checkbox now reflects checked/partial/empty states, and a regression test covers the eligibility rules.
 
 ## v4.9.70 — seller inventory selection feedback (2026-12-27)

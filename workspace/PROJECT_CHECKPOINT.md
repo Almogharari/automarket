@@ -1,15 +1,12 @@
-## Verified continuity handoff — 2026-12-26 — v4.9.70
-- Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490.
-- GitHub Actions backup #364: SUCCESS; validation, production-container smoke test, workspace persistence, permanent release and artifact upload passed.
-- Full validation: 249 tests passed, 0 failed, 0 skipped. Mobile WebKit #119: SUCCESS.
-- WebKit also verifies real buyer search interactions: shareable URL creation, invalid price range rejection, quick budget toggle, SUV category shortcut and restoration of selected filters after reload.
-- Fixed startup order so URL filters are restored before the initial listing fetch; preview and served HTML are byte-identical.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a
-- Workspace ZIP: 4,459,136 bytes; SHA-256: 2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544.
-- Continue development and CI without paid hosting/storage. No paid provisioning or public deployment without explicit approval.
-- S3-compatible encrypted off-site publishing remains mock-tested only; no live provider/restore configured.
-- New chats must verify GitHub main, Actions and release assets live. No local npm or ZIP upload required.
-
+## Verified continuity handoff — 2026-12-27 — v4.9.70
+- Latest validated application commit: 59c917868fdf53a9cc906405cf6282d4d35b7aa0.
+- Backup #370: SUCCESS — 252 tests passed, 0 failed, 0 skipped; production container, persistent database/uploads, clean restore, ZIP integrity and SHA-256 passed.
+- WebKit #125: SUCCESS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-370-59c9178
+- ZIP SHA-256: ed8eaa1d8fd2fc61357d0a05cbb657f5f2bf7adb1dbddaf3ae619a7faf02a337.
+- Seller bulk controls are status-aware; select-visible indicates partial selection; filtering resets selection and action eligibility.
+- Preview and served HTML are byte-identical. No paid services or public deployment.
+- Continue with seller publishing/review journey; don't rebuild completed features.
 
 ## Verified continuity handoff — 2026-12-24 — v4.9.70
 - Current main handoff commit: 09af6f9d40903cbadc8aa66c6dec885d00ddf3ac.
