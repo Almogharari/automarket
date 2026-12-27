@@ -2,17 +2,20 @@
 
 Continue the existing AutoMarket project. Do not restart, rebuild completed features, or rely on chat history.
 
-## Verified handoff baseline — 2026-12-26
+## Verified handoff baseline — 2026-12-27
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/
 - Application version: v4.9.70
 - Latest validated application commit: b53df7224c4766f30eff7b46cd0dd95748167490
-- GitHub Actions backup #364: SUCCESS; all substantive stages passed.
+- GitHub Actions backup #365: SUCCESS; all substantive stages passed.
 - Full validation: 249 passed / 0 failed / 0 skipped.
-- Mobile WebKit workflow #119: SUCCESS; mobile, desktop and extended accessibility checks passed.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-364-853638a
+- Mobile WebKit workflow #120: SUCCESS; mobile, desktop and extended accessibility checks passed.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-365-4a509b7
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
-- ZIP SHA-256: 2cab09cc54e0413685883cc24646a53b197baf64da2a81fb63e2eb88ab70b544
+- ZIP SHA-256: fd6767ff09b186d0f3a95160ecdaf3677afe227f2513a46210296bb97637d0fb
+
+## Pending batch — seller inventory filter selection (2026-12-27)
+- Reset bulk-selection feedback when seller inventory search, status or age filters change; regression test added. Awaiting validation and WebKit Actions.
 
 ## Latest work
 - Improved the buyer saved-vehicles screen: a buyer with no saved cars now gets a clear route back to search; filtered searches with no matches now offer one-tap reset of the search and filter.

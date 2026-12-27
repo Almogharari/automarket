@@ -1,3 +1,7 @@
+## v4.9.70 — seller inventory selection feedback (2026-12-27)
+- Search, status and age filters now clear stale bulk-selection feedback and reset the visible-selection checkbox when the displayed inventory changes.
+- Added regression coverage for all three filter controls. Validation pending GitHub Actions.
+
 ## v4.9.70 — buyer saved-vehicles empty-state recovery (2026-12-26)
 - A truly empty saved-vehicles list now directs the buyer back to vehicle search.
 - A search/filter combination with no matches now offers a one-tap reset of both controls and restores focus to the search input.

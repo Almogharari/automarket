@@ -1,3 +1,4 @@
+- Seller inventory now clears the selected-count indicator and visible-selection checkbox whenever search, status or age filters change; this prevents stale bulk-action feedback after the displayed cards are replaced.
 ## 2026-12-26 — buyer saved-vehicles empty-state recovery
 - Improved the buyer saved-vehicles page to distinguish an account with no saved cars from a search/filter combination with no matching cars.
 - Truly empty favorites now provide a direct return to vehicle search; no-match results provide a one-tap clear-search-and-filter action and return focus to the search field.

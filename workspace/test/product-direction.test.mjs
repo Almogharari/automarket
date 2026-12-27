@@ -422,3 +422,11 @@ test('mobile layout includes viewport, RTL, safe-area, touch and reduced-motion 
   assert.match(html, /prefers-reduced-motion:reduce/);
   assert.match(html, /100dvh/);
 });
+
+
+test('seller inventory clears stale bulk-selection feedback whenever search or filters change', () => {
+  assert.match(html, /const resetSellerListingSelection=\(\)=>\{const master=document\.querySelector\('#sellerSelectVisible'\),count=document\.querySelector\('#sellerSelectedCount'\);if\(master\)master\.checked=false;window\.renderSellerListings\(window\.sellerListingData,statusLabel\);if\(count\)count\.textContent='לא נבחרו מודעות';\}/);
+  assert.match(html, /sellerListingSearch'\)\.addEventListener\('input',resetSellerListingSelection\)/);
+  assert.match(html, /sellerListingStatus'\)\.addEventListener\('change',resetSellerListingSelection\)/);
+  assert.match(html, /sellerListingAge'\)\.addEventListener\('change',resetSellerListingSelection\)/);
+});
