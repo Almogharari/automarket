@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 simple seller inquiry follow-up
+- Latest main commit: `bb9057c0a3c9c09d30ca730a8ba1321855479014`; application version remains v4.9.72.
+- Seller inbox now supports a deliberately simple workflow: direct phone/WhatsApp contact, status update (new/contacted/closed), and an optional follow-up date. It does not add CRM-style private-note editors, contact logs, activity timelines, lead assignments or buyer-update editors.
+- Mobile WebKit #151: **PASS** — complete seller registration/listing/photo retry/moderation journey, buyer registration/search/contact, short-message validation, buyer sent history, seller inbox, seller status update, follow-up date, and inquiry closure. Hebrew RTL, iPhone 13 emulation, 320px mobile and desktop checks passed. Emulation is not physical iPhone acceptance.
+- GitHub Actions backup #396: **259 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, continuity with 18 handoff artifacts, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore all passed.
+- Permanent backup: [backup-396-bb9057c](https://github.com/Almogharari/automarket/releases/tag/backup-396-bb9057c); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,921,183 bytes), SHA-256 `445fdfc892cf817f1f5c01fc695285cfabb5a7d1e8aa5814e97fed902af99ff9`.
+- No paid services or public deployment. Physical iPhone/Safari acceptance remains outstanding.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 buyer-to-seller contact journey
 - Latest code commit: `6ef83422ea53b46965355972a39533679fa543f7`.
 - GitHub Actions backup #391: **259 tests passed, 0 failed, 0 skipped**; doctor reported 5 passed, 0 failed and 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed with 18 handoff artifacts; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
@@ -113,6 +121,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~תיבת פניות מוכר פשוטה: שינוי סטטוס, תזכורת לחזרה, התקשרות/WhatsApp, כולל בדיקת דפדפן ועדכון היסטוריית הקונה.~~
 - ~~בדיקת דפדפן מקצה לקצה למסע פנייה מקונה למוכר — פרסום ואישור מודעה, חיפוש קונה, אימות הודעה קצרה, שליחת פנייה, היסטוריית פניות הקונה, תיבת המוכר והתראת המוכר. WebKit #146 עבר.~~
 - ~~שיפור אזור הרכבים השמורים לקונה — הפרדה בין רשימה ריקה באמת לבין חיפוש/סינון ללא תוצאות, עם קיצור דרך לחיפוש או איפוס מסננים; נוסף regression test.~~
 - ~~תיקון שחזור חיפוש קונה לאחר רענון — פרמטרי URL נטענים לפני בקשת המודעות הראשונה; בדיקות WebKit מכסות חיפוש, מסננים, קיצור קטגוריה ושחזור לאחר reload.~~
@@ -288,3 +297,8 @@
 - Explained that the service is based on reported transactions and may have incomplete or unverified data; AutoMarket does not fabricate or claim an independently verified valuation.
 - Preserved the existing vehicle-registry lookup and privacy behavior.
 - Validation result: pending GitHub Actions.
+
+## Next development focus
+- Continue with buyer/seller marketplace flow gaps discovered by inspecting existing UI and tests; do not rebuild completed inquiry status or reminder features.
+- Keep seller tools intentionally simple. No CRM workflow, employee/task management or analytics expansion.
+- Next useful browser batch: verify seller notification navigation from the actual inbox to the relevant inquiry, and validate account/privacy boundaries for inquiry follow-up.

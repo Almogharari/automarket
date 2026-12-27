@@ -1,3 +1,16 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 simple seller inquiry follow-up
+- Latest main commit: `bb9057c0a3c9c09d30ca730a8ba1321855479014`; application version remains v4.9.72.
+- Seller inbox now supports a deliberately simple workflow: direct phone/WhatsApp contact, status update (new/contacted/closed), and an optional follow-up date. It does not add CRM-style private-note editors, contact logs, activity timelines, lead assignments or buyer-update editors.
+- Mobile WebKit #151: **PASS** — complete seller registration/listing/photo retry/moderation journey, buyer registration/search/contact, short-message validation, buyer sent history, seller inbox, seller status update, follow-up date, and inquiry closure. Hebrew RTL, iPhone 13 emulation, 320px mobile and desktop checks passed. Emulation is not physical iPhone acceptance.
+- GitHub Actions backup #396: **259 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, continuity with 18 handoff artifacts, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore all passed.
+- Permanent backup: [backup-396-bb9057c](https://github.com/Almogharari/automarket/releases/tag/backup-396-bb9057c); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,921,183 bytes), SHA-256 `445fdfc892cf817f1f5c01fc695285cfabb5a7d1e8aa5814e97fed902af99ff9`.
+- No paid services or public deployment. Physical iPhone/Safari acceptance remains outstanding.
+
+## 2026-12-27 — Seller inquiry follow-up UI — VERIFIED
+- Seller inbox exposes direct contact links, status selector (new/contacted/closed), and optional follow-up date. It deliberately omits private-note editors, buyer-update editors, contact logging and activity timelines to preserve the simple classifieds workflow.
+- Mobile WebKit #151 passed end-to-end seller listing publication and buyer inquiry journey, seller status/reminder update, and inquiry closure.
+- Backup #396: 259 passed, 0 failed, 0 skipped; production smoke, persistent storage, ZIP/SHA-256 and clean restore passed.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 buyer-to-seller contact journey
 - Latest code commit: `6ef83422ea53b46965355972a39533679fa543f7`.
 - GitHub Actions backup #391: **259 tests passed, 0 failed, 0 skipped**; doctor reported 5 passed, 0 failed and 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed with 18 handoff artifacts; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
