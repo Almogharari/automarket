@@ -221,11 +221,11 @@ try {
   await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
   const buyerMessage = buyerPage.locator('#msg-' + pendingListing.id);
   await buyerMessage.fill('היי');
-  await buyerPage.locator('button[onclick*="sendInquiry"]').filter({ has: buyerMessage }).click();
+  await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
   assert.match(await buyerPage.locator('#sent-' + pendingListing.id).textContent(), /5 עד 1,000 תווים/,
     'buyer-facing form blocks messages that are too short');
   await buyerMessage.fill('שלום, אשמח לקבל פרטים נוספים ולתאם שיחה לגבי הרכב.');
-  await buyerPage.locator('button[onclick*="sendInquiry"]').filter({ has: buyerMessage }).click();
+  await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
   await buyerPage.waitForFunction(id => document.querySelector('#sent-' + CSS.escape(id))?.textContent.includes('הפנייה נשלחה למוכר'), pendingListing.id, { timeout: 10000 });
 
   const buyerHistory = await buyerPage.evaluate(async () => {
