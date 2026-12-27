@@ -109,3 +109,89 @@ test('seller review journey connects correction, rejection, notifications and a 
     db.prepare('DELETE FROM users WHERE id=?').run(userId);
   }
 });
+
+
+test('new seller listing with photos stays private until review approval, then becomes public with its photo', async () => {
+  const userId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(userId, 'Publishing Journey Seller', `publishing-journey-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(tokenHash, userId, new Date(Date.now() + 86400000).toISOString(), now);
+  const sellerHeaders = { cookie: `am_session=${token}`, 'content-type': 'application/json' };
+  const adminHeaders = { 'content-type': 'application/json', 'x-admin-token': 'test-admin-token' };
+  const payload = {
+    make: 'Toyota', model: 'Corolla', year: 2022, price: 99000, mileage: 24000,
+    owners: 1, city: 'חיפה', description: 'רכב שמור עם תיעוד טיפולים מלא',
+    phone: '0501234567',
+    disclosure: { accident_history: 'none', service_history: 'full', test_until: '2027-06-30', known_faults: 'שריטה קלה בדלת' }
+  };
+  let listingId, imageId;
+  try {
+    const createdResponse = await fetch(`${base}/api/listings`, {
+      method: 'POST', headers: sellerHeaders, body: JSON.stringify(payload)
+    });
+    assert.equal(createdResponse.status, 201);
+    const created = await createdResponse.json();
+    listingId = created.id;
+    assert.equal(created.status, 'pending_review');
+
+    const beforeReview = await fetch(`${base}/api/listings?q=Corolla`);
+    assert.equal((await beforeReview.json()).items.some(item => item.id === listingId), false,
+      'a newly submitted listing is not visible in public search');
+
+    const png = Buffer.alloc(128);
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(png);
+    const photoResponse = await fetch(`${base}/api/me/listings/${listingId}/images`, {
+      method: 'POST', headers: { cookie: `am_session=${token}`, 'content-type': 'application/octet-stream' }, body: png
+    });
+    assert.equal(photoResponse.status, 201);
+    const photo = await photoResponse.json();
+    imageId = photo.id;
+    assert.equal(photo.status, 'pending_review');
+
+    const privatePreview = await fetch(`${base}/media/${imageId}`, {
+      headers: { cookie: `am_session=${token}` }
+    });
+    assert.equal(privatePreview.status, 200, 'the seller can preview their pending-review photo');
+    assert.equal(privatePreview.headers.get('cache-control'), 'private, no-store');
+    assert.equal((await fetch(`${base}/media/${imageId}`)).status, 404,
+      'the pending-review photo is not publicly accessible');
+
+    const approval = await fetch(`${base}/api/admin/listings/${listingId}/review`, {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'publish' })
+    });
+    assert.equal(approval.status, 200);
+    assert.equal((await approval.json()).status, 'published');
+
+    const publicResults = await (await fetch(`${base}/api/listings?q=Corolla`)).json();
+    const publicListing = publicResults.items.find(item => item.id === listingId);
+    assert.ok(publicListing, 'the approved listing appears in public search');
+    assert.equal(publicListing.image_count, 1);
+
+    const publicPhoto = await fetch(`${base}/media/${imageId}`);
+    assert.equal(publicPhoto.status, 200, 'the listing photo becomes public only after approval');
+    assert.equal(publicPhoto.headers.get('cache-control'), 'public, max-age=3600');
+    assert.equal(publicPhoto.headers.get('content-type'), 'image/png');
+
+    const notifications = await (await fetch(`${base}/api/me/notifications`, {
+      headers: { cookie: `am_session=${token}` }
+    })).json();
+    const publishedNotice = notifications.items.find(item => item.listing_id === listingId && item.title === 'המודעה אושרה ופורסמה');
+    assert.ok(publishedNotice, 'the seller receives confirmation after publication');
+    assert.equal(publishedNotice.listing_status, 'published');
+
+    const inventory = await (await fetch(`${base}/api/me/listings`, {
+      headers: { cookie: `am_session=${token}` }
+    })).json();
+    const ownListing = inventory.items.find(item => item.id === listingId);
+    assert.equal(ownListing.status, 'published');
+    assert.equal(ownListing.images.length, 1);
+    assert.equal(ownListing.images[0].id, imageId);
+  } finally {
+    if (listingId) db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
