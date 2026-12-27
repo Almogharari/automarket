@@ -158,7 +158,7 @@ test('v3.77 price history distinguishes asking-price decreases and increases wit
 });
 
 test('v3.78 seller listing form validates Israeli contact numbers and explains photo draft persistence', () => {
-  assert.match(html, /pattern="\(\?:0\[2-9\]\[0-9\]\{7,8\}\|972\[2-9\]\[0-9\]\{7,8\}\)"/);
+  assert.match(html, /pattern="\(0\[2-9\]\[0-9\]\{7,8\}\|972\[2-9\]\[0-9\]\{7,8\}\)"/);
   assert.match(html, /תמונות שנבחרו אינן נשמרות בטיוטה/);
   assert.match(html, /הועלו \$\{uploaded\} מתוך \$\{eligible\.length\} תמונות/);
   assert.match(html, /שאר הקבצים לא נוספו/);
