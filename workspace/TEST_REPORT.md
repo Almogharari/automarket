@@ -1,3 +1,8 @@
+## 2026-12-27 — seller publishing status guidance (v4.9.71)
+- Added seller-facing next-step guidance for published, pending-review, needs-changes, rejected, paused and sold states.
+- Added regression tests for all status branches, direct correction/resubmission, rejected-listing safety, responsive styling and accessible status announcements.
+- Source and standalone preview are synchronized. Validation and backup pending GitHub Actions for this commit; no test result is claimed yet.
+
 ## 2026-12-27 — seller bulk action status safety
 - Disabled bulk controls unless every selected listing is in a status supported by that operation: price/pause require published, resume requires paused, and sold accepts published/paused.
 - Select-visible now reflects checked, partially checked and empty states. Search/status/age filter changes clear selection and recalculate bulk action eligibility.

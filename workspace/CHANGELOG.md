@@ -1,3 +1,8 @@
+## v4.9.71 — seller publishing status guidance (2026-12-27)
+- Added clear next steps to seller inventory cards for pending review, corrections required, rejected, paused, sold and published listings.
+- Correction-required listings now show a direct edit-and-resubmit action; rejected listings explain that a new corrected listing is needed; pending listings explicitly say no action is required while review is underway.
+- Added responsive status guidance and regression coverage. No backend transitions, package limits, paid services or deployment settings changed.
+
 ## v4.9.70 — seller bulk action status safety (2026-12-27)
 - Bulk price updates and pausing are enabled only when all selected ads are published; resubmission requires all selected ads to be paused; marking sold accepts only published/paused ads.
 - Select-visible now reports checked, indeterminate and empty states. Filtering/searching clears selection and recalculates bulk action eligibility.

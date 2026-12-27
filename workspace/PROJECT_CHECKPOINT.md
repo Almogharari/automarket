@@ -1,3 +1,9 @@
+## Development batch — v4.9.71 — 2026-12-27
+- Seller inventory now displays an explicit next step for published, pending review, needs changes, rejected, paused and sold states.
+- `needs_changes` provides a direct edit-and-resubmit action; `rejected` explains that the seller should create a new corrected listing; `pending_review` states that no action is needed while review is in progress.
+- Added responsive styling and regression tests. Backend transitions and package quotas unchanged.
+- Validation/backup for this batch: pending GitHub Actions.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.70
 - Latest validated application commit: 59c917868fdf53a9cc906405cf6282d4d35b7aa0.
 - Backup #370: SUCCESS — 252 tests passed, 0 failed, 0 skipped; production container, persistent database/uploads, clean restore, ZIP integrity and SHA-256 passed.

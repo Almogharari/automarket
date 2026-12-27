@@ -1,3 +1,8 @@
+## Current development batch — 2026-12-27 — v4.9.71
+- Seller inventory status guidance added for published, pending review, needs changes, rejected, paused and sold listings.
+- Correction action links directly to editing; rejected listings direct sellers to create a corrected new listing; pending review explains no action is needed.
+- Regression validation and backup are pending GitHub Actions. Previous verified baseline remains v4.9.70 / backup #370 until this batch passes.
+
 # AutoMarket — Project Checkpoint
 
 Last verified: 2026-12-27

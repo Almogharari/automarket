@@ -1,3 +1,8 @@
+## Current development batch — 2026-12-27 — v4.9.71
+- Seller inventory cards now show clear next steps for published, pending-review, needs-changes, rejected, paused and sold statuses.
+- `needs_changes` includes a direct edit-and-resubmit action; `rejected` points to creating a new corrected listing; pending review explains that the seller should wait.
+- Regression validation/backup for this batch pending. Do not claim completion until all GitHub Actions jobs and release assets are verified.
+
 # AutoMarket — new chat handoff
 
 Continue the existing project from GitHub. Do not restart, rebuild completed features, or rely on chat history.

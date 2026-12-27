@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
+const between=(start,end)=>{const from=html.indexOf(start),to=html.indexOf(end,from+start.length);assert.notEqual(from,-1);assert.notEqual(to,-1);return html.slice(from,to);};
+test('seller publishing cards explain next steps for every review and inventory state',()=>{const source=between('window.renderSellerListings=',"document.querySelector('#exportSellerInventory')");for(const phrase of ['השלב הבא: בדיקת המודעה','השלב הבא: עדכון המודעה','המודעה לא אושרה לפרסום','המודעה מושהית','הרכב סומן כנמכר','המודעה מוצגת לקונים'])assert.ok(source.includes(phrase),phrase);assert.match(source,/צוות AutoMarket בודק את הפרטים\. אין צורך בפעולה כרגע/);});
+test('correction-required listings offer direct edit and resubmission',()=>{const source=between('window.renderSellerListings=',"document.querySelector('#exportSellerInventory')");assert.match(source,/if\(x\.status==='needs_changes'\)[\s\S]*?editMyListing\('\$\{esc\(x\.id\)\}'\)/);assert.match(source,/עדכון ושליחה לבדיקה/);assert.match(source,/בדוק את הערות צוות הבדיקה/);});
+test('rejected listings direct sellers to a new corrected listing, not an invalid edit',()=>{const source=between('window.renderSellerListings=',"document.querySelector('#exportSellerInventory')"),rejected=source.slice(source.indexOf("if(x.status==='rejected')"),source.indexOf("if(x.status==='paused')"));assert.match(rejected,/יצירת מודעה חדשה/);assert.match(rejected,/פרטים מתוקנים/);assert.doesNotMatch(rejected,/editMyListing/);});
+test('seller next-step guidance is responsive and announced to assistive technology',()=>{assert.match(html,/id="v4-9-71-seller-next-step"/);assert.match(html,/\.seller-next-step[\s\S]*?@media\(max-width:600px\)/);assert.match(html,/class="seller-next-step [^"]+" role="status"/);});

@@ -244,7 +244,7 @@ const server=http.createServer(async(req,res)=>{try{
  if(process.env.NODE_ENV==='production'&&secureRequest)res.setHeader('strict-transport-security','max-age=31536000');
  const url=new URL(req.url,'http://localhost'),me=userFor(req);
  if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
- if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.70',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
+ if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.71',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
  if(req.method==='GET'&&url.pathname==='/api/me/team'){
   if(!me)return json(res,401,{error:'login_required'});const membership=teamOwnerForUser(me.id),ownerId=membership?.owner_id||me.id,role=membership?.role||'owner';if(role==='owner'&&sellerPlanFor(me.id).type!=='business')return json(res,403,{error:'business_plan_required'});
   const members=role==='sales'
@@ -847,5 +847,5 @@ const server=http.createServer(async(req,res)=>{try{
  if(req.method==='GET'&&url.pathname.startsWith('/api/'))return json(res,404,{error:'not_found'});
  const file=url.pathname==='/'?'index.html':url.pathname.slice(1),path=resolve(root,file);if(!path.startsWith(root+'/'))return json(res,403,{error:'forbidden'});const data=await readFile(path);const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream','cache-control':'no-cache'});res.end(data);
  }catch(e){json(res,e.message==='body_too_large'?413:e.message==='invalid_json_body'?400:500,{error:e.message==='body_too_large'?'body_too_large':e.message==='invalid_json_body'?'invalid_json_body':'server_error'});}});
-const port=Number(process.env.PORT||8787);if(process.env.NODE_ENV!=='test')server.listen(port,()=>console.log(`AutoMarket v4.9.70 on http://localhost:${port}`));
+const port=Number(process.env.PORT||8787);if(process.env.NODE_ENV!=='test')server.listen(port,()=>console.log(`AutoMarket v4.9.71 on http://localhost:${port}`));
 export {server,db,analyzeMileageEvidence,parseMileageValue,parseEvidenceDate,checkListingConsistency};

@@ -1,6 +1,12 @@
-# AutoMarket v4.9.70
+# AutoMarket v4.9.71
 
 Hebrew-first RTL vehicle classifieds marketplace for Israel. Canonical editable source: this `workspace/` directory on GitHub `main`.
+
+## Current development batch — 2026-12-27
+
+- Seller inventory cards explain the next action for published, pending-review, needs-changes, rejected, paused and sold listings.
+- Direct correction/resubmission and create-new-listing actions are provided where appropriate.
+- Regression validation is pending GitHub Actions; do not treat this batch as verified until all workflows complete.
 
 ## Current verified state
 
