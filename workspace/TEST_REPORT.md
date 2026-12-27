@@ -1,8 +1,15 @@
-## 2026-12-27 — v4.9.72 seller review notifications — validation pending
+## 2026-12-27 — v4.9.72 seller review notifications — VERIFIED
+- GitHub Actions backup #380: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors.
+- Permanent backup: [backup-380-976b005](https://github.com/Almogharari/automarket/releases/tag/backup-380-976b005); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,895,949 bytes).
+- ZIP SHA-256: `14ae3ad8d2edf6b44ad5a6ab0d1c8d90acc47eb737c81e633f184cd72aa34596`.
+- Regression tests verify that approval notifications are persisted for the seller and that the notification center routes review actions correctly.
+- All GitHub Actions jobs and steps completed successfully.
+
+## 2026-12-27 — v4.9.72 seller review notifications — VERIFIED
 - Added seller notification on successful listing approval/publication.
 - Added actionable links in the notification center for correction, rejection, and approval states. Actions mark the notification read and navigate to the correct seller workflow.
 - Added regression assertions for persisted approval notification and action routing.
-- GitHub Actions validation and permanent backup have not yet completed. Do not treat this batch as verified until all required workflows and release assets are inspected.
 
 ## 2026-12-27 — v4.9.71 verified seller publishing status guidance
 - GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.

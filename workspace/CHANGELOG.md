@@ -4,6 +4,10 @@
 - Opening an action marks that notification as read, navigates to the seller inventory, and opens the edit form or publication area as appropriate.
 - Added regression coverage for approval notification persistence and status-aware notification actions. Existing notification preferences are respected.
 - No payment, email/SMS provider, paid service, or public deployment added.
+- GitHub Actions backup #380: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors.
+- Permanent backup: [backup-380-976b005](https://github.com/Almogharari/automarket/releases/tag/backup-380-976b005); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,895,949 bytes).
+- ZIP SHA-256: `14ae3ad8d2edf6b44ad5a6ab0d1c8d90acc47eb737c81e633f184cd72aa34596`.
 
 ## v4.9.71 — seller publishing status guidance (2026-12-27)
 - Added clear next steps to seller inventory cards for pending review, corrections required, rejected, paused, sold and published listings.
