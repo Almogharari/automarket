@@ -94,7 +94,7 @@ test('admin plan review approves packages atomically, rejects requests without c
     [rejectedSeller, 'Rejected seller', 'business', 'basic']
   ];
   for (const [id, name, sellerType, plan] of users) {
-    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?,?)')
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
       .run(id, name, `${id}@example.test`, '0501234567', 'test-only', now, sellerType, plan);
   }
   const addRequest = db.prepare('INSERT INTO seller_plan_requests(id,user_id,requested_plan,status,created_at) VALUES(?,?,? ,\'pending\',?)');
