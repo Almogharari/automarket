@@ -1,3 +1,10 @@
+## Latest verified handoff — 2026-12-27 — v4.9.72 privacy regression
+- Code commit: `d14cf5707366d052e21ec83f93173e0d7238eb46`.
+- Buyer inquiry history, seller cross-tenant mutation and notification account isolation regression: **260 tests passed, 0 failed, 0 skipped**.
+- Mobile WebKit #159 passed (iPhone 13 emulation; not physical-device acceptance).
+- Permanent backup: [backup-404-d14cf57](https://github.com/Almogharari/automarket/releases/tag/backup-404-d14cf57); ZIP SHA-256 `93914bd38d918ce3f7e56b628a619193b78a48305a1cb2bc3d4ef328a108e95b`.
+- Continue with the remaining privacy/authorization audit, then package/admin acceptance and launch readiness. No CRM expansion, paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller inquiry notification routing
 - Latest validated code commit: `d50cab36ff7f1761d83ee7e963e93db2e2e3d6c5`; application version remains v4.9.72.
 - Seller inquiry notifications now retain the exact inquiry ID. Selecting “מעבר לפנייה” marks that notification read, opens the seller inbox, and focuses the matching inquiry card (not merely the listing, which may have multiple inquiries).
