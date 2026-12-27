@@ -1,3 +1,11 @@
+## 2026-12-27 — business package seat lifecycle and listing quota verification
+- Added integration coverage for the full business seat lifecycle: invitations reserve capacity, accepting converts the reservation into an active membership without double-counting, a full package rejects another invitation, accepted invitations cannot be revoked as pending, and removing a member releases a seat.
+- Verified server-side seat limits: Basic 2, Advanced 5, Premium 10 (owner included); private sellers cannot invite team members.
+- Verified server-side listing limits: private 5, Basic 15, Advanced 30, Premium 50 active/pending listings; non-active statuses do not count and deleting an active listing releases capacity.
+- GitHub Actions backup #411: **263 passed, 0 failed, 0 skipped**. Doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #166: PASS — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent release: [backup-411-bd5b17f](https://github.com/Almogharari/automarket/releases/tag/backup-411-bd5b17f). ZIP SHA-256: `266821aa92c2e592cf07335769b393b565ef0872129b410e9c13b5b815272fec`.
+
 ## 2026-12-27 — seller team tenant and membership boundary audit
 - Added HTTP integration coverage for sales roster visibility, invitation privacy, cross-tenant invite revocation, cross-tenant member removal, self-removal protection and same-tenant admin member removal.
 - GitHub Actions backup #405: **261 passed, 0 failed, 0 skipped**; doctor, UI/source checks, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.

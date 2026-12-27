@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 package quotas and seat lifecycle
+- Latest verified code commit: `bd5b17ffff8a4e061c042cf6c337c2f89e4bb484`; application version remains v4.9.72.
+- Business package user seats are enforced server-side: Basic 2, Advanced 5, Premium 10 (including the owner). Pending invitations reserve seats; accepted members continue consuming the same seat; removing a member releases it. Added integration coverage for acceptance, overflow rejection, accepted-invite revocation protection, member removal and replacement invitation.
+- Listing quotas are also verified server-side: private 5, Basic 15, Advanced 30, Premium 50 active/pending listings; deleted/rejected/paused/sold listings do not consume slots, and deleting an active listing releases a slot.
+- GitHub Actions backup #411: **263 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning (CI has no local `.env`). UI/source, continuity (18 handoff artifacts), production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #166: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-411-bd5b17f](https://github.com/Almogharari/automarket/releases/tag/backup-411-bd5b17f); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,937,465 bytes), SHA-256 `266821aa92c2e592cf07335769b393b565ef0872129b410e9c13b5b815272fec`.
+- Next: continue admin package/permissions acceptance and seller-facing usability checks. Preserve the simple classifieds product; do not expand into CRM. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller team boundary audit
 - Latest verified code commit: `e2396dc17bd8775ad43544951a3f54dd6da89e12`; application version remains v4.9.72.
 - Added HTTP integration coverage proving sales members see only their own roster entry and no pending invitations; business admins see only their tenant roster; cross-tenant invite revocation does not change the foreign invite; owners cannot remove a member of another business; self-removal is rejected; same-tenant admin can remove a sales member.

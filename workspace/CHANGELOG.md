@@ -1,3 +1,9 @@
+## 2026-12-27 — Business seat lifecycle and package quota coverage (v4.9.72)
+- Verified business package seats end-to-end: pending invitations reserve capacity, acceptance converts the reservation into an active member, and member removal frees the seat.
+- Added regression coverage for package overflow, accepted-invite revocation protection and replacement invitations after removal.
+- Verified all seller listing caps: 5 / 15 / 30 / 50; verified seat caps: 1 / 2 / 5 / 10 (owner included).
+- Validation: 263 tests passed, 0 failed, 0 skipped; Mobile WebKit #166 passed; permanent backup #411 published and clean restore verified.
+
 ## 2026-12-27 — Seller team access boundaries (v4.9.72)
 - Added regression coverage for roster visibility, invitation privacy, cross-tenant invite/member operations and membership removal permissions.
 - Validation: 261 tests passed; Mobile WebKit #160 passed; permanent backup #405 published.
