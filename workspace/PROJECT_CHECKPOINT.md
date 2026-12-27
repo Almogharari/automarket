@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 buyer/seller privacy regression
+- Latest verified code commit: `d14cf5707366d052e21ec83f93173e0d7238eb46`; application version remains v4.9.72.
+- Added an HTTP integration regression proving buyer sent-inquiry history is scoped to the authenticated buyer, anonymous history is denied, sellers cannot mutate another business's inquiry by guessing its ID, notification feeds are account-scoped, and one buyer cannot mark another buyer's notification as read.
+- GitHub Actions backup #404: **260 tests passed, 0 failed, 0 skipped**. Doctor, UI/source checks, continuity checks, ZIP integrity, SHA-256, clean restore, production container health and persistent storage all passed.
+- Mobile WebKit #159: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-404-d14cf57](https://github.com/Almogharari/automarket/releases/tag/backup-404-d14cf57); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,930,100 bytes), SHA-256 `93914bd38d918ce3f7e56b628a619193b78a48305a1cb2bc3d4ef328a108e95b`.
+- Next: continue security/authorization audit for account and business boundaries; then complete remaining package, admin and launch-readiness acceptance without adding CRM complexity.
+- No paid services or public deployment. Physical iPhone/Safari acceptance remains outstanding.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller inquiry notification routing
 - Latest validated code commit: `d50cab36ff7f1761d83ee7e963e93db2e2e3d6c5`; application version remains v4.9.72.
 - Seller inquiry notifications now retain the exact inquiry ID. Selecting “מעבר לפנייה” marks that notification read, opens the seller inbox, and focuses the matching inquiry card (not merely the listing, which may have multiple inquiries).
