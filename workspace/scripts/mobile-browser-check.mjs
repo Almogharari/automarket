@@ -224,28 +224,6 @@ try {
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
   const publishedByAdminUi = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(publishedByAdminUi.status, 200, 'admin panel approval publishes the pending listing');
-  // Create a real buyer report in the authenticated buyer session, then resolve it in the admin UI.
-  const createdReport = await buyerPage.evaluate(async listingId => {
-    const response = await fetch('/api/listings/report', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ listing_id: listingId, reason: 'פרטים שגויים', message: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' })
-    });
-    return { status: response.status, data: await response.json() };
-  }, pendingListing.id);
-  assert.equal(createdReport.status, 201, 'authenticated buyer can submit a report for the published listing');
-  await page.locator('#loadReports').click();
-  const reportCard = page.locator('#adminResults .item').filter({ hasText: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' }).first();
-  await reportCard.waitFor({ state: 'visible', timeout: 10000 });
-  await reportCard.locator('button[onclick*="resolveReport"][onclick*="resolved"]').click();
-  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'), null, { timeout: 10000 });
-  await page.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('הדיווח סומן כטופל.'), null, { timeout: 10000 });
-  const reportState = await fetch(base + '/api/admin/reports/' + encodeURIComponent(createdReport.data.id), {
-    headers: { 'x-admin-token': 'webkit-test-admin-token' }
-  });
-  assert.equal(reportState.status, 200, 'admin report queue refreshes after resolving the report');
-  const resolvedReportData = await reportState.json();
-  assert.equal(resolvedReportData.items.length, 0, 'resolved report no longer appears in the open queue');
-
   // Submit a real seller package request, approve it through the admin panel, and verify persisted quotas.
   const planRequest = await page.evaluate(async () => {
     const response = await fetch('/api/me/plan-request', {
@@ -282,6 +260,29 @@ try {
   await buyerPage.locator('#authFields input[name="password"]').fill('WebKitBuyer123!');
   await buyerPage.locator('#authForm button[type="submit"]').click();
   await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  // Create a real buyer report in the authenticated buyer session, then resolve it in the admin UI.
+  const createdReport = await buyerPage.evaluate(async listingId => {
+    const response = await fetch('/api/listings/report', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ listing_id: listingId, reason: 'פרטים שגויים', message: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' })
+    });
+    return { status: response.status, data: await response.json() };
+  }, pendingListing.id);
+  assert.equal(createdReport.status, 201, 'authenticated buyer can submit a report for the published listing');
+  await page.locator('#loadReports').click();
+  const reportCard = page.locator('#adminResults .item').filter({ hasText: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' }).first();
+  await reportCard.waitFor({ state: 'visible', timeout: 10000 });
+  await reportCard.locator('button[onclick*="resolveReport"][onclick*="resolved"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'), null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('הדיווח סומן כטופל.'), null, { timeout: 10000 });
+  const reportQueueAfterResolution = await fetch(base + '/api/admin/reports', {
+    headers: { 'x-admin-token': 'webkit-test-admin-token' }
+  });
+  assert.equal(reportQueueAfterResolution.status, 200);
+  const resolvedReportData = await reportQueueAfterResolution.json();
+  assert.equal(resolvedReportData.items.some(item => item.id === createdReport.data.id), false);
+
+
   await buyerPage.locator('#q').fill('Toyota Corolla');
   await buyerPage.locator('#search').click();
   await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
