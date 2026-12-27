@@ -213,6 +213,7 @@ try {
   await page.locator('.admin-tools > summary').click();
   await page.locator('#adminToken').fill('incorrect-admin-token');
   await page.locator('#loadPending').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין הרשאה או שמפתח הניהול שגוי'));
   assert.match(await page.locator('#adminResults').textContent(), /אין הרשאה או שמפתח הניהול שגוי/,
     'admin panel displays a clear authorization error for an invalid key');
   await page.locator('#adminToken').fill('webkit-test-admin-token');
