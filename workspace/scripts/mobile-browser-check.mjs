@@ -253,6 +253,7 @@ try {
     'seller receives an inquiry notification for the contacted listing');
 
   // Inquiry notification opens the exact matching seller inbox card and marks only that notification read.
+  await page.locator('.account-secondary summary').click();
   await page.locator('#myNotifications').click();
   const inquiryNotice = page.locator('.notification-item').filter({ has: page.getByText('התקבלה פנייה חדשה') }).first();
   await inquiryNotice.waitFor({ state: 'visible', timeout: 10000 });
