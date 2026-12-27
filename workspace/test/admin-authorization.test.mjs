@@ -160,3 +160,56 @@ test('admin plan review approves packages atomically, rejects requests without c
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(basicSeller, rejectedSeller);
   }
 });
+
+test('admin report resolution and dismissal close only open reports and remove them from the queue', async () => {
+  const sellerId = randomUUID(), reporterId = randomUUID(), listingId = randomUUID();
+  const resolvedId = randomUUID(), dismissedId = randomUUID(), now = new Date().toISOString();
+  for (const [id, name] of [[sellerId, 'Report target seller'], [reporterId, 'Report reporter']]) {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(id, name, `${id}@example.test`, '0501234567', 'test-only', now);
+  }
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)")
+    .run(listingId, 'Mazda', '3', 2021, 85000, 30000, 1, 'חיפה', 'מודעת בדיקה לדיווח', '0501234567', now, sellerId);
+  const addReport = db.prepare("INSERT INTO listing_reports(id,listing_id,user_id,reason,message,status,created_at) VALUES(?,?,?,?,?,'open',?)");
+  addReport.run(resolvedId, listingId, reporterId, 'פרטים שגויים', 'בדיקת טיפול בדיווח', now);
+  addReport.run(dismissedId, listingId, reporterId, 'מחיר מטעה', 'בדיקת דחיית דיווח', now);
+  const headers = { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' };
+  try {
+    const queueResponse = await fetch(base + '/api/admin/reports', { headers });
+    assert.equal(queueResponse.status, 200);
+    const queue = await queueResponse.json();
+    assert.ok(queue.items.some(item => item.id === resolvedId));
+    assert.ok(queue.items.some(item => item.id === dismissedId));
+
+    const invalid = await fetch(base + `/api/admin/reports/${resolvedId}`, {
+      method: 'POST', headers, body: JSON.stringify({ status: 'approved' })
+    });
+    assert.equal(invalid.status, 400);
+    assert.equal(db.prepare('SELECT status FROM listing_reports WHERE id=?').get(resolvedId).status, 'open');
+
+    const resolved = await fetch(base + `/api/admin/reports/${resolvedId}`, {
+      method: 'POST', headers, body: JSON.stringify({ status: 'resolved' })
+    });
+    assert.equal(resolved.status, 200);
+    assert.equal((await resolved.json()).ok, true);
+    assert.equal(db.prepare('SELECT status FROM listing_reports WHERE id=?').get(resolvedId).status, 'resolved');
+
+    const dismissed = await fetch(base + `/api/admin/reports/${dismissedId}`, {
+      method: 'POST', headers, body: JSON.stringify({ status: 'dismissed' })
+    });
+    assert.equal(dismissed.status, 200);
+    assert.equal(db.prepare('SELECT status FROM listing_reports WHERE id=?').get(dismissedId).status, 'dismissed');
+
+    const duplicate = await fetch(base + `/api/admin/reports/${resolvedId}`, {
+      method: 'POST', headers, body: JSON.stringify({ status: 'dismissed' })
+    });
+    assert.equal(duplicate.status, 404, 'closed reports cannot be reviewed twice');
+    const after = await (await fetch(base + '/api/admin/reports', { headers })).json();
+    assert.equal(after.items.some(item => [resolvedId, dismissedId].includes(item.id)), false);
+  } finally {
+    db.prepare('DELETE FROM listing_reports WHERE id IN (?,?)').run(resolvedId, dismissedId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(sellerId, reporterId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(sellerId, reporterId);
+  }
+});
