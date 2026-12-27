@@ -180,10 +180,10 @@ try {
     'quality review is shown before a listing is submitted');
   await page.locator('#confirmListingSubmission').click();
   await page.locator('#postPublishActions').waitFor({ state: 'visible', timeout: 10000 });
-  await page.getByRole('button', { name: 'ניסיון חוזר לתמונות שנכשלו' }).waitFor({ state: 'visible', timeout: 10000 });
+  await page.locator('#postPublishStatus button').waitFor({ state: 'visible', timeout: 10000 });
   assert.match(await page.locator('#notice').textContent(), /המודעה התקבלה וממתינה לבדיקה/,
     'confirmed listing is submitted and queued for review');
-  await page.getByRole('button', { name: 'ניסיון חוזר לתמונות שנכשלו' }).click();
+  await page.locator('#postPublishStatus button').click();
   await page.waitForFunction(() => document.querySelector('#postPublishStatus')?.textContent.includes('כל 1 התמונות הועלו בהצלחה'), null, { timeout: 10000 });
   assert.equal(firstPhotoAttempt, false, 'the simulated first upload failure was exercised and the retry succeeded');
   await page.unroute('**/api/me/listings/*/images');
