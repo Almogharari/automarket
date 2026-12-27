@@ -40,6 +40,9 @@
 - גיבוי נתוני לקוחות: סקריפט מעטפת חדש מאמת הגדרות לפני עצירת האתר ומנסה להפעילו מחדש גם לאחר כישלון בגיבוי.
 - פריסה ציבורית, גיבוי off-site, ספק אחסון, דומיין, תשלומים ודוא״ל/SMS עדיין לא הוגדרו.
 
+## מצב מאומת — 2026-12-27 — v4.9.70
+- Pending validation: seller bulk controls are now status-aware; price/pause require published ads, resume requires paused ads, and sold accepts published/paused ads. Select-visible reflects partial selection. Regression test added.
+
 ## מצב מאומת — 2026-12-24 — v4.9.70
 - GitHub Actions #310: **236 בדיקות עברו, 0 נכשלו, 0 דולגו**; כולל בדיקות גיבוי ושחזור נתונים מוצפנים.
 - Docker Compose, בניית image, הפעלת container ב־Production, health ואחסון SQLite/תמונות מתמשך — עברו.
