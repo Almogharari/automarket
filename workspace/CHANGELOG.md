@@ -1,3 +1,7 @@
+## 2026-12-27 — Privacy regression coverage (v4.9.72)
+- Added buyer sent-inquiry ownership, seller cross-tenant mutation denial, and notification account-isolation integration tests.
+- Validation: 260 tests passed; Mobile WebKit #159 passed; permanent backup #404 published.
+
 ## v4.9.72 — seller inquiry notification routing (2026-12-27)
 - Added exact inquiry references to seller inquiry notifications and a direct “מעבר לפנייה” action.
 - Opening the action marks the notification read and focuses the matching seller inbox card.
