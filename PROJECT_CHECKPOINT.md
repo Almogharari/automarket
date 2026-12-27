@@ -1,3 +1,10 @@
+## Latest verified handoff — 2026-12-27 — v4.9.72 seller team access boundaries
+- Code commit: `e2396dc17bd8775ad43544951a3f54dd6da89e12`.
+- Seller team roster and membership boundary regression: **261 tests passed, 0 failed, 0 skipped**.
+- Mobile WebKit #160 passed (iPhone 13 emulation; not physical-device acceptance).
+- Permanent backup: [backup-405-e2396dc](https://github.com/Almogharari/automarket/releases/tag/backup-405-e2396dc); ZIP SHA-256 `48bdb3413eff4ca54d41da8b656a20f5473e6ee914f99abd12a9282d27a98945`.
+- Continue with remaining authorization audit, package/admin acceptance and launch readiness. No CRM expansion, paid services or public deployment.
+
 ## Latest verified handoff — 2026-12-27 — v4.9.72 privacy regression
 - Code commit: `d14cf5707366d052e21ec83f93173e0d7238eb46`.
 - Buyer inquiry history, seller cross-tenant mutation and notification account isolation regression: **260 tests passed, 0 failed, 0 skipped**.
