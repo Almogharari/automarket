@@ -325,3 +325,35 @@ test('plan downgrade preserves existing inventory, members and reserved invitati
     db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(owner, activeMember, invitedMember);
   }
 });
+
+
+test('concurrent duplicate team invitations reserve only one seat and create one pending invite', async () => {
+  const owner = randomUUID(), session = randomBytes(32).toString('base64url');
+  const email = `duplicate-invite-${owner}@example.test`;
+  const now = new Date().toISOString();
+  try {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+      .run(owner, 'Duplicate Invite Owner', `duplicate-owner-${owner}@example.test`, '0501234567', 'test-only', now, 'business', 'basic');
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(session), owner, new Date(Date.now() + 86400000).toISOString(), now);
+    const headers = { cookie: `am_session=${session}`, 'content-type': 'application/json' };
+    const request = () => fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers,
+      body: JSON.stringify({ email, role: 'sales' })
+    });
+    const responses = await Promise.all([request(), request()]);
+    assert.deepEqual(responses.map(response => response.status).sort(), [201, 409]);
+    const payloads = await Promise.all(responses.map(response => response.json()));
+    assert.equal(payloads.filter(payload => payload.error === 'invite_already_pending').length, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM seller_team_invites WHERE owner_id=? AND email=? AND accepted_at IS NULL AND revoked_at IS NULL").get(owner, email).n, 1);
+    const team = await fetch(base + '/api/me/team', { headers });
+    assert.equal(team.status, 200);
+    const state = await team.json();
+    assert.equal(state.seats.used, 2, 'only one pending invitation may reserve a seat');
+    assert.equal(state.seats.pending_invites, 1);
+  } finally {
+    db.prepare('DELETE FROM seller_team_invites WHERE owner_id=?').run(owner);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(owner);
+    db.prepare('DELETE FROM users WHERE id=?').run(owner);
+  }
+});
