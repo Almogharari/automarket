@@ -273,6 +273,7 @@ try {
   assert.equal(updatedBuyerInquiry.buyer_update, '', 'the seller inbox does not add a separate CRM-style buyer-update workflow');
   const savedSellerCard = page.locator(`[data-inquiry-id="${sellerInquiryId}"]`);
   assert.equal(await savedSellerCard.locator('[name="follow_up_at"]').inputValue(), '2027-01-05', 'seller follow-up date is persisted');
+  await buyerPage.locator('.account-secondary summary').click();
   await buyerPage.locator('#mySentInquiries').click();
   await buyerPage.waitForFunction(() => document.querySelector('#accountResults')?.textContent.includes('המוכר עדכן שנוצר קשר'), null, { timeout: 10000 });
   assert.match(await buyerPage.locator('#accountResults').textContent(), /המוכר עדכן שנוצר קשר/, 'buyer sees the seller contact status');
