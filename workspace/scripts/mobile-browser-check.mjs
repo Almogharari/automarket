@@ -252,6 +252,38 @@ try {
   assert.ok(sellerInbox.notifications.items.some(item => item.type === 'inquiry' && item.listing_id === pendingListing.id),
     'seller receives an inquiry notification for the contacted listing');
 
+  // Seller follow-up controls: private note, buyer-visible update, priority, reminder, status and activity.
+  await page.locator('#myInquiries').click();
+  const sellerInquiryCard = page.locator(`[data-inquiry-id="${buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id}"]`);
+  await sellerInquiryCard.waitFor({ state: 'visible', timeout: 10000 });
+  await sellerInquiryCard.locator('[name="status"]').selectOption('contacted');
+  await sellerInquiryCard.locator('[name="priority"]').selectOption('high');
+  await sellerInquiryCard.locator('[name="follow_up_at"]').fill('2027-01-05');
+  await sellerInquiryCard.locator('[name="note"]').fill('הערה פרטית לצוות המוכר — אין להציג לקונה.');
+  await sellerInquiryCard.locator('[name="buyer_update"]').fill('שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.');
+  await sellerInquiryCard.locator('[data-inquiry-form] button[type="submit"]').click();
+  await page.waitForFunction(id => document.querySelector(`[data-inquiry-id="${CSS.escape(id)}"] .simple-inquiry-manage`)?.querySelector('[name="status"]')?.value === 'contacted', sellerInquiryCard.getAttribute('data-inquiry-id'), { timeout: 10000 });
+  const savedSellerCard = page.locator(`[data-inquiry-id="${sellerInquiryCard.getAttribute('data-inquiry-id')}"]`);
+  assert.equal(await savedSellerCard.locator('[name="priority"]').inputValue(), 'high', 'seller priority is persisted');
+  assert.equal(await savedSellerCard.locator('[name="follow_up_at"]').inputValue(), '2027-01-05', 'seller follow-up date is persisted');
+  await savedSellerCard.locator('[data-inquiry-activity]').click();
+  await savedSellerCard.locator('.simple-inquiry-activity').waitFor({ state: 'visible' });
+  assert.match(await savedSellerCard.locator('.simple-inquiry-activity').textContent(), /הערה פרטית לצוות המוכר/,
+    'seller activity history includes private notes');
+  await savedSellerCard.locator('[data-inquiry-log="call"]').click();
+  await buyerPage.locator('#mySentInquiries').click();
+  await buyerPage.waitForFunction(id => document.querySelector('#accountResults')?.textContent.includes('שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.'), pendingListing.id, { timeout: 10000 });
+  const buyerVisibleText = await buyerPage.locator('#accountResults').textContent();
+  assert.match(buyerVisibleText, /המוכר עדכן שנוצר קשר/, 'buyer sees the seller contact status');
+  assert.match(buyerVisibleText, /שלום, קיבלנו את פנייתך ונחזור אליך בהקדם/, 'buyer sees the seller-facing update');
+  assert.doesNotMatch(buyerVisibleText, /הערה פרטית לצוות המוכר/, 'private seller notes never appear in buyer history');
+  const sellerActivity = await page.evaluate(async id => {
+    const response = await fetch('/api/me/inquiries/' + encodeURIComponent(id) + '/activity');
+    return { status: response.status, data: await response.json() };
+  }, sellerInquiryCard.getAttribute('data-inquiry-id'));
+  assert.equal(sellerActivity.status, 200, 'seller can retrieve the inquiry activity timeline');
+  assert.ok(sellerActivity.data.items.some(item => item.action === 'contact_call'), 'contact action is recorded in the timeline');
+
   await buyerContext.close();
   await context.close();
 
