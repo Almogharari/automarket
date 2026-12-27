@@ -84,3 +84,77 @@ test('configured admin credential can access protected review queues', async () 
   assert.equal((await fetch(base + '/api/admin/reports', { headers })).status, 200);
   assert.equal((await fetch(base + '/api/admin/pending', { headers })).status, 200);
 });
+
+
+test('admin plan review approves packages atomically, rejects requests without changing seller access, and is one-time', async () => {
+  const basicSeller = randomUUID(), rejectedSeller = randomUUID(), now = new Date().toISOString();
+  const approvedRequest = randomUUID(), rejectedRequest = randomUUID(), invalidRequest = randomUUID();
+  const users = [
+    [basicSeller, 'Approval seller', 'private', ''],
+    [rejectedSeller, 'Rejected seller', 'business', 'basic']
+  ];
+  for (const [id, name, sellerType, plan] of users) {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?,?)')
+      .run(id, name, `${id}@example.test`, '0501234567', 'test-only', now, sellerType, plan);
+  }
+  const addRequest = db.prepare('INSERT INTO seller_plan_requests(id,user_id,requested_plan,status,created_at) VALUES(?,?,? ,\'pending\',?)');
+  addRequest.run(approvedRequest, basicSeller, 'premium', now);
+  addRequest.run(rejectedRequest, rejectedSeller, 'advanced', now);
+  addRequest.run(invalidRequest, basicSeller, 'basic', now);
+  const adminHeaders = { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' };
+  try {
+    const queueResponse = await fetch(base + '/api/admin/plan-requests', { headers: { 'x-admin-token': 'test-admin-token' } });
+    assert.equal(queueResponse.status, 200);
+    const queue = await queueResponse.json();
+    assert.deepEqual(new Set(queue.items.map(item => item.id)), new Set([approvedRequest, rejectedRequest, invalidRequest]));
+
+    const invalidDecision = await fetch(base + `/api/admin/plan-requests/${approvedRequest}`, {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'upgrade' })
+    });
+    assert.equal(invalidDecision.status, 400);
+    assert.equal(db.prepare('SELECT status FROM seller_plan_requests WHERE id=?').get(approvedRequest).status, 'pending');
+
+    const approved = await fetch(base + `/api/admin/plan-requests/${approvedRequest}`, {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'approve' })
+    });
+    assert.equal(approved.status, 200);
+    const approvedData = await approved.json();
+    assert.equal(approvedData.status, 'approved');
+    assert.equal(approvedData.usage.plan, 'premium');
+    assert.equal(approvedData.usage.limit, 50);
+    assert.equal(approvedData.usage.seat_limit, 10);
+    assert.deepEqual(db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(basicSeller),
+      { seller_type: 'business', business_plan: 'premium' });
+    assert.equal(db.prepare('SELECT status,reviewed_at FROM seller_plan_requests WHERE id=?').get(approvedRequest).status, 'approved');
+    assert.ok(db.prepare('SELECT reviewed_at FROM seller_plan_requests WHERE id=?').get(approvedRequest).reviewed_at);
+
+    const duplicateReview = await fetch(base + `/api/admin/plan-requests/${approvedRequest}`, {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'reject' })
+    });
+    assert.equal(duplicateReview.status, 404, 'a reviewed request cannot be reviewed a second time');
+    assert.equal(db.prepare('SELECT status FROM seller_plan_requests WHERE id=?').get(approvedRequest).status, 'approved');
+
+    const rejected = await fetch(base + `/api/admin/plan-requests/${rejectedRequest}`, {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'reject', note: 'נדרשים פרטים נוספים' })
+    });
+    assert.equal(rejected.status, 200);
+    assert.equal((await rejected.json()).status, 'rejected');
+    assert.deepEqual(db.prepare('SELECT seller_type,business_plan FROM users WHERE id=?').get(rejectedSeller),
+      { seller_type: 'business', business_plan: 'basic' }, 'rejection preserves the existing package');
+    const rejectedRow = db.prepare('SELECT status,admin_note,reviewed_at FROM seller_plan_requests WHERE id=?').get(rejectedRequest);
+    assert.equal(rejectedRow.status, 'rejected');
+    assert.equal(rejectedRow.admin_note, 'נדרשים פרטים נוספים');
+    assert.ok(rejectedRow.reviewed_at);
+
+    const missing = await fetch(base + '/api/admin/plan-requests/not-a-real-request', {
+      method: 'POST', headers: adminHeaders, body: JSON.stringify({ decision: 'approve' })
+    });
+    assert.equal(missing.status, 404);
+    const afterReviewQueue = await (await fetch(base + '/api/admin/plan-requests', { headers: { 'x-admin-token': 'test-admin-token' } })).json();
+    assert.equal(afterReviewQueue.items.some(item => item.id === approvedRequest || item.id === rejectedRequest), false);
+  } finally {
+    db.prepare('DELETE FROM seller_plan_requests WHERE id IN (?,?,?)').run(approvedRequest, rejectedRequest, invalidRequest);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(basicSeller, rejectedSeller);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(basicSeller, rejectedSeller);
+  }
+});
