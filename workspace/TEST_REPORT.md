@@ -1,3 +1,9 @@
+## 2026-12-27 — v4.9.72 seller review notifications — validation pending
+- Added seller notification on successful listing approval/publication.
+- Added actionable links in the notification center for correction, rejection, and approval states. Actions mark the notification read and navigate to the correct seller workflow.
+- Added regression assertions for persisted approval notification and action routing.
+- GitHub Actions validation and permanent backup have not yet completed. Do not treat this batch as verified until all required workflows and release assets are inspected.
+
 ## 2026-12-27 — v4.9.71 verified seller publishing status guidance
 - GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.

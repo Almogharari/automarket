@@ -1,3 +1,10 @@
+## Latest development batch — v4.9.72 — validation pending
+- Seller review notifications now provide direct actions: edit/resubmit a listing needing corrections, create a new corrected listing after rejection, or jump to the listing after approval.
+- Sellers receive an in-app notification when an admin approves and publishes a listing.
+- Notification actions mark the notice as read and update the unread counter.
+- Preview: `AutoMarket_v4_9_72_preview.html`.
+- Validation and backup pending GitHub Actions.
+
 # AutoMarket v4.9.71
 
 Hebrew-first RTL vehicle classifieds marketplace for Israel. Canonical editable source: this `workspace/` directory on GitHub `main`.

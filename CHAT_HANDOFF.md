@@ -1,3 +1,9 @@
+## Current development batch — v4.9.72 — 2026-12-27
+- Added seller notification on listing approval/publication.
+- Review notifications now link to the correct next action: edit/resubmit for corrections, create a corrected new listing after rejection, or view the published listing.
+- Actions mark the notification read and refresh unread count.
+- Regression coverage added. Validation/backup pending GitHub Actions; v4.9.71 / backup #376 is still the last verified baseline until the new workflows pass.
+
 ## Verified baseline — 2026-12-27 — v4.9.71
 - Repository: https://github.com/Almogharari/automarket
 - Branch: main; canonical source: workspace/

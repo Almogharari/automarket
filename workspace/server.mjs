@@ -244,7 +244,7 @@ const server=http.createServer(async(req,res)=>{try{
  if(process.env.NODE_ENV==='production'&&secureRequest)res.setHeader('strict-transport-security','max-age=31536000');
  const url=new URL(req.url,'http://localhost'),me=userFor(req);
  if(['POST','PUT','PATCH','DELETE'].includes(req.method)&&!sameOrigin(req))return json(res,403,{error:'origin_rejected'});
- if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.71',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
+ if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{ok:true,version:'4.9.72',storage:'sqlite',accounts:true,notifications:true,price_history:true,seller_disclosures:true,vehicle_registry_connector:true});
  if(req.method==='GET'&&url.pathname==='/api/me/team'){
   if(!me)return json(res,401,{error:'login_required'});const membership=teamOwnerForUser(me.id),ownerId=membership?.owner_id||me.id,role=membership?.role||'owner';if(role==='owner'&&sellerPlanFor(me.id).type!=='business')return json(res,403,{error:'business_plan_required'});
   const members=role==='sales'
@@ -817,6 +817,7 @@ const server=http.createServer(async(req,res)=>{try{
    const changed=db.prepare("UPDATE listings SET status='published' WHERE id=? AND status='pending_review'").run(listing.id);if(changed.changes!==1)throw new Error('listing_review_conflict');
    db.prepare('INSERT INTO listing_review_history(id,listing_id,actor,decision,reason,created_at) VALUES(?,?,?,?,?,?)').run(randomUUID(),listing.id,'admin','publish','המודעה אושרה לפרסום',now);
    db.prepare('INSERT INTO listing_price_history(id,listing_id,old_price,new_price,recorded_at) VALUES(?,?,?,?,?)').run(randomUUID(),listing.id,previous?.new_price??null,listing.price,now);
+   if(listing.seller_id&&notificationEnabled(listing.seller_id,'listing_review'))db.prepare("INSERT INTO notifications(id,user_id,listing_id,type,title,message,created_at) VALUES(?,?,?,'listing_review',?,?,?)").run(randomUUID(),listing.seller_id,listing.id,'המודעה אושרה ופורסמה',`המודעה ${listing.make} ${listing.model} ${listing.year} אושרה ומוצגת כעת לקונים.`,now);
    let notified=0;if(previous&&listing.price<previous.new_price)notified+=notifyFavoritePriceChange(listing,previous.new_price,listing.price,now);
    // Notify each buyer once when a newly published listing matches at least one saved search.
    const newListing=previous===undefined;let searchNotified=0;

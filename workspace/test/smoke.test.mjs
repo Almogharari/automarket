@@ -1517,6 +1517,7 @@ test('v4.9.6 admin review decisions persist status, audit and publication record
     assert.equal(published.status,200);assert.equal((await published.json()).status,'published');
     assert.equal(db.prepare('SELECT status FROM listings WHERE id=?').get(publishId).status,'published');
     assert.equal(db.prepare("SELECT decision FROM listing_review_history WHERE listing_id=? ORDER BY created_at DESC LIMIT 1").get(publishId).decision,'publish');
+    const approvalNotice=db.prepare("SELECT type,title,message,listing_id FROM notifications WHERE user_id=? AND listing_id=? ORDER BY created_at DESC LIMIT 1").get(userId,publishId);assert.equal(approvalNotice.type,'listing_review');assert.equal(approvalNotice.title,'המודעה אושרה ופורסמה');assert.match(approvalNotice.message,/מוצגת כעת לקונים/);assert.equal(approvalNotice.listing_id,publishId);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_price_history WHERE listing_id=?').get(publishId).n,1);
     for(const id of [requestId,rejectId,publishId])db.prepare('DELETE FROM listings WHERE id=?').run(id);
   } finally {
@@ -1838,4 +1839,15 @@ test('v4.9.71 favorite creation rejects malformed listing IDs before lookup and 
     db.prepare('DELETE FROM sessions WHERE user_id=?').run(buyerId);
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyerId,sellerId);
   }
+});
+
+
+test('v4.9.72 seller review notifications provide status-aware actions and mark them read before navigation', async () => {
+  const page=await (await fetch(base+'/')).text();
+  for(const marker of ['function notificationActionHtml(x)','data-notification-type="${esc(x.type)}"','openSellerNotificationTarget','עדכון המודעה','יצירת מודעה חדשה','צפייה במודעה','refreshNotificationCount()'])assert.ok(page.includes(marker),`missing actionable seller notification behavior: ${marker}`);
+  assert.ok(page.includes("x.listing_status==='needs_changes'?'edit'"));
+  assert.ok(page.includes("x.listing_status==='rejected'?'new'"));
+  assert.ok(page.includes("['published','paused','sold','pending_review'].includes(x.listing_status)?'view'"));
+  assert.ok(page.includes("encodeURIComponent(notificationId)+'/read'"));
+  assert.ok(page.includes("await document.querySelector('#myListings')?.onclick?.()"));
 });

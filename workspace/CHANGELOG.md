@@ -1,3 +1,10 @@
+## v4.9.72 — seller review notifications become actionable (2026-12-27)
+- Sellers now receive an in-app notification when a listing is approved and published.
+- Review notifications show a direct next action: edit and resubmit for corrections, create a corrected new listing after rejection, or jump to the listing after approval.
+- Opening an action marks that notification as read, navigates to the seller inventory, and opens the edit form or publication area as appropriate.
+- Added regression coverage for approval notification persistence and status-aware notification actions. Existing notification preferences are respected.
+- No payment, email/SMS provider, paid service, or public deployment added.
+
 ## v4.9.71 — seller publishing status guidance (2026-12-27)
 - Added clear next steps to seller inventory cards for pending review, corrections required, rejected, paused, sold and published listings.
 - Correction-required listings now show a direct edit-and-resubmit action; rejected listings explain that a new corrected listing is needed; pending listings explicitly say no action is required while review is underway.

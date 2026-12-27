@@ -1,3 +1,8 @@
+## Current development batch — v4.9.72 — 2026-12-27
+- Seller receives an in-app notice when a listing is approved and published.
+- Review notifications provide direct actions for corrections, rejection, and approval; actions mark as read and route into the seller workflow.
+- Regression coverage added. Validation and backup pending GitHub Actions; last verified baseline remains v4.9.71 / backup #376.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.71
 - Latest validated source commit: `30980f7f5e2f801ce5399c1e870ef1149d46d558`.
 - GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.

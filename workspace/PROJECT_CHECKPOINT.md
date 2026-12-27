@@ -1,3 +1,10 @@
+## Current development batch — v4.9.72 — 2026-12-27
+- Added seller in-app notification after listing approval and publication.
+- Notification center now routes review notices to the right next step: edit/resubmit, create a corrected new listing, or view the published listing.
+- Clicking an action marks the notice as read and refreshes the unread badge.
+- Regression tests cover notification persistence and UI action routing.
+- Validation and backup pending GitHub Actions; v4.9.71 / backup #376 remains the last verified baseline until all workflows for this batch pass.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.71
 - Latest validated source commit: `30980f7f5e2f801ce5399c1e870ef1149d46d558`.
 - GitHub Actions backup #376: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
