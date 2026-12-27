@@ -1,3 +1,7 @@
+## 2026-12-27 — Seller team access boundaries (v4.9.72)
+- Added regression coverage for roster visibility, invitation privacy, cross-tenant invite/member operations and membership removal permissions.
+- Validation: 261 tests passed; Mobile WebKit #160 passed; permanent backup #405 published.
+
 ## 2026-12-27 — Privacy regression coverage (v4.9.72)
 - Added buyer sent-inquiry ownership, seller cross-tenant mutation denial, and notification account-isolation integration tests.
 - Validation: 260 tests passed; Mobile WebKit #159 passed; permanent backup #404 published.
