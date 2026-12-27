@@ -150,3 +150,77 @@ test('every seller package enforces its active listing quota atomically and rele
     }
   }
 });
+
+
+test('accepted members consume reserved seats and removing a member releases the seat', async () => {
+  const owner = randomUUID(), member = randomUUID();
+  const ownerSession = randomBytes(32).toString('base64url');
+  const memberSession = randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  const created = [owner, member];
+  try {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+      .run(owner, 'Seat Lifecycle Owner', `lifecycle-owner-${owner}@example.test`, '0501234567', 'test-only', now, 'business', 'basic');
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+      .run(member, 'Seat Lifecycle Member', `lifecycle-member-${member}@example.test`, '0501234567', 'test-only', now, 'private', '');
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(ownerSession), owner, new Date(Date.now() + 86400000).toISOString(), now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(memberSession), member, new Date(Date.now() + 86400000).toISOString(), now);
+    const ownerHeaders = { cookie: `am_session=${ownerSession}`, 'content-type': 'application/json' };
+    const memberHeaders = { cookie: `am_session=${memberSession}`, 'content-type': 'application/json' };
+
+    const invited = await fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({ email: `lifecycle-member-${member}@example.test`, role: 'sales' })
+    });
+    assert.equal(invited.status, 201);
+    const invite = await invited.json();
+    assert.equal(invite.seats.used, 2);
+    assert.equal(invite.seats.pending_invites, 1);
+
+    const blocked = await fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({ email: `second-member-${owner}@example.test`, role: 'sales' })
+    });
+    assert.equal(blocked.status, 409);
+    assert.equal((await blocked.json()).error, 'team_seat_limit_reached');
+
+    const accepted = await fetch(base + '/api/me/team/accept', {
+      method: 'POST', headers: memberHeaders,
+      body: JSON.stringify({ token: invite.invite_token })
+    });
+    assert.equal(accepted.status, 200);
+    const team = await fetch(base + '/api/me/team', { headers: ownerHeaders });
+    assert.equal(team.status, 200);
+    const teamState = await team.json();
+    assert.equal(teamState.seats.used, 2);
+    assert.equal(teamState.seats.member_count, 2);
+    assert.equal(teamState.seats.pending_invites, 0);
+
+    const revokeAccepted = await fetch(base + `/api/me/team/invites/${invite.id}`, {
+      method: 'DELETE', headers: ownerHeaders
+    });
+    assert.equal(revokeAccepted.status, 200);
+    assert.equal((await revokeAccepted.json()).revoked, 0, 'accepted invitation cannot be revoked as pending');
+
+    const removed = await fetch(base + `/api/me/team/members/${member}`, {
+      method: 'DELETE', headers: ownerHeaders
+    });
+    assert.equal(removed.status, 200);
+    const afterRemoval = await (await fetch(base + '/api/me/team', { headers: ownerHeaders })).json();
+    assert.equal(afterRemoval.seats.used, 1);
+    assert.equal(afterRemoval.seats.remaining, 1);
+
+    const replacement = await fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({ email: `replacement-${owner}@example.test`, role: 'sales' })
+    });
+    assert.equal(replacement.status, 201, 'removing an active member releases a seat for a replacement invitation');
+  } finally {
+    db.prepare('DELETE FROM seller_team_invites WHERE owner_id=?').run(owner);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? OR user_id=?').run(owner, member);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(owner, member);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(owner, member);
+  }
+});
