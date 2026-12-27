@@ -261,8 +261,20 @@ try {
   await sellerInquiryCard.locator('[name="follow_up_at"]').fill('2027-01-05');
   await sellerInquiryCard.locator('[name="note"]').fill('הערה פרטית לצוות המוכר — אין להציג לקונה.');
   await sellerInquiryCard.locator('[name="buyer_update"]').fill('שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.');
+  const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;
+  const saveResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/inquiries/' + sellerInquiryId) && response.request().method() === 'PATCH');
   await sellerInquiryCard.locator('[data-inquiry-form] button[type="submit"]').click();
-  await page.waitForFunction(id => document.querySelector(`[data-inquiry-id="${CSS.escape(id)}"] .simple-inquiry-manage`)?.querySelector('[name="status"]')?.value === 'contacted', sellerInquiryCard.getAttribute('data-inquiry-id'), { timeout: 10000 });
+  const saveResponse = await saveResponsePromise;
+  assert.equal(saveResponse.status(), 200, 'seller can save inquiry status, priority, reminder, private note and buyer update');
+  const persistedBuyerHistory = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/sent-inquiries');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(persistedBuyerHistory.status, 200);
+  const updatedBuyerInquiry = persistedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id);
+  assert.equal(updatedBuyerInquiry.seller_status, 'contacted', 'seller status is persisted for buyer follow-up');
+  assert.equal(updatedBuyerInquiry.buyer_update, 'שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.', 'buyer-visible update is persisted');
+  await page.waitForTimeout(150);
   const savedSellerCard = page.locator(`[data-inquiry-id="${sellerInquiryCard.getAttribute('data-inquiry-id')}"]`);
   assert.equal(await savedSellerCard.locator('[name="priority"]').inputValue(), 'high', 'seller priority is persisted');
   assert.equal(await savedSellerCard.locator('[name="follow_up_at"]').inputValue(), '2027-01-05', 'seller follow-up date is persisted');
