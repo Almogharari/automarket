@@ -172,7 +172,7 @@ try {
       await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'temporary upload failure' }) });
       return;
     }
-    await route.continue();
+    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'webkit-photo-retry', status: 'pending_review' }) });
   });
   await page.locator('.wizard-submit').click();
   await page.locator('#confirmListingSubmission').waitFor({ state: 'visible', timeout: 10000 });
