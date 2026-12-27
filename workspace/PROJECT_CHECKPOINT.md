@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin report lifecycle
+- Latest verified code commit: `84aef8a546d60cb306a53c800accb7f08e6398d7`; application version remains v4.9.72.
+- Admin report workflow coverage now verifies the real server lifecycle for both outcomes: resolve and dismiss; invalid decisions are rejected without changing state; already closed reports cannot be processed twice; closed reports disappear from the pending queue.
+- Admin UI now reports a clear success/failure toast after resolving or dismissing a report, safely encodes report IDs, and refreshes the queue after successful action.
+- GitHub Actions backup #423: **266 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #177: **PASS** — admin panel invalid-key feedback, listing moderation via UI, reports/package queue loading, existing buyer/seller journeys, Hebrew RTL, iPhone 13 emulation, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-423-84aef8a](https://github.com/Almogharari/automarket/releases/tag/backup-423-84aef8a); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,948,993 bytes), SHA-256 `e7490180a76fdbc91ac960fecba28616b1b3a41fbc9cbd13255509a2a8750a4b`.
+- Next: add browser-level end-to-end report creation/resolution and plan-request approval/rejection using actual seller/buyer sessions, then consolidated prelaunch acceptance. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin moderation browser acceptance
 - Latest verified code commit: `f62c69727b6a4eb469259aa0dbe83bead84d541e`; application version remains v4.9.72.
 - Extended the WebKit browser journey to use the real admin panel: invalid admin key shows the authorization error; valid admin key loads the pending queue; admin approves the pending Toyota Corolla listing through the UI; the listing disappears from the pending queue and is available publicly; reports and business-package queues load their empty states.

@@ -1,3 +1,9 @@
+## 2026-12-27 — admin report lifecycle
+- Added integration coverage for report resolution and dismissal, invalid decisions, duplicate review prevention and removal from the pending queue.
+- Improved admin report action feedback; successful actions show a confirmation and refresh the queue, while failures show an error.
+- Validation: 266 passed, 0 failed, 0 skipped; Mobile WebKit #177 passed; backup #423 and clean restore verified.
+- Permanent release: [backup-423-84aef8a](https://github.com/Almogharari/automarket/releases/tag/backup-423-84aef8a). ZIP SHA-256: `e7490180a76fdbc91ac960fecba28616b1b3a41fbc9cbd13255509a2a8750a4b`.
+
 ## 2026-12-27 — admin moderation browser acceptance
 - Extended the real WebKit browser journey to open the admin panel, verify invalid-key feedback, load pending listings, approve a seller listing through the UI and verify queue refresh/public availability; also load reports and business-plan request queues.
 - GitHub Actions backup #419: **265 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.

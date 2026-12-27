@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin report lifecycle
+- Latest verified code commit: `84aef8a546d60cb306a53c800accb7f08e6398d7`; application version remains v4.9.72.
+- Report administration now has server integration coverage for resolve and dismiss, invalid decisions, duplicate review rejection, and removal from the open queue. UI gives success/error feedback and refreshes after a successful action.
+- GitHub Actions backup #423: **266 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #177 passed; iPhone 13 is emulated, not a physical-device test.
+- Permanent backup: [backup-423-84aef8a](https://github.com/Almogharari/automarket/releases/tag/backup-423-84aef8a); ZIP SHA-256 `e7490180a76fdbc91ac960fecba28616b1b3a41fbc9cbd13255509a2a8750a4b`.
+- Next: browser-level report and plan-request review journeys, then consolidated prelaunch acceptance. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin moderation browser acceptance
 - Latest verified code commit: `f62c69727b6a4eb469259aa0dbe83bead84d541e`; application version remains v4.9.72.
 - The WebKit browser journey now exercises the real admin panel: invalid key feedback, pending listing queue, UI approval and queue refresh, reports queue and business-plan request queue.

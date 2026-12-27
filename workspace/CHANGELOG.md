@@ -1,3 +1,9 @@
+## v4.9.72 — admin report lifecycle (2026-12-27)
+- Added tests for resolving/dismissing reports, invalid decisions, duplicate review protection and pending queue removal.
+- Admin report actions now show success/error feedback and refresh the queue after success.
+- Validation: 266 tests passed, 0 failed, 0 skipped; Mobile WebKit #177 passed; backup #423 and clean restore verified.
+- Permanent backup: [backup-423-84aef8a](https://github.com/Almogharari/automarket/releases/tag/backup-423-84aef8a).
+
 ## v4.9.72 — admin moderation browser acceptance (2026-12-27)
 - WebKit now exercises the real admin panel: invalid-key feedback, pending listing approval, pending queue refresh, reports queue and business-plan queue.
 - Validation: 265 tests passed, 0 failed, 0 skipped; Mobile WebKit #173 passed; backup #419 and clean restore verified.
