@@ -73,8 +73,8 @@ test('all administrative read and mutation routes reject missing and invalid adm
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_review_history WHERE listing_id=?').get(listingId).n, 0);
   } finally {
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
-    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(sellerId, reporterId);
-    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(sellerId, reporterId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(sellerId, reporterId, secondReporterId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(sellerId, reporterId, secondReporterId);
   }
 });
 
@@ -162,9 +162,9 @@ test('admin plan review approves packages atomically, rejects requests without c
 });
 
 test('admin report resolution and dismissal close only open reports and remove them from the queue', async () => {
-  const sellerId = randomUUID(), reporterId = randomUUID(), listingId = randomUUID();
+  const sellerId = randomUUID(), reporterId = randomUUID(), secondReporterId = randomUUID(), listingId = randomUUID();
   const resolvedId = randomUUID(), dismissedId = randomUUID(), now = new Date().toISOString();
-  for (const [id, name] of [[sellerId, 'Report target seller'], [reporterId, 'Report reporter']]) {
+  for (const [id, name] of [[sellerId, 'Report target seller'], [reporterId, 'Report reporter'], [secondReporterId, 'Second report reporter']]) {
     db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
       .run(id, name, `${id}@example.test`, '0501234567', 'test-only', now);
   }
@@ -172,7 +172,7 @@ test('admin report resolution and dismissal close only open reports and remove t
     .run(listingId, 'Mazda', '3', 2021, 85000, 30000, 1, 'חיפה', 'מודעת בדיקה לדיווח', '0501234567', now, sellerId);
   const addReport = db.prepare("INSERT INTO listing_reports(id,listing_id,user_id,reason,message,status,created_at) VALUES(?,?,?,?,?,'open',?)");
   addReport.run(resolvedId, listingId, reporterId, 'פרטים שגויים', 'בדיקת טיפול בדיווח', now);
-  addReport.run(dismissedId, listingId, reporterId, 'מחיר מטעה', 'בדיקת דחיית דיווח', now);
+  addReport.run(dismissedId, listingId, secondReporterId, 'מחיר מטעה', 'בדיקת דחיית דיווח', now);
   const headers = { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' };
   try {
     const queueResponse = await fetch(base + '/api/admin/reports', { headers });
