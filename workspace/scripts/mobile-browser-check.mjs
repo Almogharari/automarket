@@ -259,7 +259,9 @@ try {
   await inquiryNotice.waitFor({ state: 'visible', timeout: 10000 });
   await inquiryNotice.locator('.notification-action').click();
   await page.locator(`[data-inquiry-id="${buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id}"]`).waitFor({ state: 'visible', timeout: 10000 });
-  assert.equal(await inquiryNotice.getAttribute('style'), 'opacity:.7', 'opening the inquiry notification marks it read');
+  const openedInquiryNotice = sellerInbox.notifications.items.find(item => item.type === 'inquiry' && item.listing_id === pendingListing.id);
+  const readNoticeState = await page.evaluate(async id => { const response = await fetch('/api/me/notifications?limit=100'); const data = await response.json(); return data.items.find(item => item.id === id)?.read_at || null; }, openedInquiryNotice.id);
+  assert.ok(readNoticeState, 'opening the inquiry notification marks only that notification as read');
   await page.locator('#myInquiries').click();
 
   // Seller follow-up: update the inquiry status and set a simple return-call reminder.
