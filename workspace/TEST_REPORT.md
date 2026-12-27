@@ -1,3 +1,10 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller browser publication journey
+- Latest verified source commit: `0a10ed226e20cc8b2cb237b87969ef484acde11c`.
+- GitHub Actions backup #388: **259 tests passed, 0 failed, 0 skipped**; continuity check passed with 18 handoff artifacts; production container health and persistent storage passed; ZIP integrity, SHA-256 verification and clean restore passed. All backup workflow steps succeeded on retry after a transient GitHub API timeout.
+- Mobile WebKit #143: **PASS** — browser-level seller journey exercises registration, required-field blocking, all three publishing steps, live listing preview, preselected photo, quality-review confirmation, submission to pending review, simulated photo-upload failure and successful retry. Existing mobile/desktop and accessibility checks also passed. iPhone 13 is emulated, not a physical-device test.
+- Permanent backup: [backup-388-0a10ed2](https://github.com/Almogharari/automarket/releases/tag/backup-388-0a10ed2); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,910,564 bytes) and SHA-256 sidecar.
+- Application version remains v4.9.72. No paid services or public deployment.
+
 ## 2026-12-27 — v4.9.72 seller publishing browser journey — VERIFIED
 - GitHub Actions backup #388: **259 tests passed, 0 failed**; doctor, UI/source, continuity, production container and clean restore checks passed.
 - Mobile WebKit #143: PASS — full seller UI journey covers account registration, required-field wizard validation, three-step progression, photo selection/preview, live preview, quality confirmation, listing submission and simulated transient photo-upload failure followed by successful retry.
