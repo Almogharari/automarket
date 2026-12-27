@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller package downgrade acceptance
+- Latest verified code commit: `a64fc7af81ab58f5845417a2cecae6cea897a1bb`; application version remains v4.9.72.
+- Added a package-downgrade regression covering a seller with 16 already-published listings and an over-capacity team: existing listings remain in seller inventory and public search; new listings are blocked at the Basic 15-listing limit; existing members and pending invitations are preserved; an invitation that exceeds the reduced seat limit cannot be accepted until capacity is restored; new invitations are blocked.
+- Existing lifecycle behavior is intentionally preserved: pending invitations continue reserving seats after downgrade and can be revoked by the owner to restore capacity. No existing listing, team member or invitation is silently deleted.
+- GitHub Actions backup #417: **265 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #171: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-417-a64fc7a](https://github.com/Almogharari/automarket/releases/tag/backup-417-a64fc7a); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,944,551 bytes), SHA-256 `64527b60c9ec51d430189edcc0cad16db3abeea3a01056c1b081ac40c4617d63`.
+- Next: finish admin moderation panel browser/usability acceptance, then run the consolidated prelaunch checklist. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin package-review lifecycle
 - Latest verified code commit: `a93ea37863e7a81aaa56705918cf0d7bbac6c203`; application version remains v4.9.72.
 - Added admin HTTP integration coverage for package-request review: only pending requests appear in the queue; invalid decisions are rejected; approval atomically updates seller type/package and returns the correct quota (Premium: 50 listings / 10 seats); rejection preserves the existing package and stores the admin note; reviewed requests cannot be processed twice; unknown requests return 404.

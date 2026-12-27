@@ -1,3 +1,9 @@
+## v4.9.72 — package downgrade acceptance verified (2026-12-27)
+- Added regression coverage for package downgrades with existing listings, active team members and pending invitations.
+- Existing published listings remain searchable; over-quota sellers cannot publish more listings. Existing team members/invitations are preserved; new invitations are blocked until seat usage returns within quota.
+- Mobile WebKit #171 passed; backup #417 verified 265 tests, production container health, persistent storage and clean restore.
+- Permanent backup: [backup-417-a64fc7a](https://github.com/Almogharari/automarket/releases/tag/backup-417-a64fc7a).
+
 ## 2026-12-27 — Admin package-request review coverage (v4.9.72)
 - Added admin integration coverage for approval/rejection lifecycle, quota application, request notes, invalid and duplicate decisions, and pending queue filtering.
 - Existing admin credential and team-member promotion protections remain covered.

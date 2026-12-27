@@ -1,3 +1,10 @@
+## 2026-12-27 — seller package downgrade and retained access
+- Added integration coverage proving a downgrade does not delete or hide existing published listings, remove existing team members, or discard pending invitations.
+- Verified that an owner over the reduced listing quota cannot publish additional listings; new team invitations are blocked when existing members/invitations exceed the reduced seat quota; pending invitations remain reserved and cannot be accepted until capacity is restored or the owner revokes an invitation.
+- GitHub Actions backup #417: **265 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #171: PASS — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent release: [backup-417-a64fc7a](https://github.com/Almogharari/automarket/releases/tag/backup-417-a64fc7a). ZIP SHA-256: `64527b60c9ec51d430189edcc0cad16db3abeea3a01056c1b081ac40c4617d63`.
+
 ## 2026-12-27 — Admin seller-package review lifecycle
 - Added integration coverage for admin package-request queue and review: pending-only queue, invalid decision rejection, atomic approval, correct Premium quota (50 listings / 10 seats), rejection preserving current package, admin note persistence, duplicate review denial and unknown request handling.
 - Existing admin authorization coverage continues to verify missing/invalid credentials cannot read or mutate administrative routes; team-member promotion guard remains covered.
