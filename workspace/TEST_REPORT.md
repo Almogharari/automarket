@@ -1,8 +1,8 @@
 ## 2026-12-27 — v4.9.72 seller review notifications — VERIFIED
-- GitHub Actions backup #380: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors.
-- Permanent backup: [backup-380-976b005](https://github.com/Almogharari/automarket/releases/tag/backup-380-976b005); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,895,949 bytes).
-- ZIP SHA-256: `14ae3ad8d2edf6b44ad5a6ab0d1c8d90acc47eb737c81e633f184cd72aa34596`.
+- Permanent backup: [backup-381-b2bb68d](https://github.com/Almogharari/automarket/releases/tag/backup-381-b2bb68d); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,896,693 bytes).
+- ZIP SHA-256: `949e9ca0f969173f05d320b4aedb5ab0492999cba9edd6bf0c41c8a8ddd0f4ab`.
 - Regression tests verify that approval notifications are persisted for the seller and that the notification center routes review actions correctly.
 - All GitHub Actions jobs and steps completed successfully.
 

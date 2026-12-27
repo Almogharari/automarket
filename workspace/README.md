@@ -2,10 +2,10 @@
 - Seller receives an in-app notification when a listing is approved and published.
 - Review notifications route to edit/resubmit for corrections, create a corrected listing after rejection, or view the listing after approval; actions mark the notification as read and refresh the unread count.
 - Notification preferences are respected. No paid services or public deployment added.
-- GitHub Actions backup #380: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (no local `.env`); continuity check passed; production container, persistent storage, ZIP integrity and clean restore passed.
+- GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (no local `.env`); continuity check passed; production container, persistent storage, ZIP integrity and clean restore passed.
 - Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-380-976b005
-- ZIP SHA-256: `14ae3ad8d2edf6b44ad5a6ab0d1c8d90acc47eb737c81e633f184cd72aa34596`.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-381-b2bb68d
+- ZIP SHA-256: `949e9ca0f969173f05d320b4aedb5ab0492999cba9edd6bf0c41c8a8ddd0f4ab`.
 
 # AutoMarket v4.9.71
 

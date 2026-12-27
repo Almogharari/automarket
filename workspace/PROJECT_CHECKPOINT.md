@@ -1,9 +1,9 @@
 ## Verified continuity handoff — 2026-12-27 — v4.9.72
-- Latest validated source commit: `976b0052bfa90d381235d98b0cc256780547d4f6`.
-- GitHub Actions backup #380: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Latest validated source commit: `b2bb68df96134254ae4dc5072e0834cde67107d2`.
+- GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors.
-- Permanent backup: [backup-380-976b005](https://github.com/Almogharari/automarket/releases/tag/backup-380-976b005); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,895,949 bytes).
-- ZIP SHA-256: `14ae3ad8d2edf6b44ad5a6ab0d1c8d90acc47eb737c81e633f184cd72aa34596`.
+- Permanent backup: [backup-381-b2bb68d](https://github.com/Almogharari/automarket/releases/tag/backup-381-b2bb68d); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,896,693 bytes).
+- ZIP SHA-256: `949e9ca0f969173f05d320b4aedb5ab0492999cba9edd6bf0c41c8a8ddd0f4ab`.
 - Seller receives an in-app notification when a listing is approved and published. Review notices route to edit/resubmit for corrections, create a corrected listing after rejection, or view the listing after approval; actions mark the notification read.
 - No paid infrastructure or public deployment.
 
