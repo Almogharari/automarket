@@ -252,50 +252,41 @@ try {
   assert.ok(sellerInbox.notifications.items.some(item => item.type === 'inquiry' && item.listing_id === pendingListing.id),
     'seller receives an inquiry notification for the contacted listing');
 
-  // Seller follow-up controls: private note, buyer-visible update, priority, reminder, status and activity.
+  // Seller follow-up: update the inquiry status and set a simple return-call reminder.
   await page.locator('#myInquiries').click();
-  const sellerInquiryCard = page.locator(`[data-inquiry-id="${buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id}"]`);
+  const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;
+  const sellerInquiryCard = page.locator(`[data-inquiry-id="${sellerInquiryId}"]`);
   await sellerInquiryCard.waitFor({ state: 'visible', timeout: 10000 });
   await sellerInquiryCard.locator('[name="status"]').selectOption('contacted');
-  await sellerInquiryCard.locator('[name="priority"]').selectOption('high');
   await sellerInquiryCard.locator('[name="follow_up_at"]').fill('2027-01-05');
-  await sellerInquiryCard.locator('[name="note"]').fill('הערה פרטית לצוות המוכר — אין להציג לקונה.');
-  await sellerInquiryCard.locator('[name="buyer_update"]').fill('שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.');
-  const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;
   const saveResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/inquiries/' + sellerInquiryId) && response.request().method() === 'PATCH');
   await sellerInquiryCard.locator('[data-inquiry-form] button[type="submit"]').click();
   const saveResponse = await saveResponsePromise;
-  assert.equal(saveResponse.status(), 200, 'seller can save inquiry status, priority, reminder, private note and buyer update');
+  assert.equal(saveResponse.status(), 200, 'seller can update inquiry status and follow-up reminder');
   const persistedBuyerHistory = await buyerPage.evaluate(async () => {
     const response = await fetch('/api/me/sent-inquiries');
     return { status: response.status, data: await response.json() };
   });
   assert.equal(persistedBuyerHistory.status, 200);
-  const updatedBuyerInquiry = persistedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id);
+  let updatedBuyerInquiry = persistedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id);
   assert.equal(updatedBuyerInquiry.seller_status, 'contacted', 'seller status is persisted for buyer follow-up');
-  assert.equal(updatedBuyerInquiry.buyer_update, 'שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.', 'buyer-visible update is persisted');
-  await page.waitForTimeout(150);
-  const savedSellerCard = page.locator(`[data-inquiry-id="${sellerInquiryCard.getAttribute('data-inquiry-id')}"]`);
-  assert.equal(await savedSellerCard.locator('[name="priority"]').inputValue(), 'high', 'seller priority is persisted');
+  assert.equal(updatedBuyerInquiry.buyer_update, '', 'the seller inbox does not add a separate CRM-style buyer-update workflow');
+  const savedSellerCard = page.locator(`[data-inquiry-id="${sellerInquiryId}"]`);
   assert.equal(await savedSellerCard.locator('[name="follow_up_at"]').inputValue(), '2027-01-05', 'seller follow-up date is persisted');
-  await savedSellerCard.locator('[data-inquiry-activity]').click();
-  await savedSellerCard.locator('.simple-inquiry-activity').waitFor({ state: 'visible' });
-  assert.match(await savedSellerCard.locator('.simple-inquiry-activity').textContent(), /הערה פרטית לצוות המוכר/,
-    'seller activity history includes private notes');
-  await savedSellerCard.locator('[data-inquiry-log="call"]').click();
   await buyerPage.locator('#mySentInquiries').click();
-  await buyerPage.waitForFunction(id => document.querySelector('#accountResults')?.textContent.includes('שלום, קיבלנו את פנייתך ונחזור אליך בהקדם.'), pendingListing.id, { timeout: 10000 });
-  const buyerVisibleText = await buyerPage.locator('#accountResults').textContent();
-  assert.match(buyerVisibleText, /המוכר עדכן שנוצר קשר/, 'buyer sees the seller contact status');
-  assert.match(buyerVisibleText, /שלום, קיבלנו את פנייתך ונחזור אליך בהקדם/, 'buyer sees the seller-facing update');
-  assert.doesNotMatch(buyerVisibleText, /הערה פרטית לצוות המוכר/, 'private seller notes never appear in buyer history');
-  const sellerActivity = await page.evaluate(async id => {
-    const response = await fetch('/api/me/inquiries/' + encodeURIComponent(id) + '/activity');
+  await buyerPage.waitForFunction(() => document.querySelector('#accountResults')?.textContent.includes('המוכר עדכן שנוצר קשר'), null, { timeout: 10000 });
+  assert.match(await buyerPage.locator('#accountResults').textContent(), /המוכר עדכן שנוצר קשר/, 'buyer sees the seller contact status');
+  await savedSellerCard.locator('[name="status"]').selectOption('closed');
+  const closeResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/inquiries/' + sellerInquiryId) && response.request().method() === 'PATCH');
+  await savedSellerCard.locator('[data-inquiry-form] button[type="submit"]').click();
+  const closeResponse = await closeResponsePromise;
+  assert.equal(closeResponse.status(), 200, 'seller can close an inquiry');
+  const closedBuyerHistory = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/sent-inquiries');
     return { status: response.status, data: await response.json() };
-  }, sellerInquiryCard.getAttribute('data-inquiry-id'));
-  assert.equal(sellerActivity.status, 200, 'seller can retrieve the inquiry activity timeline');
-  assert.ok(sellerActivity.data.items.some(item => item.action === 'contact_call'), 'contact action is recorded in the timeline');
-
+  });
+  assert.equal(closedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id).seller_status, 'closed',
+    'closed inquiry status is reflected in buyer history');
   await buyerContext.close();
   await context.close();
 
