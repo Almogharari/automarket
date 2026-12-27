@@ -1,3 +1,10 @@
+## v4.9.72 — seller listing and photo publication journey verified (2026-12-27)
+- Added end-to-end integration coverage for the full initial publishing path: create a listing, upload a photo, verify the listing and photo remain private while pending review, approve as admin, verify public search and photo access, and verify seller notification and inventory state.
+- GitHub Actions backup #384: 259 tests passed, 0 failed; Mobile WebKit #139 passed.
+- Permanent backup: [backup-384-a6df253](https://github.com/Almogharari/automarket/releases/tag/backup-384-a6df253).
+- ZIP SHA-256: `782a34f1fc04c3f8b2e38e5251e7ee369b9ab685aab1748d15117fc1fbb3b536`.
+- Application version remains v4.9.72; no paid services or public deployment.
+
 ## v4.9.72 — complete seller correction and rejection recovery (2026-12-27)
 - Added an end-to-end server integration regression test for the full seller review recovery journey: request changes, receive and read the notification, correct and resubmit, receive rejection, prevent editing the rejected listing, and create a distinct replacement listing that enters review.
 - GitHub Actions backup #382 and Mobile WebKit #137 both passed. Permanent ZIP/SHA-256 backup: [backup-382-28400df](https://github.com/Almogharari/automarket/releases/tag/backup-382-28400df).

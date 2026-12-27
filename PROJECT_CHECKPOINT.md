@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller listing + photo publication
+- Latest validated source commit: `a6df253640a9ab210c02b637c319667f1728fb87`.
+- GitHub Actions backup #384: **259 tests passed, 0 failed**; doctor 5 passed, 0 failed, 1 expected warning because CI intentionally has no local `.env`; continuity check passed with 18 handoff artifacts; production container health and persistent storage passed; backup ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #139: PASS — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device acceptance.
+- Permanent backup: [backup-384-a6df253](https://github.com/Almogharari/automarket/releases/tag/backup-384-a6df253); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,905,622 bytes).
+- ZIP SHA-256: `782a34f1fc04c3f8b2e38e5251e7ee369b9ab685aab1748d15117fc1fbb3b536`.
+- New end-to-end coverage: seller creates listing → uploads photo → pending listing/photo remain private → admin approves → listing and photo become public → seller receives publication notification.
+- App version remains v4.9.72. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72
 - Latest validated source commit: `b2bb68df96134254ae4dc5072e0834cde67107d2`.
 - GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.

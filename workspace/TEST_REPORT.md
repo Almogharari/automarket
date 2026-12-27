@@ -1,3 +1,11 @@
+## 2026-12-27 — v4.9.72 seller listing and photo publication — VERIFIED
+- GitHub Actions backup #384: **259 tests passed, 0 failed**; doctor 5 passed, 0 failed, 1 expected warning (no local `.env` in CI); UI/source checks and continuity check passed with 18 handoff artifacts.
+- Production container startup/health and persistent SQLite/uploads passed. ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #139: PASS — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari acceptance test.
+- Permanent backup: [backup-384-a6df253](https://github.com/Almogharari/automarket/releases/tag/backup-384-a6df253); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,905,622 bytes).
+- ZIP SHA-256: `782a34f1fc04c3f8b2e38e5251e7ee369b9ab685aab1748d15117fc1fbb3b536`.
+- Added an end-to-end integration test for seller creation → photo upload → pending privacy → admin approval → public listing/photo access → seller publication notice and inventory image state.
+
 ## 2026-12-27 — v4.9.72 seller correction and rejection recovery — VERIFIED
 - GitHub Actions backup #382: SUCCESS; added seller review journey integration test. The complete validation, production-container smoke test, persistent SQLite/uploads, workspace persistence, ZIP integrity, SHA-256 and clean restore all passed; all workflow jobs and steps completed successfully.
 - Mobile WebKit #137: PASS — mobile and desktop browser checks completed.
