@@ -1,3 +1,10 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 buyer-to-seller contact journey
+- Latest code commit: `6ef83422ea53b46965355972a39533679fa543f7`.
+- GitHub Actions backup #391: **259 tests passed, 0 failed, 0 skipped**; doctor reported 5 passed, 0 failed and 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed with 18 handoff artifacts; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #146: **PASS** — browser journey registers a seller, submits a listing and retries a simulated photo-upload failure; admin approval makes it searchable; a separate buyer registers, searches, opens the listing contact form, sees short-message validation, submits an inquiry, and verifies buyer sent-history, seller inbox and seller notification. Existing accessibility, Hebrew RTL, 320px mobile and desktop checks passed. iPhone 13 is emulated, not a physical-device test.
+- Permanent backup: [backup-391-6ef8342](https://github.com/Almogharari/automarket/releases/tag/backup-391-6ef8342); workspace ZIP `AutoMarket_v4_9_72_workspace.zip` (4,916,059 bytes) and SHA-256 sidecar.
+- App version remains v4.9.72. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller browser publication journey
 - Latest verified source commit: `0a10ed226e20cc8b2cb237b87969ef484acde11c`.
 - GitHub Actions backup #388: **259 tests passed, 0 failed, 0 skipped**; continuity check passed with 18 handoff artifacts; production container health and persistent storage passed; ZIP integrity, SHA-256 verification and clean restore passed. All backup workflow steps succeeded on retry after a transient GitHub API timeout.
@@ -106,6 +113,7 @@
 הרשימה שומרת גם את המשימות שהושלמו ומציגה אותן בקו חוצה. המשימות הפתוחות מופיעות ללא סימון.
 
 ## משימות שהושלמו
+- ~~בדיקת דפדפן מקצה לקצה למסע פנייה מקונה למוכר — פרסום ואישור מודעה, חיפוש קונה, אימות הודעה קצרה, שליחת פנייה, היסטוריית פניות הקונה, תיבת המוכר והתראת המוכר. WebKit #146 עבר.~~
 - ~~שיפור אזור הרכבים השמורים לקונה — הפרדה בין רשימה ריקה באמת לבין חיפוש/סינון ללא תוצאות, עם קיצור דרך לחיפוש או איפוס מסננים; נוסף regression test.~~
 - ~~תיקון שחזור חיפוש קונה לאחר רענון — פרמטרי URL נטענים לפני בקשת המודעות הראשונה; בדיקות WebKit מכסות חיפוש, מסננים, קיצור קטגוריה ושחזור לאחר reload.~~
 - ~~הרחבת בדיקות נגישות ב־WebKit — שמות נגישים לקישורים ולכפתורים, alt לכל התמונות, כותרת מסמך ואזור main יחיד; בדיקות מובייל ומחשב עברו.~~
