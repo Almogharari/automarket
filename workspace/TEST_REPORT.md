@@ -1,3 +1,10 @@
+## 2026-12-27 — concurrent duplicate business invitations
+- Rechecked pending invitations inside the serialized SQLite write transaction, closing a race where simultaneous requests for the same email could create duplicate invitations and consume multiple seats.
+- Added an HTTP concurrency regression: exactly one request returns 201, the duplicate returns 409, only one pending invite exists, and one seat is reserved.
+- GitHub Actions #431: **267 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected missing-`.env` warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #185: PASS (iPhone 13 emulation; not physical-device Safari).
+- Permanent backup: [backup-431-db5e3ba](https://github.com/Almogharari/automarket/releases/tag/backup-431-db5e3ba). ZIP SHA-256: `ca543cafa31c497dddd7d21f91919ba67a83915b9829ce83d2922a168bbd87f9`.
+
 ## 2026-12-27 — admin browser lifecycle end-to-end
 - Extended the WebKit browser journey to create a report from an authenticated buyer session, resolve it through the admin UI, assert success feedback and queue refresh, and verify it is absent from the open queue.
 - Extended the same journey to submit a Premium package request from the seller session, approve it through the admin UI, assert success feedback and queue refresh, and verify the seller receives 50 listing slots and 10 user seats.

@@ -1,3 +1,9 @@
+## v4.9.73 — concurrent business invitation race protection (2026-12-27)
+- Duplicate pending invitations are rechecked inside the serialized write transaction; concurrent duplicate requests can no longer create multiple pending invites or reserve extra seats.
+- Added an HTTP concurrency regression confirming one invite is created and one seat is reserved.
+- Validation: 267 tests passed, 0 failed, 0 skipped; Mobile WebKit #185 passed; backup #431 and clean restore verified.
+- Permanent backup: [backup-431-db5e3ba](https://github.com/Almogharari/automarket/releases/tag/backup-431-db5e3ba).
+
 ## v4.9.72 — admin browser lifecycle acceptance (2026-12-27)
 - WebKit now exercises real report creation by a signed-in buyer and resolution through the admin UI, including confirmation feedback and queue refresh.
 - WebKit now exercises a seller Premium package request and admin approval through the UI, verifying the resulting 50-listing / 10-user quota.

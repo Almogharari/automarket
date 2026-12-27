@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.73 concurrent invitation protection
+- Latest verified code commit: `db5e3ba6775a3c1736aada5d0d6f9d319a9605cc`; application version 4.9.73.
+- Fixed a race in business-team invitations: duplicate email checks now run again inside the serialized SQLite write transaction, so two simultaneous requests cannot create duplicate pending invitations or reserve two seats for one address.
+- Added a concurrent HTTP regression test proving exactly one request succeeds, the other returns `invite_already_pending`, one pending invitation is stored, and only one seat is reserved.
+- GitHub Actions backup #431: **267 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #185: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-431-db5e3ba](https://github.com/Almogharari/automarket/releases/tag/backup-431-db5e3ba); ZIP `AutoMarket_v4_9_73_workspace.zip` (5,168,344 bytes), SHA-256 `ca543cafa31c497dddd7d21f91919ba67a83915b9829ce83d2922a168bbd87f9`.
+- Next: continue consolidated prelaunch acceptance, focusing on remaining account/privacy boundaries and buyer/seller journeys. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin browser lifecycle
 - Latest verified code commit: `b8031a29a54ffd672b6b11d7c42feaa0fc78a085`; application version remains v4.9.72.
 - WebKit now creates a real report from an authenticated buyer session, resolves it through the admin UI, verifies the success message and queue refresh, and confirms the report is absent from the open queue.
