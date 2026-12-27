@@ -197,3 +197,76 @@ test('business admin inquiry metrics include the owning business top listings', 
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(owner.id, admin.id);
   }
 });
+
+test('buyer sent inquiries and seller inquiry mutations are isolated by account and tenant', async () => {
+  const sellerA = createUser(randomUUID(), 'Seller A');
+  const sellerB = createUser(randomUUID(), 'Seller B');
+  const buyerA = createUser(randomUUID(), 'Buyer A');
+  const buyerB = createUser(randomUUID(), 'Buyer B');
+  const listingA = randomUUID(), listingB = randomUUID();
+  const inquiryA = randomUUID(), inquiryB = randomUUID();
+  const notificationA = randomUUID(), notificationB = randomUUID();
+  const now = new Date().toISOString();
+  createListing(listingA, sellerA.id);
+  createListing(listingB, sellerB.id);
+  db.prepare('INSERT INTO inquiries(id,listing_id,name,phone,message,created_at,buyer_id) VALUES(?,?,?,?,?,?,?)')
+    .run(inquiryA, listingA, 'Buyer A', '0507654321', 'A inquiry', now, buyerA.id);
+  db.prepare('INSERT INTO inquiries(id,listing_id,name,phone,message,created_at,buyer_id) VALUES(?,?,?,?,?,?,?)')
+    .run(inquiryB, listingB, 'Buyer B', '0507654321', 'B inquiry', now, buyerB.id);
+  db.prepare('INSERT INTO notifications(id,user_id,listing_id,inquiry_id,type,title,message,created_at) VALUES(?,?,?,?,?,?,?,?)')
+    .run(notificationA, buyerA.id, listingA, inquiryA, 'inquiry_update', 'A notice', 'A private notice', now);
+  db.prepare('INSERT INTO notifications(id,user_id,listing_id,inquiry_id,type,title,message,created_at) VALUES(?,?,?,?,?,?,?,?)')
+    .run(notificationB, buyerB.id, listingB, inquiryB, 'inquiry_update', 'B notice', 'B private notice', now);
+  try {
+    let response = await fetch(base + '/api/me/sent-inquiries', { headers: buyerA.headers });
+    assert.equal(response.status, 200);
+    let payload = await response.json();
+    assert.deepEqual(payload.items.map(item => item.id), [inquiryA],
+      'buyer sees only inquiries created by their own account');
+
+    response = await fetch(base + '/api/me/sent-inquiries', { headers: buyerB.headers });
+    assert.equal(response.status, 200);
+    payload = await response.json();
+    assert.deepEqual(payload.items.map(item => item.id), [inquiryB],
+      'a second buyer cannot read the first buyer inquiry');
+
+    response = await fetch(base + '/api/me/sent-inquiries');
+    assert.equal(response.status, 401, 'anonymous buyer history is denied');
+
+    response = await fetch(base + '/api/me/inquiries/' + inquiryB, {
+      method: 'PATCH', headers: sellerA.headers,
+      body: JSON.stringify({ status: 'closed', note: 'unauthorized attempt' })
+    });
+    assert.equal(response.status, 404, 'seller cannot mutate another business inquiry by guessing its ID');
+    const foreignInquiry = db.prepare('SELECT seller_status,seller_note FROM inquiries WHERE id=?').get(inquiryB);
+    assert.equal(foreignInquiry.seller_status, 'new');
+    assert.equal(foreignInquiry.seller_note, '');
+
+    response = await fetch(base + '/api/me/notifications', { headers: buyerA.headers });
+    assert.equal(response.status, 200);
+    payload = await response.json();
+    assert.deepEqual(payload.items.map(item => item.id), [notificationA],
+      'notification feed is scoped to the authenticated buyer');
+
+    response = await fetch(base + '/api/me/notifications/' + notificationB + '/read', {
+      method: 'POST', headers: buyerA.headers
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).updated, 0,
+      'buyer cannot mark another account notification as read');
+    assert.equal(db.prepare('SELECT read_at FROM notifications WHERE id=?').get(notificationB).read_at, null,
+      'foreign notification remains unread');
+
+    response = await fetch(base + '/api/me/notifications/' + notificationA + '/read', {
+      method: 'POST', headers: buyerA.headers
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).updated, 1, 'owner can mark their own notification as read');
+  } finally {
+    db.prepare('DELETE FROM notifications WHERE id IN (?,?)').run(notificationA, notificationB);
+    db.prepare('DELETE FROM inquiries WHERE id IN (?,?)').run(inquiryA, inquiryB);
+    db.prepare('DELETE FROM listings WHERE id IN (?,?)').run(listingA, listingB);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?)').run(sellerA.id, sellerB.id, buyerA.id, buyerB.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(sellerA.id, sellerB.id, buyerA.id, buyerB.id);
+  }
+});
