@@ -73,8 +73,8 @@ test('all administrative read and mutation routes reject missing and invalid adm
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_review_history WHERE listing_id=?').get(listingId).n, 0);
   } finally {
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
-    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(sellerId, reporterId, secondReporterId);
-    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(sellerId, reporterId, secondReporterId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(sellerId, reporterId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(sellerId, reporterId);
   }
 });
 
