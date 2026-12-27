@@ -123,6 +123,71 @@ try {
   await page.waitForTimeout(100);
   const narrow = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
   assert.ok(narrow.scrollWidth <= narrow.width + 1, `320px viewport has no horizontal overflow: ${JSON.stringify(narrow)}`);
+
+  // Full seller publication journey: real browser form, quality confirmation and photo retry.
+  const registerButton = page.locator('#showRegister');
+  await registerButton.click();
+  await page.locator('#authFields input[name="name"]').fill('WebKit Seller');
+  const sellerEmail = `webkit-seller-${Date.now()}@example.test`;
+  await page.locator('#authFields input[name="email"]').fill(sellerEmail);
+  await page.locator('#authFields input[name="phone"]').fill('0501234567');
+  await page.locator('#authFields input[name="password"]').fill('WebKitPass123!');
+  await page.locator('#authForm button[type="submit"]').click();
+  await page.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  assert.match(await page.locator('#authTitle').textContent(), /WebKit Seller/, 'seller registration completes in the browser');
+
+  await page.locator('#publish').scrollIntoViewIfNeeded();
+  await page.locator('#listing').waitFor({ state: 'visible' });
+  await page.locator('.publish-step[data-step="1"] .wizard-next').click();
+  assert.equal(await page.locator('#wizardStepLabel').textContent(), 'שלב 1 מתוך 3 · פרטי הרכב',
+    'required vehicle fields prevent moving past the first wizard step');
+
+  const listing = page.locator('#listing');
+  for (const [name, value] of Object.entries({
+    make: 'Toyota', model: 'Corolla', year: '2022', price: '99000',
+    mileage: '24000', owners: '1', city: 'חיפה', phone: '0501234567'
+  })) await listing.locator(`[name="${name}"]`).fill(value);
+  await page.locator('.publish-step[data-step="1"] .wizard-next').click();
+  assert.equal(await page.locator('#wizardStepLabel').textContent(), 'שלב 2 מתוך 3 · מצב הרכב',
+    'valid vehicle details advance to the condition step');
+  await listing.locator('[name="accident_history"]').selectOption('none');
+  await listing.locator('[name="service_history"]').selectOption('documented');
+  await page.locator('.publish-step[data-step="2"] .wizard-next').click();
+  assert.equal(await page.locator('#wizardStepLabel').textContent(), 'שלב 3 מתוך 3 · תיאור ופרסום',
+    'condition details advance to the final publication step');
+  await listing.locator('[name="description"]').fill('רכב שמור עם תיעוד טיפולים מלא, נסיעה נעימה וללא תקלות ידועות לפי הצהרת המוכר.');
+
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64');
+  await page.locator('#listingPhotos').setInputFiles({ name: 'vehicle.png', mimeType: 'image/png', buffer: png });
+  await page.locator('#listingPhotoPreview img').waitFor({ state: 'attached' });
+  assert.match(await page.locator('#listingPhotoStatus').textContent(), /1 מתוך 6 תמונות נבחרו/,
+    'selected photo is previewed before submission');
+  assert.match(await page.locator('#previewVehicleTitle').textContent(), /Toyota Corolla/,
+    'live listing preview reflects the entered vehicle');
+
+  let firstPhotoAttempt = true;
+  await page.route('**/api/me/listings/*/images', async route => {
+    if (firstPhotoAttempt && route.request().method() === 'POST') {
+      firstPhotoAttempt = false;
+      await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'temporary upload failure' }) });
+      return;
+    }
+    await route.continue();
+  });
+  await page.locator('.wizard-submit').click();
+  await page.locator('#confirmListingSubmission').waitFor({ state: 'visible', timeout: 10000 });
+  assert.match(await page.locator('#qualityNotice').textContent(), /בדוק את פרטי המודעה/,
+    'quality review is shown before a listing is submitted');
+  await page.locator('#confirmListingSubmission').click();
+  await page.locator('#postPublishActions').waitFor({ state: 'visible', timeout: 10000 });
+  await page.getByRole('button', { name: 'ניסיון חוזר לתמונות שנכשלו' }).waitFor({ state: 'visible', timeout: 10000 });
+  assert.match(await page.locator('#notice').textContent(), /המודעה התקבלה וממתינה לבדיקה/,
+    'confirmed listing is submitted and queued for review');
+  await page.getByRole('button', { name: 'ניסיון חוזר לתמונות שנכשלו' }).click();
+  await page.waitForFunction(() => document.querySelector('#postPublishStatus')?.textContent.includes('כל 1 התמונות הועלו בהצלחה'), null, { timeout: 10000 });
+  assert.equal(firstPhotoAttempt, false, 'the simulated first upload failure was exercised and the retry succeeded');
+  await page.unroute('**/api/me/listings/*/images');
+
   await context.close();
 
   const desktop = await browser.newContext({ viewport: { width: 1365, height: 900 } });
