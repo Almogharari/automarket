@@ -1,8 +1,11 @@
-## Development batch — v4.9.71 — 2026-12-27
-- Seller inventory now displays an explicit next step for published, pending review, needs changes, rejected, paused and sold states.
-- `needs_changes` provides a direct edit-and-resubmit action; `rejected` explains that the seller should create a new corrected listing; `pending_review` states that no action is needed while review is in progress.
-- Added responsive styling and regression tests. Backend transitions and package quotas unchanged.
-- Validation/backup for this batch: pending GitHub Actions.
+## Verified continuity handoff — 2026-12-27 — v4.9.71
+- Latest validated source commit: `64983aade73585fa5f3e72d3ce3b9e6d17918520`.
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Permanent backup: [backup-375-64983aa](https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,679,186 bytes), SHA-256 `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Seller inventory shows clear next steps for published, pending-review, needs-changes, rejected, paused and sold states. Correction-required listings have a direct edit/resubmit action; rejected listings direct sellers to create a corrected new listing; pending review explains that no action is required.
+- The backup workflow's production health check now reads the expected version from `package.json`, avoiding future hardcoded-version drift.
+- No paid infrastructure or public deployment.
 
 ## Verified continuity handoff — 2026-12-27 — v4.9.70
 - Latest validated application commit: 59c917868fdf53a9cc906405cf6282d4d35b7aa0.

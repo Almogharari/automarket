@@ -1,3 +1,10 @@
+## 2026-12-27 — v4.9.71 verified seller publishing status guidance
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Permanent backup: [backup-375-64983aa](https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa); ZIP `AutoMarket_v4_9_71_workspace.zip` (4,679,186 bytes), SHA-256 `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- All 4 new seller-publishing guidance regression tests passed as part of the 256-test suite.
+- Source and standalone preview are byte-identical. GitHub Actions backup workflow #375 and WebKit workflow #130 both completed successfully.
+
 ## 2026-12-27 — seller publishing status guidance (v4.9.71)
 - Added seller-facing next-step guidance for published, pending-review, needs-changes, rejected, paused and sold states.
 - Added regression tests for all status branches, direct correction/resubmission, rejected-listing safety, responsive styling and accessible status announcements.

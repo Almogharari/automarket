@@ -2,21 +2,23 @@
 
 Hebrew-first RTL vehicle classifieds marketplace for Israel. Canonical editable source: this `workspace/` directory on GitHub `main`.
 
-## Current development batch — 2026-12-27
+## Latest verified development batch — 2026-12-27
 
-- Seller inventory cards explain the next action for published, pending-review, needs-changes, rejected, paused and sold listings.
-- Direct correction/resubmission and create-new-listing actions are provided where appropriate.
-- Regression validation is pending GitHub Actions; do not treat this batch as verified until all workflows complete.
+- Seller inventory cards explain the next action for published, pending-review, needs-changes, rejected, paused and sold listings. Correction-required listings have a direct edit/resubmit action; rejected listings direct sellers to create a corrected new listing; pending review explains that no action is required.
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
+- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
 
 ## Current verified state
 
-- Source commit: `fd10e58d4c955e469ceedd582369ec7a15ea2232`.
-- GitHub Actions backup #352: SUCCESS; all seven substantive stages passed.
-- Validation: **248 tests passed, 0 failed, 0 skipped**.
-- Mobile WebKit #108: PASS — iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no uncaught JavaScript errors and accessible names for visible buttons, fields and dialogs.
-- Latest permanent backup: [backup-352-fd10e58](https://github.com/Almogharari/automarket/releases/tag/backup-352-fd10e58) (workspace ZIP + SHA-256 sidecar).
-- ZIP SHA-256: `0ecb147e0a6b69ba8292f37a23f35bb1dd3b3187d72999495cfe1eaf952cc04a`.
-- Accessibility fixes: admin token field has an accessible name; seller profile dialog is labelled; WebKit now checks visible control/dialog names.
+- Source commit: `64983aade73585fa5f3e72d3ce3b9e6d17918520`.
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
+- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+
+- Seller publishing status guidance is covered by four new regression tests. The standalone preview is byte-identical to the served UI.
 
 ## No-cost development mode
 

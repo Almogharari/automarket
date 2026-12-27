@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.71
+- Latest validated source commit: `64983aade73585fa5f3e72d3ce3b9e6d17918520`.
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
+- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+- Seller publishing cards provide next steps for every relevant inventory/review state. Four new regression tests passed.
+
 ## Current development batch — 2026-12-27 — v4.9.71
 - Seller inventory status guidance added for published, pending review, needs changes, rejected, paused and sold listings.
 - Correction action links directly to editing; rejected listings direct sellers to create a corrected new listing; pending review explains no action is needed.

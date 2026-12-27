@@ -1,3 +1,17 @@
+## Verified baseline — 2026-12-27 — v4.9.71
+- Repository: https://github.com/Almogharari/automarket
+- Branch: main; canonical source: workspace/
+- Latest validated application commit: `64983aade73585fa5f3e72d3ce3b9e6d17918520`.
+- GitHub Actions backup #375: **256 tests passed, 0 failed, 0 skipped**; doctor 5 passed with one expected missing-local-.env warning; production container health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #130: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-375-64983aa
+- ZIP SHA-256: `02152772238cc8f7847bfaec2bf853d1f3c5f7aaa6110ef356e4a77fbd9dbf50`.
+
+## Latest completed batch
+- Seller inventory now gives status-specific next steps for published, pending review, needs changes, rejected, paused and sold listings.
+- Correction-required listings include a direct edit-and-resubmit action; rejected listings explain how to create a corrected new listing; pending review says to wait without taking action.
+- Backup workflow health validation now derives expected app version from package.json.
+
 ## Current development batch — 2026-12-27 — v4.9.71
 - Seller inventory cards now show clear next steps for published, pending-review, needs-changes, rejected, paused and sold statuses.
 - `needs_changes` includes a direct edit-and-resubmit action; `rejected` points to creating a new corrected listing; pending review explains that the seller should wait.
