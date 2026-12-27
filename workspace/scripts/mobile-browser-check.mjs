@@ -209,12 +209,25 @@ try {
   const pendingListing = sellerListingsResponse.data.items.find(item => item.status === 'pending_review' && item.make === 'Toyota' && item.model === 'Corolla');
   assert.ok(pendingListing?.id, 'newly submitted Toyota Corolla listing is available for moderation');
 
-  const moderation = await fetch(base + '/api/admin/listings/' + encodeURIComponent(pendingListing.id) + '/review', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', origin: base, 'x-admin-token': 'webkit-test-admin-token' },
-    body: JSON.stringify({ decision: 'publish' })
-  });
-  assert.equal(moderation.status, 200, 'admin review publishes the seller listing before buyer contact');
+  // Exercise the real administrator panel in WebKit, not only its backing API.
+  await page.locator('.admin-tools > summary').click();
+  await page.locator('#adminToken').fill('incorrect-admin-token');
+  await page.locator('#loadPending').click();
+  assert.match(await page.locator('#adminResults').textContent(), /אין הרשאה או שמפתח הניהול שגוי/,
+    'admin panel displays a clear authorization error for an invalid key');
+  await page.locator('#adminToken').fill('webkit-test-admin-token');
+  await page.locator('#loadPending').click();
+  const pendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await pendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await pendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+  const publishedByAdminUi = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(publishedByAdminUi.status, 200, 'admin panel approval publishes the pending listing');
+  await page.locator('#loadReports').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'));
+  await page.locator('#loadPlanRequests').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין בקשות חבילה שממתינות לבדיקה.'));
+  assert.deepEqual(errors, [], 'admin queue loading and moderation produce no uncaught browser errors');
 
   const buyerContext = await browser.newContext({ ...devices['iPhone 13'] });
   const buyerPage = await buyerContext.newPage();
