@@ -1,3 +1,9 @@
+## 2026-12-27 — seller team tenant and membership boundary audit
+- Added HTTP integration coverage for sales roster visibility, invitation privacy, cross-tenant invite revocation, cross-tenant member removal, self-removal protection and same-tenant admin member removal.
+- GitHub Actions backup #405: **261 passed, 0 failed, 0 skipped**; doctor, UI/source checks, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #160: PASS — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent release: [backup-405-e2396dc](https://github.com/Almogharari/automarket/releases/tag/backup-405-e2396dc). ZIP SHA-256: `48bdb3413eff4ca54d41da8b656a20f5473e6ee914f99abd12a9282d27a98945`.
+
 ## 2026-12-27 — buyer/seller inquiry and notification privacy
 - Added HTTP regression coverage for buyer sent-inquiry account isolation, anonymous access denial, seller cross-tenant inquiry mutation denial, notification-feed account scoping, and foreign notification mark-read denial.
 - GitHub Actions backup #404: `npm run validate` PASS — **260 passed, 0 failed, 0 skipped**; doctor, UI/source checks, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
