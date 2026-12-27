@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin browser lifecycle
+- Latest verified code commit: `b8031a29a54ffd672b6b11d7c42feaa0fc78a085`; application version v4.9.72.
+- Real buyer report creation and admin resolution, plus seller Premium package request and admin approval, now pass in WebKit through authenticated browser sessions and the actual admin UI.
+- GitHub Actions backup #425: **266 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #179 passed; iPhone 13 is emulated, not a physical-device test.
+- Permanent backup: [backup-425-b8031a2](https://github.com/Almogharari/automarket/releases/tag/backup-425-b8031a2); ZIP SHA-256 `0dd7c6df761ecdd51bfd012c6be7ae0039951c0e8344987a1107d3e4e46b1f58`.
+- Next: consolidated prelaunch acceptance. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin report lifecycle
 - Latest verified code commit: `84aef8a546d60cb306a53c800accb7f08e6398d7`; application version remains v4.9.72.
 - Report administration now has server integration coverage for resolve and dismiss, invalid decisions, duplicate review rejection, and removal from the open queue. UI gives success/error feedback and refreshes after a successful action.

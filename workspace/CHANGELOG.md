@@ -1,3 +1,9 @@
+## v4.9.72 — admin browser lifecycle acceptance (2026-12-27)
+- WebKit now exercises real report creation by a signed-in buyer and resolution through the admin UI, including confirmation feedback and queue refresh.
+- WebKit now exercises a seller Premium package request and admin approval through the UI, verifying the resulting 50-listing / 10-user quota.
+- Validation: 266 tests passed, 0 failed, 0 skipped; Mobile WebKit #179 passed; backup #425 and clean restore verified.
+- Permanent backup: [backup-425-b8031a2](https://github.com/Almogharari/automarket/releases/tag/backup-425-b8031a2).
+
 ## v4.9.72 — admin report lifecycle (2026-12-27)
 - Added tests for resolving/dismissing reports, invalid decisions, duplicate review protection and pending queue removal.
 - Admin report actions now show success/error feedback and refresh the queue after success.

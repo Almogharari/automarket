@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin browser lifecycle
+- Latest verified code commit: `b8031a29a54ffd672b6b11d7c42feaa0fc78a085`; application version remains v4.9.72.
+- WebKit now creates a real report from an authenticated buyer session, resolves it through the admin UI, verifies the success message and queue refresh, and confirms the report is absent from the open queue.
+- WebKit now submits a real Premium package request from the seller session, approves it through the admin UI, verifies the success message and queue refresh, and confirms the seller receives the Premium limits: 50 listings and 10 users.
+- GitHub Actions backup #425: **266 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #179: **PASS** — real buyer report creation/admin resolution and seller Premium request/admin approval, in addition to existing seller/buyer journeys, iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-425-b8031a2](https://github.com/Almogharari/automarket/releases/tag/backup-425-b8031a2); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,951,793 bytes), SHA-256 `0dd7c6df761ecdd51bfd012c6be7ae0039951c0e8344987a1107d3e4e46b1f58`.
+- Next: consolidated prelaunch acceptance across account/privacy boundaries, package changes and remaining buyer/seller journeys. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 admin report lifecycle
 - Latest verified code commit: `84aef8a546d60cb306a53c800accb7f08e6398d7`; application version remains v4.9.72.
 - Admin report workflow coverage now verifies the real server lifecycle for both outcomes: resolve and dismiss; invalid decisions are rejected without changing state; already closed reports cannot be processed twice; closed reports disappear from the pending queue.

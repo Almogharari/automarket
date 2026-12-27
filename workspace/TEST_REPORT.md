@@ -1,3 +1,10 @@
+## 2026-12-27 — admin browser lifecycle end-to-end
+- Extended the WebKit browser journey to create a report from an authenticated buyer session, resolve it through the admin UI, assert success feedback and queue refresh, and verify it is absent from the open queue.
+- Extended the same journey to submit a Premium package request from the seller session, approve it through the admin UI, assert success feedback and queue refresh, and verify the seller receives 50 listing slots and 10 user seats.
+- GitHub Actions backup #425: **266 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #179: PASS. This uses iPhone 13 emulation, not physical iPhone/Safari.
+- Permanent release: [backup-425-b8031a2](https://github.com/Almogharari/automarket/releases/tag/backup-425-b8031a2). ZIP SHA-256: `0dd7c6df761ecdd51bfd012c6be7ae0039951c0e8344987a1107d3e4e46b1f58`.
+
 ## 2026-12-27 — admin report lifecycle
 - Added integration coverage for report resolution and dismissal, invalid decisions, duplicate review prevention and removal from the pending queue.
 - Improved admin report action feedback; successful actions show a confirmation and refresh the queue, while failures show an error.
