@@ -1,3 +1,10 @@
+## 2026-12-27 — Admin seller-package review lifecycle
+- Added integration coverage for admin package-request queue and review: pending-only queue, invalid decision rejection, atomic approval, correct Premium quota (50 listings / 10 seats), rejection preserving current package, admin note persistence, duplicate review denial and unknown request handling.
+- Existing admin authorization coverage continues to verify missing/invalid credentials cannot read or mutate administrative routes; team-member promotion guard remains covered.
+- GitHub Actions backup #415: **264 passed, 0 failed, 0 skipped**. Doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #169: PASS — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent release: [backup-415-a93ea37](https://github.com/Almogharari/automarket/releases/tag/backup-415-a93ea37). ZIP SHA-256: `49d8e885394a84e8c9b4c94bca5aefb7c5874646da8633f8ddbf4e362715287c`.
+
 ## 2026-12-27 — business package seat lifecycle and listing quota verification
 - Added integration coverage for the full business seat lifecycle: invitations reserve capacity, accepting converts the reservation into an active membership without double-counting, a full package rejects another invitation, accepted invitations cannot be revoked as pending, and removing a member releases a seat.
 - Verified server-side seat limits: Basic 2, Advanced 5, Premium 10 (owner included); private sellers cannot invite team members.

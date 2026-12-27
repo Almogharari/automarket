@@ -1,3 +1,8 @@
+## 2026-12-27 — Admin package-request review coverage (v4.9.72)
+- Added admin integration coverage for approval/rejection lifecycle, quota application, request notes, invalid and duplicate decisions, and pending queue filtering.
+- Existing admin credential and team-member promotion protections remain covered.
+- Validation: 264 tests passed, 0 failed, 0 skipped; Mobile WebKit #169 passed; permanent backup #415 published and clean restore verified.
+
 ## 2026-12-27 — Business seat lifecycle and package quota coverage (v4.9.72)
 - Verified business package seats end-to-end: pending invitations reserve capacity, acceptance converts the reservation into an active member, and member removal frees the seat.
 - Added regression coverage for package overflow, accepted-invite revocation protection and replacement invitations after removal.

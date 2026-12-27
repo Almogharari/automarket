@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin package-review lifecycle
+- Latest verified code commit: `a93ea37863e7a81aaa56705918cf0d7bbac6c203`; application version remains v4.9.72.
+- Added admin HTTP integration coverage for package-request review: only pending requests appear in the queue; invalid decisions are rejected; approval atomically updates seller type/package and returns the correct quota (Premium: 50 listings / 10 seats); rejection preserves the existing package and stores the admin note; reviewed requests cannot be processed twice; unknown requests return 404.
+- Existing admin authorization tests continue to prove that missing/invalid credentials cannot read or mutate review queues, listings, reports or seller plan requests. Existing protection against promoting a team member to business owner remains covered.
+- GitHub Actions backup #415: **264 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning (CI has no local `.env`). UI/source, continuity (18 handoff artifacts), production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #169: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px narrow viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-415-a93ea37](https://github.com/Almogharari/automarket/releases/tag/backup-415-a93ea37); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,941,285 bytes), SHA-256 `49d8e885394a84e8c9b4c94bca5aefb7c5874646da8633f8ddbf4e362715287c`.
+- Next: complete admin-panel usability/acceptance and audit package changes for existing inventory and team-seat consistency. Preserve the simple classifieds product; no CRM expansion, paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 package quotas and seat lifecycle
 - Latest verified code commit: `bd5b17ffff8a4e061c042cf6c337c2f89e4bb484`; application version remains v4.9.72.
 - Business package user seats are enforced server-side: Basic 2, Advanced 5, Premium 10 (including the owner). Pending invitations reserve seats; accepted members continue consuming the same seat; removing a member releases it. Added integration coverage for acceptance, overflow rejection, accepted-invite revocation protection, member removal and replacement invitation.
