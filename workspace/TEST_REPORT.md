@@ -1,3 +1,9 @@
+## 2026-12-27 — buyer/seller inquiry and notification privacy
+- Added HTTP regression coverage for buyer sent-inquiry account isolation, anonymous access denial, seller cross-tenant inquiry mutation denial, notification-feed account scoping, and foreign notification mark-read denial.
+- GitHub Actions backup #404: `npm run validate` PASS — **260 passed, 0 failed, 0 skipped**; doctor, UI/source checks, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #159: PASS — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent release: [backup-404-d14cf57](https://github.com/Almogharari/automarket/releases/tag/backup-404-d14cf57). ZIP SHA-256: `93914bd38d918ce3f7e56b628a619193b78a48305a1cb2bc3d4ef328a108e95b`.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller inquiry notification routing
 - Latest validated code commit: `d50cab36ff7f1761d83ee7e963e93db2e2e3d6c5`; application version remains v4.9.72.
 - Seller inquiry notifications now retain the exact inquiry ID. Selecting “מעבר לפנייה” marks that notification read, opens the seller inbox, and focuses the matching inquiry card (not merely the listing, which may have multiple inquiries).
