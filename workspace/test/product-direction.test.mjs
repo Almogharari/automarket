@@ -444,3 +444,9 @@ test('seller bulk actions are enabled only for compatible selected listing statu
   assert.match(html, /if\(discount\)discount\.disabled=!allPublished/);
   assert.match(html, /master\.indeterminate=visible\.some\(box=>box\.checked\)&&!master\.checked/);
 });
+
+
+test('seller inventory filter reset also re-evaluates disabled bulk controls', () => {
+  assert.match(html, /if\(count\)count\.textContent='לא נבחרו מודעות';syncBulkSelection\(\);\};/);
+  assert.match(html, /unavailable;\};syncBulkSelection\(\);/);
+});

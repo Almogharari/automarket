@@ -1,5 +1,3 @@
-- Seller bulk management now enables only actions compatible with every selected listing status: price updates and pausing for published ads, resubmission for paused ads, and sold marking for published/paused ads. The visible-selection checkbox now reflects checked/partial/empty states, and a regression test covers the eligibility rules.
-
 ## v4.9.70 — seller inventory selection feedback (2026-12-27)
 - Search, status and age filters now clear stale bulk-selection feedback and reset the visible-selection checkbox when the displayed inventory changes.
 - Added regression coverage for all three filter controls. Validation pending GitHub Actions.

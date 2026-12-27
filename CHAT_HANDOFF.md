@@ -14,12 +14,6 @@ Continue the existing AutoMarket project. Do not restart, rebuild completed feat
 - Assets: AutoMarket_v4_9_70_workspace.zip + AutoMarket_v4_9_70_workspace.zip.sha256
 - ZIP SHA-256: fd6767ff09b186d0f3a95160ecdaf3677afe227f2513a46210296bb97637d0fb
 
-## Pending batch — seller bulk action eligibility (2026-12-27)
-- Bulk controls are now status-aware: price/pause only for published ads, resume only for paused ads, sold for published/paused; partial selection is indicated. Regression test added; validation pending.
-
-## Completed — seller inventory filter selection (2026-12-27)
-- Search/status/age filter changes clear stale bulk-selection feedback; validated in backup #366 with 250 passing tests and WebKit #121.
-
 ## Pending batch — seller inventory filter selection (2026-12-27)
 - Reset bulk-selection feedback when seller inventory search, status or age filters change; regression test added. Awaiting validation and WebKit Actions.
 
