@@ -90,3 +90,67 @@ test('team inventory tasks enforce tenant boundaries and admin-only access', asy
     db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(ownerA.id, ownerB.id, adminA.id, salesA.id);
   }
 });
+
+test('team roster and membership mutations enforce owner and tenant boundaries', async () => {
+  const ownerA = createUser(randomUUID());
+  const ownerB = createUser(randomUUID());
+  const adminA = createUser(randomUUID());
+  const adminB = createUser(randomUUID());
+  const salesA = createUser(randomUUID());
+  const now = new Date().toISOString();
+  const inviteA = randomUUID(), inviteB = randomUUID();
+  const insertInvite = db.prepare('INSERT INTO seller_team_invites(id,owner_id,email,role,token_hash,expires_at,created_at) VALUES(?,?,?,?,?,?,?)');
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerA.id, adminA.id, 'admin', now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerA.id, salesA.id, 'sales', now);
+  db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)').run(ownerB.id, adminB.id, 'admin', now);
+  insertInvite.run(inviteA, ownerA.id, 'invite-a@example.test', 'sales', digest(randomBytes(32).toString('base64url')), new Date(Date.now()+86400000).toISOString(), now);
+  insertInvite.run(inviteB, ownerB.id, 'invite-b@example.test', 'sales', digest(randomBytes(32).toString('base64url')), new Date(Date.now()+86400000).toISOString(), now);
+  try {
+    let response = await fetch(base + '/api/me/team', { headers: salesA.headers });
+    assert.equal(response.status, 200);
+    let data = await response.json();
+    assert.deepEqual(data.members.map(x => x.user_id), [salesA.id],
+      'sales member sees only their own roster entry');
+    assert.equal(data.can_manage, false);
+    assert.deepEqual(data.invites, [], 'sales member cannot read pending invitations');
+
+    response = await fetch(base + '/api/me/team', { headers: adminA.headers });
+    assert.equal(response.status, 200);
+    data = await response.json();
+    assert.deepEqual(data.members.map(x => x.user_id).sort(), [adminA.id, salesA.id].sort(),
+      'business admin sees only the own tenant roster');
+
+    response = await fetch(base + '/api/me/team/invites/' + inviteB, {
+      method: 'DELETE', headers: adminA.headers
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).revoked, 0,
+      'business admin cannot revoke another tenant invitation');
+    assert.equal(db.prepare('SELECT revoked_at FROM seller_team_invites WHERE id=?').get(inviteB).revoked_at, null);
+
+    response = await fetch(base + '/api/me/team/members/' + adminB.id, {
+      method: 'DELETE', headers: ownerA.headers
+    });
+    assert.equal(response.status, 404, 'business owner cannot remove a member of another tenant');
+    assert.ok(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerB.id, adminB.id));
+
+    response = await fetch(base + '/api/me/team/members/' + adminA.id, {
+      method: 'DELETE', headers: adminA.headers
+    });
+    assert.equal(response.status, 400, 'team member cannot remove their own membership');
+
+    response = await fetch(base + '/api/me/team/members/' + salesA.id, {
+      method: 'DELETE', headers: adminA.headers
+    });
+    assert.equal(response.status, 200, 'same-tenant admin may remove a sales member');
+    assert.equal(db.prepare('SELECT 1 FROM seller_team_members WHERE owner_id=? AND user_id=?').get(ownerA.id, salesA.id), undefined);
+  } finally {
+    db.prepare('DELETE FROM seller_team_invites WHERE id IN (?,?)').run(inviteA, inviteB);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id IN (?,?) OR user_id IN (?,?,?)')
+      .run(ownerA.id, ownerB.id, adminA.id, adminB.id, salesA.id);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?,?,?)')
+      .run(ownerA.id, ownerB.id, adminA.id, adminB.id, salesA.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?,?,?)')
+      .run(ownerA.id, ownerB.id, adminA.id, adminB.id, salesA.id);
+  }
+});
