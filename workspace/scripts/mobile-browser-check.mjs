@@ -147,6 +147,17 @@ try {
     make: 'Toyota', model: 'Corolla', year: '2022', price: '99000',
     mileage: '24000', owners: '1', city: 'חיפה', phone: '0501234567'
   })) await listing.locator(`[name="${name}"]`).fill(value);
+  const firstStepValidity = await listing.locator('.publish-step[data-step="1"] [required]').evaluateAll(fields =>
+    fields.filter(field => !field.checkValidity()).map(field => ({
+      name: field.name, value: field.value, message: field.validationMessage,
+      pattern: field.getAttribute('pattern'), validity: {
+        valueMissing: field.validity.valueMissing, typeMismatch: field.validity.typeMismatch,
+        patternMismatch: field.validity.patternMismatch, rangeUnderflow: field.validity.rangeUnderflow,
+        rangeOverflow: field.validity.rangeOverflow, tooShort: field.validity.tooShort
+      }
+    }))
+  );
+  assert.deepEqual(firstStepValidity, [], `all required vehicle fields are valid before advancing: ${JSON.stringify(firstStepValidity)}`);
   await page.locator('.publish-step[data-step="1"] .wizard-next').click();
   assert.equal(await page.locator('#wizardStepLabel').textContent(), 'שלב 2 מתוך 3 · מצב הרכב',
     'valid vehicle details advance to the condition step');
