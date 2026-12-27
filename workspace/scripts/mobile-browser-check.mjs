@@ -188,6 +188,71 @@ try {
   assert.equal(firstPhotoAttempt, false, 'the simulated first upload failure was exercised and the retry succeeded');
   await page.unroute('**/api/me/listings/*/images');
 
+  // Buyer-to-seller contact journey: publish the pending listing, send a real inquiry,
+  // then verify buyer history, seller inbox and seller notification through authenticated APIs.
+  const sellerListingsResponse = await page.evaluate(async () => {
+    const response = await fetch('/api/me/listings');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(sellerListingsResponse.status, 200, 'seller can load their own inventory after publication');
+  const pendingListing = sellerListingsResponse.data.items.find(item => item.status === 'pending_review' && item.make === 'Toyota' && item.model === 'Corolla');
+  assert.ok(pendingListing?.id, 'newly submitted Toyota Corolla listing is available for moderation');
+
+  const moderation = await fetch(base + '/api/admin/listings/' + encodeURIComponent(pendingListing.id) + '/review', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: base, 'x-admin-token': 'webkit-test-admin-token' },
+    body: JSON.stringify({ decision: 'publish' })
+  });
+  assert.equal(moderation.status, 200, 'admin review publishes the seller listing before buyer contact');
+
+  const buyerContext = await browser.newContext({ ...devices['iPhone 13'] });
+  const buyerPage = await buyerContext.newPage();
+  buyerPage.on('pageerror', error => errors.push(error.message));
+  await buyerPage.goto(base, { waitUntil: 'domcontentloaded' });
+  await buyerPage.locator('#showRegister').click();
+  await buyerPage.locator('#authFields input[name="name"]').fill('WebKit Buyer');
+  await buyerPage.locator('#authFields input[name="email"]').fill(`webkit-buyer-${Date.now()}@example.test`);
+  await buyerPage.locator('#authFields input[name="phone"]').fill('0509876543');
+  await buyerPage.locator('#authFields input[name="password"]').fill('WebKitBuyer123!');
+  await buyerPage.locator('#authForm button[type="submit"]').click();
+  await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  await buyerPage.locator('#q').fill('Toyota Corolla');
+  await buyerPage.locator('#search').click();
+  await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
+  const buyerMessage = buyerPage.locator('#msg-' + pendingListing.id);
+  await buyerMessage.fill('היי');
+  await buyerPage.locator('button[onclick*="sendInquiry"]').filter({ has: buyerMessage }).click();
+  assert.match(await buyerPage.locator('#sent-' + pendingListing.id).textContent(), /5 עד 1,000 תווים/,
+    'buyer-facing form blocks messages that are too short');
+  await buyerMessage.fill('שלום, אשמח לקבל פרטים נוספים ולתאם שיחה לגבי הרכב.');
+  await buyerPage.locator('button[onclick*="sendInquiry"]').filter({ has: buyerMessage }).click();
+  await buyerPage.waitForFunction(id => document.querySelector('#sent-' + CSS.escape(id))?.textContent.includes('הפנייה נשלחה למוכר'), pendingListing.id, { timeout: 10000 });
+
+  const buyerHistory = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/sent-inquiries');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(buyerHistory.status, 200, 'buyer can retrieve their own sent inquiries');
+  assert.ok(buyerHistory.data.items.some(item => item.listing_id === pendingListing.id && item.seller_status === 'new'),
+    'submitted inquiry appears in buyer sent-inquiry history with new status');
+
+  const sellerInbox = await page.evaluate(async () => {
+    const [inquiriesResponse, notificationsResponse] = await Promise.all([
+      fetch('/api/me/inquiries'), fetch('/api/me/notifications')
+    ]);
+    return {
+      inquiriesStatus: inquiriesResponse.status, inquiries: await inquiriesResponse.json(),
+      notificationsStatus: notificationsResponse.status, notifications: await notificationsResponse.json()
+    };
+  });
+  assert.equal(sellerInbox.inquiriesStatus, 200, 'seller can retrieve their own inquiry inbox');
+  assert.ok(sellerInbox.inquiries.items.some(item => item.listing_id === pendingListing.id && item.message === 'שלום, אשמח לקבל פרטים נוספים ולתאם שיחה לגבי הרכב.'),
+    'seller inbox receives the buyer message for the correct listing');
+  assert.equal(sellerInbox.notificationsStatus, 200, 'seller can retrieve their own notifications');
+  assert.ok(sellerInbox.notifications.items.some(item => item.type === 'inquiry' && item.listing_id === pendingListing.id),
+    'seller receives an inquiry notification for the contacted listing');
+
+  await buyerContext.close();
   await context.close();
 
   const desktop = await browser.newContext({ viewport: { width: 1365, height: 900 } });
