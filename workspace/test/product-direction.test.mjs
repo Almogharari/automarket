@@ -430,3 +430,17 @@ test('seller inventory clears stale bulk-selection feedback whenever search or f
   assert.match(html, /sellerListingStatus'\)\.addEventListener\('change',resetSellerListingSelection\)/);
   assert.match(html, /sellerListingAge'\)\.addEventListener\('change',resetSellerListingSelection\)/);
 });
+
+
+test('seller bulk actions are enabled only for compatible selected listing statuses', () => {
+  assert.match(html, /data-listing-status="\$\{esc\(x\.status\)\}"/);
+  assert.match(html, /allPublished=statuses\.length>0&&statuses\.every\(status=>status==='published'\)/);
+  assert.match(html, /allPaused=statuses\.length>0&&statuses\.every\(status=>status==='paused'\)/);
+  assert.match(html, /allStatusable=statuses\.length>0&&statuses\.every\(status=>status==='published'\|\|status==='paused'\)/);
+  assert.match(html, /if\(pause\)pause\.disabled=!allPublished/);
+  assert.match(html, /if\(resume\)resume\.disabled=!allPaused/);
+  assert.match(html, /if\(sold\)sold\.disabled=!allStatusable/);
+  assert.match(html, /if\(setPrice\)setPrice\.disabled=!allPublished/);
+  assert.match(html, /if\(discount\)discount\.disabled=!allPublished/);
+  assert.match(html, /master\.indeterminate=visible\.some\(box=>box\.checked\)&&!master\.checked/);
+});

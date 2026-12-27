@@ -1,3 +1,7 @@
+## 2026-12-27 — seller bulk action status safety
+- Disabled bulk controls unless every selected listing is in a status supported by that operation; price changes and pause require published, resume requires paused, and sold accepts published/paused.
+- Visible-selection checkbox now reports checked, indeterminate and empty states. Regression coverage added. GitHub Actions validation pending.
+
 - Seller inventory now clears the selected-count indicator and visible-selection checkbox whenever search, status or age filters change; this prevents stale bulk-action feedback after the displayed cards are replaced.
 ## 2026-12-26 — buyer saved-vehicles empty-state recovery
 - Improved the buyer saved-vehicles page to distinguish an account with no saved cars from a search/filter combination with no matching cars.

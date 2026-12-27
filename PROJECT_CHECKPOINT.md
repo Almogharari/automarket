@@ -5,9 +5,13 @@ Repository: Almogharari/automarket
 Branch: main
 Canonical editable source: workspace/
 Application version: v4.9.70
-Latest validated application commit: pending
+Latest validated application commit: b3fc0a5aaaa60cee7f2820c6615370b035093552
 
 ## Current verified state
+- Latest source change in progress: seller bulk actions now validate selection status before enabling operations; awaiting GitHub Actions.
+- Previous successful baseline: backup #366 and WebKit #121; 250 tests passed, 0 failed, 0 skipped.
+- Previous release: https://github.com/Almogharari/automarket/releases/tag/backup-366-b3fc0a5; ZIP SHA-256 `aa5f4e2c30480eed138da9bbaa0d654311f61f4f63b9f22e4f8f1d19b1b1e49d`.
+
 - GitHub Actions automatic backup #364: SUCCESS; workspace reconstruction, validation, production-container smoke test, source persistence, permanent release and secondary artifact upload all passed.
 - Full validation: **248 tests passed, 0 failed, 0 skipped**.
 - Mobile WebKit workflow #119: SUCCESS; iPhone 13 emulation, 320px viewport, Hebrew RTL, desktop layout, no JavaScript errors, accessible names for buttons/fields/dialogs/links, image alt attributes, page title and main landmark all passed.
