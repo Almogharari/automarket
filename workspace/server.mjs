@@ -43,7 +43,7 @@ CREATE INDEX IF NOT EXISTS idx_team_invites_owner ON seller_team_invites(owner_i
 CREATE INDEX IF NOT EXISTS idx_inquiry_assignments_assignee ON inquiry_assignments(assignee_id,owner_id);`);
 // Remove expired sessions during startup; expired tokens must not accumulate indefinitely.
 const notificationCols=db.prepare('PRAGMA table_info(notifications)').all().map(x=>x.name);if(!notificationCols.includes('inquiry_id'))db.exec('ALTER TABLE notifications ADD COLUMN inquiry_id TEXT REFERENCES inquiries(id) ON DELETE CASCADE');
-const notificationCols=db.prepare('PRAGMA table_info(notifications)').all().map(x=>x.name);if(!notificationCols.includes('inquiry_id'))db.exec('ALTER TABLE notifications ADD COLUMN inquiry_id TEXT REFERENCES inquiries(id) ON DELETE CASCADE');
+
 db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(new Date().toISOString());
 
 // The product supports one business membership per login. Keep the oldest legacy membership before enforcing that invariant.
