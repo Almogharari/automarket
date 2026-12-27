@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 seller review journey
+- Latest validated source commit: `28400dfb95200c8bf0a695bfbe0563feb34a58e9`.
+- GitHub Actions backup #382: SUCCESS; seller correction/rejection recovery regression test added and passed. Production container, persistent storage, workspace persistence, permanent ZIP/SHA-256 release and clean restore passed; all workflow jobs and steps succeeded.
+- Mobile WebKit #137: PASS — mobile and desktop browser checks completed.
+- Permanent backup: [backup-382-28400df](https://github.com/Almogharari/automarket/releases/tag/backup-382-28400df); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,902,119 bytes).
+- ZIP SHA-256: `0b91de5b256530596d2c0ede1e011851db89a58fde97faeb0d68deb6e3ef97b3`.
+- New end-to-end regression coverage verifies correction request → seller notification → correction/resubmission → rejection notice → rejected-listing edit blocked → corrected replacement listing created and queued for review.
+- No paid infrastructure or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72
 - Latest validated source commit: `b2bb68df96134254ae4dc5072e0834cde67107d2`.
 - GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.

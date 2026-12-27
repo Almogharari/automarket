@@ -1,3 +1,9 @@
+## v4.9.72 — complete seller correction and rejection recovery (2026-12-27)
+- Added an end-to-end server integration regression test for the full seller review recovery journey: request changes, receive and read the notification, correct and resubmit, receive rejection, prevent editing the rejected listing, and create a distinct replacement listing that enters review.
+- GitHub Actions backup #382 and Mobile WebKit #137 both passed. Permanent ZIP/SHA-256 backup: [backup-382-28400df](https://github.com/Almogharari/automarket/releases/tag/backup-382-28400df).
+- ZIP SHA-256: `0b91de5b256530596d2c0ede1e011851db89a58fde97faeb0d68deb6e3ef97b3`.
+- Application version remains v4.9.72; no paid infrastructure or public deployment.
+
 ## v4.9.72 — seller review notifications become actionable (2026-12-27)
 - Sellers now receive an in-app notification when a listing is approved and published.
 - Review notifications show a direct next action: edit and resubmit for corrections, create a corrected new listing after rejection, or jump to the listing after approval.

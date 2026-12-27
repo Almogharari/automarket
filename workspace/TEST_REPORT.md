@@ -1,3 +1,11 @@
+## 2026-12-27 — v4.9.72 seller correction and rejection recovery — VERIFIED
+- GitHub Actions backup #382: SUCCESS; added seller review journey integration test. The complete validation, production-container smoke test, persistent SQLite/uploads, workspace persistence, ZIP integrity, SHA-256 and clean restore all passed; all workflow jobs and steps completed successfully.
+- Mobile WebKit #137: PASS — mobile and desktop browser checks completed.
+- Permanent backup: [backup-382-28400df](https://github.com/Almogharari/automarket/releases/tag/backup-382-28400df); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,902,119 bytes).
+- ZIP SHA-256: `0b91de5b256530596d2c0ede1e011851db89a58fde97faeb0d68deb6e3ef97b3`.
+- Added integration coverage for correction request and seller notification, marking the notice read, corrected resubmission, rejection notification, blocking edits to rejected listings, and creating a distinct corrected replacement listing.
+- Application version remains v4.9.72; no paid services or deployment changes.
+
 ## 2026-12-27 — v4.9.72 seller review notifications — VERIFIED
 - GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because no local `.env` file is present; continuity check passed with 18 handoff artifacts; production container startup/health, persistent SQLite/uploads, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors.
