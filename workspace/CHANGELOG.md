@@ -1,3 +1,8 @@
+## v4.9.72 — admin moderation browser acceptance (2026-12-27)
+- WebKit now exercises the real admin panel: invalid-key feedback, pending listing approval, pending queue refresh, reports queue and business-plan queue.
+- Validation: 265 tests passed, 0 failed, 0 skipped; Mobile WebKit #173 passed; backup #419 and clean restore verified.
+- Permanent backup: [backup-419-f62c697](https://github.com/Almogharari/automarket/releases/tag/backup-419-f62c697).
+
 ## v4.9.72 — package downgrade acceptance verified (2026-12-27)
 - Added regression coverage for package downgrades with existing listings, active team members and pending invitations.
 - Existing published listings remain searchable; over-quota sellers cannot publish more listings. Existing team members/invitations are preserved; new invitations are blocked until seat usage returns within quota.

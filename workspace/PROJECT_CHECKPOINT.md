@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin moderation browser acceptance
+- Latest verified code commit: `f62c69727b6a4eb469259aa0dbe83bead84d541e`; application version remains v4.9.72.
+- Extended the WebKit browser journey to use the real admin panel: invalid admin key shows the authorization error; valid admin key loads the pending queue; admin approves the pending Toyota Corolla listing through the UI; the listing disappears from the pending queue and is available publicly; reports and business-package queues load their empty states.
+- GitHub Actions backup #419: **265 tests passed, 0 failed, 0 skipped**. Doctor: 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #173: **PASS** — admin panel invalid-key feedback, listing moderation via UI, reports/package queue loading, existing buyer/seller journeys, Hebrew RTL, iPhone 13 emulation, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-419-f62c697](https://github.com/Almogharari/automarket/releases/tag/backup-419-f62c697); ZIP `AutoMarket_v4_9_72_workspace.zip` (4,946,725 bytes), SHA-256 `1f767b01f71bffb90499282af1a2eb4bfc540044d3bde86c3d0471d487239e75`.
+- Next: extend admin browser acceptance to real report resolution and plan-request approval/rejection journeys, then consolidated prelaunch acceptance. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller package downgrade acceptance
 - Latest verified code commit: `a64fc7af81ab58f5845417a2cecae6cea897a1bb`; application version remains v4.9.72.
 - Added a package-downgrade regression covering a seller with 16 already-published listings and an over-capacity team: existing listings remain in seller inventory and public search; new listings are blocked at the Basic 15-listing limit; existing members and pending invitations are preserved; an invitation that exceeds the reduced seat limit cannot be accepted until capacity is restored; new invitations are blocked.

@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-27 — v4.9.72 admin moderation browser acceptance
+- Latest verified code commit: `f62c69727b6a4eb469259aa0dbe83bead84d541e`; application version remains v4.9.72.
+- The WebKit browser journey now exercises the real admin panel: invalid key feedback, pending listing queue, UI approval and queue refresh, reports queue and business-plan request queue.
+- GitHub Actions backup #419: **265 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected CI warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #173 passed; iPhone 13 is emulated, not a physical-device test.
+- Permanent backup: [backup-419-f62c697](https://github.com/Almogharari/automarket/releases/tag/backup-419-f62c697); ZIP SHA-256 `1f767b01f71bffb90499282af1a2eb4bfc540044d3bde86c3d0471d487239e75`.
+- Next: real report resolution and plan-request approval/rejection through the admin browser UI, then consolidated prelaunch acceptance. No CRM expansion, paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.72 seller package downgrade acceptance
 - Latest verified code commit: `a64fc7af81ab58f5845417a2cecae6cea897a1bb`; application version remains v4.9.72.
 - Added a package-downgrade regression covering a seller with 16 already-published listings and an over-capacity team: existing listings remain in seller inventory and public search; new listings are blocked at the Basic 15-listing limit; existing members and pending invitations are preserved; an invitation that exceeds the reduced seat limit cannot be accepted until capacity is restored; new invitations are blocked.
