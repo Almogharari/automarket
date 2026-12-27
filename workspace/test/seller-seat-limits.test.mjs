@@ -224,3 +224,101 @@ test('accepted members consume reserved seats and removing a member releases the
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(owner, member);
   }
 });
+
+
+test('plan downgrade preserves existing inventory, members and reserved invitations while blocking new capacity', async () => {
+  const owner = randomUUID(), activeMember = randomUUID(), invitedMember = randomUUID();
+  const ownerSession = randomBytes(32).toString('base64url');
+  const invitedSession = randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  const createdUsers = [owner, activeMember, invitedMember];
+  const listingIds = [];
+  try {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+      .run(owner, 'Downgrade Owner', `downgrade-owner-${owner}@example.test`, '0501234567', 'test-only', now, 'business', 'premium');
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(activeMember, 'Existing Team Member', `downgrade-active-${activeMember}@example.test`, '0501234567', 'test-only', now);
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(invitedMember, 'Previously Invited Member', `downgrade-invite-${invitedMember}@example.test`, '0501234567', 'test-only', now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(ownerSession), owner, new Date(Date.now() + 86400000).toISOString(), now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(invitedSession), invitedMember, new Date(Date.now() + 86400000).toISOString(), now);
+    db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
+      .run(owner, activeMember, 'sales', now);
+
+    const ownerHeaders = { cookie: `am_session=${ownerSession}`, 'content-type': 'application/json' };
+    const inviteResponse = await fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({ email: `downgrade-invite-${invitedMember}@example.test`, role: 'sales' })
+    });
+    assert.equal(inviteResponse.status, 201);
+    const invite = await inviteResponse.json();
+
+    const insertListing = db.prepare('INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    for (let index = 0; index < 16; index++) {
+      const id = randomUUID(); listingIds.push(id);
+      insertListing.run(id, 'Toyota', 'Downgrade', 2022, 99000, 24000, 1, 'חיפה', 'רכב קיים לאחר שינוי חבילה', '0501234567', 'published', now, owner);
+    }
+
+    const changed = await fetch(base + '/api/admin/seller-plan', {
+      method: 'POST',
+      headers: { 'x-admin-token': 'test-admin-token', 'content-type': 'application/json' },
+      body: JSON.stringify({ user_id: owner, plan: 'basic' })
+    });
+    assert.equal(changed.status, 200);
+    const changedUsage = (await changed.json()).usage;
+    assert.equal(changedUsage.limit, 15);
+    assert.equal(changedUsage.used, 16);
+    assert.equal(changedUsage.can_publish, false);
+    assert.equal(changedUsage.seat_limit, 2);
+    assert.equal(changedUsage.seat_used, 2);
+    assert.equal(changedUsage.seat_pending, 1);
+
+    const inventory = await fetch(base + '/api/me/listings', { headers: ownerHeaders });
+    assert.equal(inventory.status, 200);
+    const inventoryData = await inventory.json();
+    assert.equal(inventoryData.items.length, 16, 'existing listings remain in seller inventory after downgrade');
+
+    const publicSearch = await fetch(base + '/api/listings?q=Downgrade');
+    assert.equal((await publicSearch.json()).items.filter(item => listingIds.includes(item.id)).length, 16,
+      'existing published listings remain publicly searchable after downgrade');
+
+    const newListing = await fetch(base + '/api/listings', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({
+        make: 'Toyota', model: 'Corolla', year: 2022, price: 99000, mileage: 24000,
+        owners: 1, city: 'חיפה', description: 'רכב שמור עם תיעוד טיפולים מלא',
+        phone: '0501234567',
+        disclosure: { accident_history: 'unknown', service_history: 'unknown', test_until: '', known_faults: '' }
+      })
+    });
+    assert.equal(newListing.status, 409);
+    assert.equal((await newListing.json()).error, 'listing_quota_reached');
+
+    const accepted = await fetch(base + '/api/me/team/accept', {
+      method: 'POST',
+      headers: { cookie: `am_session=${invitedSession}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ token: invite.invite_token })
+    });
+    assert.equal(accepted.status, 200, 'a previously reserved invitation remains valid after downgrade');
+    const team = await (await fetch(base + '/api/me/team', { headers: ownerHeaders })).json();
+    assert.equal(team.seats.limit, 2);
+    assert.equal(team.seats.member_count, 3);
+    assert.equal(team.seats.pending_invites, 0);
+    assert.equal(team.seats.used, 3);
+
+    const extraInvite = await fetch(base + '/api/me/team/invites', {
+      method: 'POST', headers: ownerHeaders,
+      body: JSON.stringify({ email: `new-after-downgrade-${owner}@example.test`, role: 'sales' })
+    });
+    assert.equal(extraInvite.status, 409);
+    assert.equal((await extraInvite.json()).error, 'team_seat_limit_reached');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE seller_id=?').run(owner);
+    db.prepare('DELETE FROM seller_team_invites WHERE owner_id=?').run(owner);
+    db.prepare('DELETE FROM seller_team_members WHERE owner_id=? OR user_id IN (?,?)').run(owner, activeMember, invitedMember);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(owner, activeMember, invitedMember);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(owner, activeMember, invitedMember);
+  }
+});
