@@ -93,28 +93,40 @@ test('v4.4 listing submission rejects oversized text, control characters and non
   }
 });
 
-test('v3.95 account owner can revoke every active session across devices', async () => {
-  const userId = randomUUID(), now = new Date().toISOString();
+test('v3.95 account owner can revoke every active session across devices without revoking another account', async () => {
+  const userId = randomUUID(), otherId = randomUUID(), now = new Date().toISOString();
   const tokenA = randomBytes(32).toString('base64url');
   const tokenB = randomBytes(32).toString('base64url');
+  const tokenOther = randomBytes(32).toString('base64url');
   const hashToken = value => createHash('sha256').update(value).digest('hex');
   db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
     .run(userId,'Session Owner',`sessions-${userId}@example.com`,'0501234567','scrypt$salt$hash',now);
-  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
-    .run(hashToken(tokenA),userId,new Date(Date.now()+86400000).toISOString(),now);
-  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
-    .run(hashToken(tokenB),userId,new Date(Date.now()+86400000).toISOString(),now);
-  const revoked = await fetch(base + '/api/auth/logout-all', {
-    method:'POST', headers:{cookie:`am_session=${tokenA}`}
-  });
-  assert.equal(revoked.status, 200);
-  assert.ok((await revoked.json()).revoked_sessions >= 2);
-  const firstCheck = await fetch(base + '/api/auth/me', {headers:{cookie:`am_session=${tokenA}`}});
-  const secondCheck = await fetch(base + '/api/auth/me', {headers:{cookie:`am_session=${tokenB}`}});
-  assert.equal((await firstCheck.json()).user, null);
-  assert.equal((await secondCheck.json()).user, null);
-  const anonymous = await fetch(base + '/api/auth/logout-all', {method:'POST'});
-  assert.equal(anonymous.status, 401);
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(otherId,'Other Session Owner',`sessions-other-${otherId}@example.com`,'0501234567','scrypt$salt$hash',now);
+  for (const [token, owner] of [[tokenA,userId],[tokenB,userId],[tokenOther,otherId]]) {
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(hashToken(token),owner,new Date(Date.now()+86400000).toISOString(),now);
+  }
+  try {
+    const revoked = await fetch(base + '/api/auth/logout-all', {
+      method:'POST', headers:{cookie:`am_session=${tokenA}`}
+    });
+    assert.equal(revoked.status, 200);
+    assert.equal((await revoked.json()).revoked_sessions, 2);
+    const [firstCheck,secondCheck,otherCheck] = await Promise.all([
+      fetch(base + '/api/auth/me', {headers:{cookie:`am_session=${tokenA}`}}),
+      fetch(base + '/api/auth/me', {headers:{cookie:`am_session=${tokenB}`}}),
+      fetch(base + '/api/auth/me', {headers:{cookie:`am_session=${tokenOther}`}})
+    ]);
+    assert.equal((await firstCheck.json()).user, null);
+    assert.equal((await secondCheck.json()).user, null);
+    assert.equal((await otherCheck.json()).user.id, otherId, 'revoking all sessions must never affect another account');
+    const anonymous = await fetch(base + '/api/auth/logout-all', {method:'POST'});
+    assert.equal(anonymous.status, 401);
+  } finally {
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(userId,otherId);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(userId,otherId);
+  }
 });
 
 
