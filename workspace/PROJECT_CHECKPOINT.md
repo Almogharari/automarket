@@ -1,3 +1,10 @@
+## 2026-12-28 — expired-session and single-device logout acceptance (verified)
+- Added HTTP integration coverage proving expired sessions are rejected and deleted when presented, while logout revokes only the presented session and preserves other active sessions on the same account.
+- GitHub Actions backup #443: **271 tests passed, 0 failed, 0 skipped**; production container startup/health, persistent database/uploads, ZIP integrity, SHA-256 and clean restore passed. Doctor reports 5 passed, 0 failed, 1 expected warning because CI has no local `.env`.
+- Mobile WebKit #197: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-443-3f0d158`; ZIP SHA-256 `2dfd3e4f5260e8059abbf810d10e70e72e471264b4a67fd1e29abe3e71da991a`.
+- Next: continue consolidated prelaunch acceptance of buyer/seller journeys and account boundaries. No paid services or public deployment.
+
 ## 2026-12-28 — authentication session and login-throttling acceptance (verified)
 - Added an isolated HTTP integration test for account registration and login: session cookies are HttpOnly, SameSite=Strict, path-scoped and seven-day; raw session tokens are not stored in SQLite; each successful login creates a fresh session.
 - Verified normalized email login, generic invalid-credential responses, no session creation on failed attempts, and HTTP 429 throttling after ten login attempts without changing existing sessions.
