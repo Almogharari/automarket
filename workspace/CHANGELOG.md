@@ -1,3 +1,10 @@
+## 2026-12-28 — buyer inquiry rate-limit isolation (verified)
+- Added an HTTP integration regression covering the per-account inquiry submission limit: the first 15 distinct listing inquiries are accepted, the 16th is rate-limited without persistence, and a separate buyer can still submit independently.
+- GitHub Actions backup #445: **272 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
+- Mobile WebKit #198: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-445-af095de`; ZIP SHA-256 `75f314c6472eeed365ffb93b76b433a252ce1fe079c148a77436d4c94cfbfb43`.
+- Code commit: `af095de68792ad19c988a94c895dbb7adb987926`. No user-facing feature changes. Continue consolidated prelaunch acceptance; no paid services or public deployment.
+
 ## 2026-12-28 — expired-session and single-device logout acceptance (verified)
 - Added HTTP integration coverage proving expired sessions are rejected and deleted when presented, while logout revokes only the presented session and preserves other active sessions on the same account.
 - GitHub Actions backup #443: **271 tests passed, 0 failed, 0 skipped**; production container startup/health, persistent database/uploads, ZIP integrity, SHA-256 and clean restore passed. Doctor reports 5 passed, 0 failed, 1 expected warning because CI has no local `.env`.
