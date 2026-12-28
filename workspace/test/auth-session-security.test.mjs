@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
+import { createHash } from 'node:crypto';
 
 let server, db, base, temp, createdUserId;
 before(async () => {
@@ -80,4 +81,46 @@ test('registration and login issue opaque HttpOnly sessions; invalid credentials
   assert.equal((await throttled.json()).error, 'rate_limited');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id=?').get(createdUserId).n, 2,
     'rate limiting does not alter existing sessions');
+});
+
+
+test('expired sessions are deleted on use and logout revokes only the presented session', async () => {
+  assert.ok(createdUserId, 'the registration acceptance test created the account');
+  const digest = value => createHash('sha256').update(value).digest('hex');
+  const now = new Date().toISOString();
+  const expiredToken = `expired-${Date.now()}-session`;
+  const expiredHash = digest(expiredToken);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(expiredHash, createdUserId, new Date(Date.now() - 60_000).toISOString(), now);
+
+  const expiredResponse = await fetch(`${base}/api/auth/me`, {
+    headers: { cookie: `am_session=${expiredToken}` }
+  });
+  assert.equal(expiredResponse.status, 200);
+  assert.equal((await expiredResponse.json()).user, null, 'an expired session never authenticates');
+  assert.equal(db.prepare('SELECT 1 FROM sessions WHERE token_hash=?').get(expiredHash), undefined,
+    'an expired session is removed when presented');
+
+  const keepToken = `keep-${Date.now()}-session`;
+  const logoutToken = `logout-${Date.now()}-session`;
+  const keepHash = digest(keepToken);
+  const logoutHash = digest(logoutToken);
+  const expiry = new Date(Date.now() + 60_000).toISOString();
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(keepHash, createdUserId, expiry, now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(logoutHash, createdUserId, expiry, now);
+
+  const logout = await fetch(`${base}/api/auth/logout`, {
+    method: 'POST',
+    headers: { cookie: `am_session=${logoutToken}` }
+  });
+  assert.equal(logout.status, 200);
+  assert.equal(db.prepare('SELECT 1 FROM sessions WHERE token_hash=?').get(logoutHash), undefined,
+    'logout revokes the presented session');
+  assert.ok(db.prepare('SELECT 1 FROM sessions WHERE token_hash=?').get(keepHash),
+    'logout preserves other sessions on the same account');
+  const cleared = logout.headers.get('set-cookie') || '';
+  assert.match(cleared, /Max-Age=0/);
+  db.prepare('DELETE FROM sessions WHERE token_hash=?').run(keepHash);
 });
