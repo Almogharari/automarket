@@ -1,3 +1,10 @@
+## 2026-12-28 — concurrent seller listing quota acceptance (verified)
+- Added an HTTP integration regression that starts two listing submissions simultaneously when a private seller has one remaining slot. Exactly one request succeeds, the other receives `listing_quota_reached`, and the account never exceeds its five-listing allowance.
+- GitHub Actions backup #446: **273 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
+- Mobile WebKit #199: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-446-36f3d3c`; ZIP SHA-256 `b2ef71a3c2e833c9333a2e1acbeb44e09440b6baca6e94719bf22efc452d6344`.
+- Code commit: `36f3d3cda4fb4991395f8fffbffa6a71bc18c4ce`. No user-facing feature changes. Continue consolidated prelaunch acceptance; no paid services or public deployment.
+
 ## 2026-12-28 — buyer inquiry rate-limit isolation (verified)
 - Added an HTTP integration regression covering the per-account inquiry submission limit: the first 15 distinct listing inquiries are accepted, the 16th is rate-limited without persistence, and a separate buyer can still submit independently.
 - GitHub Actions backup #445: **272 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
