@@ -1,3 +1,10 @@
+## 2026-12-28 — session revocation tenant boundary
+- Extended logout-all integration coverage to verify it revokes all active sessions for the authenticated account but does not revoke a separate user's active session.
+- Buyer private-data isolation coverage from backup #432 remains passing.
+- GitHub Actions #433: **268 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected missing-`.env` warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #187: PASS (iPhone 13 emulation; not physical-device Safari).
+- Permanent release: [backup-433-f40960e](https://github.com/Almogharari/automarket/releases/tag/backup-433-f40960e). ZIP SHA-256: `4bd806faa64a706adb74d90bfde93adde30d219db8155b47eb55f2ad6c433567`.
+
 ## 2026-12-28 — buyer private-data account isolation
 - Added a multi-account HTTP regression for saved searches, favorites/private buyer tracking and notifications.
 - Verified another buyer cannot read or update/delete another account's saved search, cannot read or update/delete another account's favorite, and cannot mark or delete another account's notification. The original owner's data remains intact.

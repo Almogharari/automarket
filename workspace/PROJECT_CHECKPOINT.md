@@ -1,3 +1,12 @@
+## Verified continuity handoff — 2026-12-28 — v4.9.73 session revocation boundaries
+- Latest verified code commit: `f40960e33c6926b3d81a77b2b2d1ff22f1bc5c36`; application version 4.9.73.
+- Extended session security acceptance: logout-all revokes both sessions belonging to the authenticated account while preserving a separate account's active session; anonymous requests remain rejected.
+- The previous buyer privacy regression continues to verify account isolation for saved searches, favorites/private tracking and notifications.
+- GitHub Actions backup #433: **268 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #187: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-433-f40960e](https://github.com/Almogharari/automarket/releases/tag/backup-433-f40960e); ZIP `AutoMarket_v4_9_73_workspace.zip` (5,172,841 bytes), SHA-256 `4bd806faa64a706adb74d90bfde93adde30d219db8155b47eb55f2ad6c433567`.
+- Next: continue consolidated prelaunch acceptance for the remaining buyer/seller journeys. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-28 — v4.9.73 buyer privacy isolation
 - Latest verified code commit: `d8e934df27d177ffcdbfa5be494226813f47a200`; application version 4.9.73.
 - Added an end-to-end account-isolation regression covering saved searches, favorites and their private tracking, notifications, and cross-account update/delete/read attempts. Another buyer cannot read or alter another account's private data; owner data remains unchanged.

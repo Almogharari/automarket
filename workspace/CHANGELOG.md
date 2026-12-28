@@ -1,3 +1,8 @@
+## v4.9.73 — session revocation account boundary (2026-12-28)
+- Added regression coverage proving logout-all invalidates all sessions for the current account and leaves other accounts signed in.
+- Validation: 268 tests passed, 0 failed, 0 skipped; Mobile WebKit #187 passed; backup #433 and clean restore verified.
+- Permanent backup: [backup-433-f40960e](https://github.com/Almogharari/automarket/releases/tag/backup-433-f40960e).
+
 ## v4.9.73 — buyer private-data isolation acceptance (2026-12-28)
 - Added end-to-end account-isolation coverage for saved searches, favorites/private buyer tracking and notifications.
 - Cross-account reads and mutations are denied or leave the owner's private data unchanged.

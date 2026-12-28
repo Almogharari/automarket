@@ -6,7 +6,7 @@ Professional Israeli vehicle classifieds marketplace.
 
 The `workspace/` directory on `main` is the canonical editable source. Every push runs validation and publishes a versioned GitHub Release with a SHA-256-verified workspace ZIP. Live customer data and uploaded photos require separate production backups.
 
-Latest verified release: [backup-432-d8e934d](https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d).
+Latest verified release: [backup-433-f40960e](https://github.com/Almogharari/automarket/releases/tag/backup-433-f40960e).
 
 ## Verified quality checks
 

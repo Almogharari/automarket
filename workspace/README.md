@@ -1,9 +1,9 @@
 ## Latest verified development batch — v4.9.73
-- Added cross-account privacy acceptance for buyer saved searches, favorites/private tracking and notifications.
-- GitHub Actions backup #432: **268 tests passed, 0 failed, 0 skipped**; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
-- Mobile WebKit #186: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d
-- ZIP SHA-256: `bc793a3d01190903415c4dd52b04c416bcb1e6c4470a7eb691f63c331a676fa1`.
+- Confirmed logout-all revokes only the authenticated account's sessions and preserves other users' active sessions.
+- GitHub Actions backup #433: **268 tests passed, 0 failed, 0 skipped**; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #187: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-433-f40960e
+- ZIP SHA-256: `4bd806faa64a706adb74d90bfde93adde30d219db8155b47eb55f2ad6c433567`.
 
 # AutoMarket v4.9.71
 
