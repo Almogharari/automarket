@@ -1,3 +1,9 @@
+## 2026-12-28 — buyer inquiry publication-state boundary (verified)
+- Added HTTP integration coverage proving pending-review, needs-changes, paused, sold and deleted listings cannot receive buyer inquiries and blocked attempts are not persisted; a published listing accepts the request.
+- GitHub Actions backup #449: **275 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #202: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari testing.
+- Permanent backup: [backup-449-3d5a714](https://github.com/Almogharari/automarket/releases/tag/backup-449-3d5a714). ZIP SHA-256: `fa115dfd06c291b7e6a3ae88ba8ef642e4ebef67482f169e511a6f93d4c48e6f`.
+
 ## 2026-12-28 — public listing detail approval boundaries (verified)
 - Added HTTP integration coverage proving pending listings are inaccessible through public detail even to their seller; admin approval makes the detail public; seller declarations remain explicitly unverified; seller phone is not exposed; owner state is correct; paused and deleted listings are not publicly accessible.
 - GitHub Actions backup #447: **274 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.

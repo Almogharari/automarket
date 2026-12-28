@@ -1,3 +1,8 @@
+## 2026-12-28 — buyer inquiry publication-state acceptance
+- Added end-to-end coverage for inquiry eligibility across pending-review, needs-changes, paused, sold, deleted and published listing states; rejected inquiries are not stored.
+- Validation: 275 tests passed, 0 failed, 0 skipped; Mobile WebKit #202 passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-449-3d5a714](https://github.com/Almogharari/automarket/releases/tag/backup-449-3d5a714).
+
 ## 2026-12-28 — public listing detail acceptance
 - Added end-to-end HTTP coverage for the listing detail publication boundary, seller-declaration transparency, contact-data privacy, owner state, and paused/deleted listing visibility.
 - Validation: 274 tests passed, 0 failed, 0 skipped; Mobile WebKit #200 passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
