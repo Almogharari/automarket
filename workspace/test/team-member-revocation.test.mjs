@@ -102,7 +102,9 @@ test('removing a business team member immediately removes tenant access and rele
       method: 'DELETE', headers: member.headers
     });
     assert.equal(deleteAttempt.status, 404, 'former member cannot delete a business listing after removal');
-    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId)undefined);
+    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId).status, 'pending_review',
+      'unauthorized former-member mutations leave the private business listing intact');
+    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId).price, 99000);
 
     const ownerTeam = await fetch(base + '/api/me/team', { headers: owner.headers });
     assert.equal(ownerTeam.status, 200);
