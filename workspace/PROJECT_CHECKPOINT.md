@@ -1,3 +1,9 @@
+## 2026-12-28 — business-team access revocation (verified)
+- Regression confirms removing a business admin immediately removes business-team access and business inventory visibility, releases the seat, and preserves the former member's independent account and session.
+- GitHub Actions backup #434: 269 tests passed, 0 failed; container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #188 passed: iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device acceptance.
+- Permanent backup: `backup-434-78563e8`.
+
 ## 2026-12-28 — immediate business-team access revocation
 - Added an HTTP regression proving that removing a business admin immediately removes access to the business team and inventory, releases the occupied seat, and leaves the person's independent account and active session intact.
 - Validation is pending in GitHub Actions; do not treat this change as verified until the full suite, WebKit and release backup complete.

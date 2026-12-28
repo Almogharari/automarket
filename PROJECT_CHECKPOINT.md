@@ -1,3 +1,9 @@
+## 2026-12-28 — business-team access revocation (verified)
+- Regression confirms removing a business admin immediately removes business-team access and business inventory visibility, releases the seat, and preserves the former member's independent account and session.
+- GitHub Actions backup #434: 269 tests passed, 0 failed; container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #188 passed: iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device acceptance.
+- Permanent backup: `backup-434-78563e8`.
+
 ## Pending validation — 2026-12-28 — business-team access revocation
 - Source change prepared on top of `6c26bcd45c9dfe423f90675a2743f945eb5d19dd`: regression coverage for immediate access removal, seat release, and preservation of the former member's independent account.
 - GitHub Actions validation and permanent backup are pending. Continue only after inspecting all jobs and the resulting release.
