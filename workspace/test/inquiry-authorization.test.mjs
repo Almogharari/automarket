@@ -345,3 +345,53 @@ test('buyers can inquire only on currently published listings', async () => {
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyer.id, seller.id);
   }
 });
+
+test('duplicate buyer inquiry is rejected without duplicate inquiry, activity or seller notification', async () => {
+  const buyer = createUser(randomUUID(), 'Duplicate Inquiry Buyer');
+  const seller = createUser(randomUUID(), 'Duplicate Inquiry Seller');
+  const listingId = randomUUID();
+  createListing(listingId, seller.id);
+  const payload = {
+    listing_id: listingId,
+    message: 'שלום, אשמח לקבל פרטים נוספים על הרכב.'
+  };
+  const submit = () => fetch(base + '/api/inquiries', {
+    method: 'POST',
+    headers: buyer.headers,
+    body: JSON.stringify(payload)
+  });
+
+  try {
+    const first = await submit();
+    assert.equal(first.status, 201, 'the first valid inquiry is accepted');
+    const firstBody = await first.json();
+    assert.ok(firstBody.id);
+
+    const duplicate = await submit();
+    assert.equal(duplicate.status, 409, 'the same buyer cannot submit the same inquiry again within the duplicate window');
+    assert.equal((await duplicate.json()).error, 'duplicate_inquiry');
+
+    assert.equal(
+      db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE listing_id=? AND buyer_id=?').get(listingId, buyer.id).n,
+      1,
+      'only the original inquiry is stored'
+    );
+    assert.equal(
+      db.prepare("SELECT COUNT(*) AS n FROM inquiry_activity WHERE inquiry_id=? AND action='received'").get(firstBody.id).n,
+      1,
+      'the duplicate does not create another received activity'
+    );
+    assert.equal(
+      db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND inquiry_id=? AND type='inquiry'").get(seller.id, firstBody.id).n,
+      1,
+      'the seller receives only one notification for the accepted inquiry'
+    );
+  } finally {
+    db.prepare('DELETE FROM notifications WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM inquiry_activity WHERE inquiry_id IN (SELECT id FROM inquiries WHERE listing_id=?)').run(listingId);
+    db.prepare('DELETE FROM inquiries WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(buyer.id, seller.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyer.id, seller.id);
+  }
+});
