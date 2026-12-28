@@ -1,3 +1,10 @@
+## 2026-12-28 — public listing detail approval boundaries (verified)
+- Added an HTTP integration regression for the public listing detail endpoint: pending listings remain inaccessible even to their seller; after admin approval, public detail exposes seller declarations as unverified and does not expose the seller phone; owner-only state is accurate; paused and deleted listings return 404.
+- GitHub Actions backup #447: **274 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
+- Mobile WebKit #200: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-447-2c545d8](https://github.com/Almogharari/automarket/releases/tag/backup-447-2c545d8); ZIP SHA-256 `00a406aac72318e3886f7f2595aaa54f53e923e5b06367bebdbc1f9b26426b11`.
+- Code commit: `2c545d87ed238a3cffbca49f59d4fca357260a86`. No user-facing feature changes. Continue consolidated prelaunch acceptance of buyer/seller journeys and account boundaries; no paid services or public deployment.
+
 ## 2026-12-28 — concurrent seller listing quota acceptance (verified)
 - Added an HTTP integration regression that starts two listing submissions simultaneously when a private seller has one remaining slot. Exactly one request succeeds, the other receives `listing_quota_reached`, and the account never exceeds its five-listing allowance.
 - GitHub Actions backup #446: **273 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.

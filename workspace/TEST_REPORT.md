@@ -1,3 +1,10 @@
+## 2026-12-28 — public listing detail approval boundaries (verified)
+- Added HTTP integration coverage proving pending listings are inaccessible through public detail even to their seller; admin approval makes the detail public; seller declarations remain explicitly unverified; seller phone is not exposed; owner state is correct; paused and deleted listings are not publicly accessible.
+- GitHub Actions backup #447: **274 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #200: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari testing.
+- Permanent backup: [backup-447-2c545d8](https://github.com/Almogharari/automarket/releases/tag/backup-447-2c545d8). ZIP SHA-256: `00a406aac72318e3886f7f2595aaa54f53e923e5b06367bebdbc1f9b26426b11`.
+- Code commit: `2c545d87ed238a3cffbca49f59d4fca357260a86`.
+
 ## 2026-12-28 — concurrent seller listing quota acceptance (verified)
 - Added an HTTP integration regression that starts two listing submissions simultaneously when a private seller has one remaining slot. Exactly one request succeeds, the other receives `listing_quota_reached`, and the account never exceeds its five-listing allowance.
 - GitHub Actions backup #446: **273 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
