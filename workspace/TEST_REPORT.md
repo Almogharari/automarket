@@ -1,3 +1,11 @@
+## 2026-12-28 — seller profile input validation and business account type
+- Hardened seller website URL validation to accept only valid HTTPS URLs with a hostname and no embedded credentials; invalid requests do not create or partially update profiles.
+- Fixed authenticated account loading to include seller type so business profiles correctly enforce a required operating city. Added integration tests for URL validation, no partial writes, required city, and existing-profile preservation after rejection.
+- GitHub Actions backup #456: **279 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected missing-`.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #209: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device Safari.
+- Permanent release: [backup-456-e06e96f](https://github.com/Almogharari/automarket/releases/tag/backup-456-e06e96f). ZIP SHA-256: `a335e682df5bbe0f789543b0a0f8266df7fc26a84fb429901b1bb28ae5909fb4`.
+- Code commit: `e06e96f6388a6a8e95938477756142c4391b95b1`.
+
 ## 2026-12-28 — buyer inquiry publication-state boundary (verified)
 - Added HTTP integration coverage proving pending-review, needs-changes, paused, sold and deleted listings cannot receive buyer inquiries and blocked attempts are not persisted; a published listing accepts the request.
 - GitHub Actions backup #449: **275 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
