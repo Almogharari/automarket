@@ -1,3 +1,12 @@
+## 2026-12-28 — seller profile input validation and business account type (verified)
+- Hardened seller profile website validation: only parseable HTTPS URLs with a hostname and without embedded credentials are accepted. Invalid values are rejected before any profile write.
+- Fixed the authenticated user lookup to include `seller_type`; business profiles now correctly enforce a required operating city. Added HTTP integration coverage for malformed/unsafe URLs, no partial writes after rejection, business city enforcement, and preservation of an existing profile after a rejected update.
+- GitHub Actions backup #456: **279 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore, production container health and persistent storage passed.
+- Mobile WebKit #209: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is browser emulation, not physical iPhone/Safari testing.
+- Code commit: `e06e96f6388a6a8e95938477756142c4391b95b1`.
+- Permanent backup: [backup-456-e06e96f](https://github.com/Almogharari/automarket/releases/tag/backup-456-e06e96f); ZIP SHA-256 `a335e682df5bbe0f789543b0a0f8266df7fc26a84fb429901b1bb28ae5909fb4`.
+- Continue consolidated prelaunch acceptance for remaining buyer/seller flows and privacy boundaries. No paid services or public deployment.
+
 ## 2026-12-28 — buyer inquiry publication-state boundary (verified)
 - Added an HTTP regression proving buyers can submit inquiries only for currently published listings. Pending review, needs-changes, paused, sold and deleted listings reject inquiries without persisting any request; a published listing accepts the inquiry.
 - GitHub Actions backup #449: **275 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI has no local `.env`; ZIP integrity, SHA-256, clean restore and production container startup/health with persistent storage passed.
