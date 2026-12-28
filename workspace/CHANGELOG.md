@@ -1,3 +1,7 @@
+## 2026-12-28 — immediate business-team access revocation
+- Added an HTTP regression proving that removing a business admin immediately removes access to the business team and inventory, releases the occupied seat, and leaves the person's independent account and active session intact.
+- Validation is pending in GitHub Actions; do not treat this change as verified until the full suite, WebKit and release backup complete.
+
 ## v4.9.73 — session revocation account boundary (2026-12-28)
 - Added regression coverage proving logout-all invalidates all sessions for the current account and leaves other accounts signed in.
 - Validation: 268 tests passed, 0 failed, 0 skipped; Mobile WebKit #187 passed; backup #433 and clean restore verified.

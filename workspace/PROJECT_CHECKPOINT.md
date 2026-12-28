@@ -1,3 +1,7 @@
+## 2026-12-28 — immediate business-team access revocation
+- Added an HTTP regression proving that removing a business admin immediately removes access to the business team and inventory, releases the occupied seat, and leaves the person's independent account and active session intact.
+- Validation is pending in GitHub Actions; do not treat this change as verified until the full suite, WebKit and release backup complete.
+
 ## Verified continuity handoff — 2026-12-28 — v4.9.73 session revocation boundaries
 - Latest verified code commit: `f40960e33c6926b3d81a77b2b2d1ff22f1bc5c36`; application version 4.9.73.
 - Extended session security acceptance: logout-all revokes both sessions belonging to the authenticated account while preserving a separate account's active session; anonymous requests remain rejected.

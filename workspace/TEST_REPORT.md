@@ -1,3 +1,7 @@
+## 2026-12-28 — immediate business-team access revocation
+- Added an HTTP regression proving that removing a business admin immediately removes access to the business team and inventory, releases the occupied seat, and leaves the person's independent account and active session intact.
+- Validation is pending in GitHub Actions; do not treat this change as verified until the full suite, WebKit and release backup complete.
+
 ## 2026-12-28 — session revocation tenant boundary
 - Extended logout-all integration coverage to verify it revokes all active sessions for the authenticated account but does not revoke a separate user's active session.
 - Buyer private-data isolation coverage from backup #432 remains passing.
