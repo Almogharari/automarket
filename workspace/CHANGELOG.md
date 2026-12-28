@@ -1,3 +1,11 @@
+## 2026-12-28 — authentication session and login-throttling acceptance (verified)
+- Added an isolated HTTP integration test for account registration and login: session cookies are HttpOnly, SameSite=Strict, path-scoped and seven-day; raw session tokens are not stored in SQLite; each successful login creates a fresh session.
+- Verified normalized email login, generic invalid-credential responses, no session creation on failed attempts, and HTTP 429 throttling after ten login attempts without changing existing sessions.
+- GitHub Actions backup #442: **270 tests passed, 0 failed, 0 skipped**; production container startup/health, persistent database/uploads, ZIP integrity, SHA-256 and clean restore passed. Doctor reports 5 passed, 0 failed, 1 expected warning because CI has no local `.env`.
+- Mobile WebKit #196: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-442-5ccd684`; ZIP SHA-256 `8f21230f8292b54f0f0a3e7499120c30b15288451de30202aea41f7b92b2fee8`.
+- Next: continue consolidated prelaunch acceptance, focusing on remaining account-security and end-to-end buyer/seller journeys. No paid services or public deployment.
+
 ## 2026-12-28 — business-team access revocation and inquiry isolation (verified)
 - Regression confirms a removed team member loses business inventory, private photo and seller-inquiry access; listing edits, status changes, deletion, photo upload/reorder/delete and inquiry updates are denied. Business listing/photo/inquiry data remain unchanged.
 - Removing a member clears their inquiry assignment and records the assignment release in the business inquiry history. The member's independent account and session remain active, and the business seat is released.
