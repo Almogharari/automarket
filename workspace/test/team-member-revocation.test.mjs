@@ -53,6 +53,8 @@ test('removing a business team member immediately removes tenant access and rele
   await writeFile(join(temp, 'uploads', imageId + '.png'), pngBytes());
   db.prepare('INSERT INTO inquiries(id,listing_id,name,phone,message,created_at) VALUES(?,?,?,?,?,?)')
     .run(inquiryId, listingId, 'Buyer', '0507654321', 'Interested in the vehicle', now);
+  db.prepare('INSERT INTO inquiry_assignments(inquiry_id,owner_id,assignee_id,assigned_by,assigned_at) VALUES(?,?,?,?,?)')
+    .run(inquiryId, ownerId, memberId, ownerId, now);
 
   try {
     const before = await fetch(base + '/api/me/team', { headers: member.headers });
