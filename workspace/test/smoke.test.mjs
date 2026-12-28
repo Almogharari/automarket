@@ -1851,3 +1851,89 @@ test('v4.9.72 seller review notifications provide status-aware actions and mark 
   assert.ok(page.includes("encodeURIComponent(notificationId)+'/read'"));
   assert.ok(page.includes("await document.querySelector('#myListings')?.onclick?.()"));
 });
+
+
+test('v4.9.73 buyer private data stays isolated across accounts', async () => {
+  const now = new Date().toISOString();
+  const makeAccount = (label) => {
+    const id = randomUUID(), token = randomBytes(32).toString('base64url');
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+      .run(id, label, `${label.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${id}@example.test`, '0501234567', 'test-only', now);
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(createHash('sha256').update(token).digest('hex'), id, new Date(Date.now() + 86400000).toISOString(), now);
+    return { id, cookie: `am_session=${token}` };
+  };
+  const seller = makeAccount('Privacy Seller');
+  const buyerA = makeAccount('Privacy Buyer A');
+  const buyerB = makeAccount('Privacy Buyer B');
+  const listingId = randomUUID(), notificationId = randomUUID();
+  let savedSearchId;
+  try {
+    db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)")
+      .run(listingId, 'Toyota', 'Corolla', 2021, 85000, 45000, 1, 'Haifa', 'Privacy isolation test', '0501234567', now, seller.id);
+    const savedResponse = await fetch(base + '/api/me/saved-searches', {
+      method: 'POST', headers: { cookie: buyerA.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ name: 'חיפוש פרטי', filters: { make: 'Toyota' } })
+    });
+    assert.equal(savedResponse.status, 201);
+    savedSearchId = (await savedResponse.json()).id;
+    const favoriteResponse = await fetch(base + '/api/me/favorites', {
+      method: 'POST', headers: { cookie: buyerA.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ listing_id: listingId })
+    });
+    assert.equal(favoriteResponse.status, 201);
+    db.prepare('INSERT INTO notifications(id,user_id,listing_id,type,title,message,created_at) VALUES(?,?,?,?,?,?,?)')
+      .run(notificationId, buyerA.id, listingId, 'listing_update', 'התראה פרטית', 'הודעה לחשבון א׳ בלבד', now);
+
+    const [aSearches, bSearches, aFavorites, bFavorites, bNotifications] = await Promise.all([
+      fetch(base + '/api/me/saved-searches', { headers: { cookie: buyerA.cookie } }).then(r => r.json()),
+      fetch(base + '/api/me/saved-searches', { headers: { cookie: buyerB.cookie } }).then(r => r.json()),
+      fetch(base + '/api/me/favorites', { headers: { cookie: buyerA.cookie } }).then(r => r.json()),
+      fetch(base + '/api/me/favorites', { headers: { cookie: buyerB.cookie } }).then(r => r.json()),
+      fetch(base + '/api/me/notifications', { headers: { cookie: buyerB.cookie } }).then(r => r.json())
+    ]);
+    assert.deepEqual(aSearches.items.map(item => item.id), [savedSearchId]);
+    assert.deepEqual(bSearches.items, [], 'another buyer must not see saved searches');
+    assert.deepEqual(aFavorites.items.map(item => item.id), [listingId]);
+    assert.deepEqual(bFavorites.items, [], 'another buyer must not see private favorite notes or tracking');
+    assert.equal(bNotifications.items.some(item => item.id === notificationId), false, 'another buyer must not see private notifications');
+
+    const foreignSearchUpdate = await fetch(base + `/api/me/saved-searches/${savedSearchId}`, {
+      method: 'PATCH', headers: { cookie: buyerB.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ name: 'שינוי זר' })
+    });
+    assert.equal(foreignSearchUpdate.status, 404);
+    const foreignSearchDelete = await fetch(base + `/api/me/saved-searches/${savedSearchId}`, {
+      method: 'DELETE', headers: { cookie: buyerB.cookie }
+    });
+    assert.equal(foreignSearchDelete.status, 404);
+    const foreignFavoriteUpdate = await fetch(base + `/api/me/favorites/${listingId}`, {
+      method: 'PATCH', headers: { cookie: buyerB.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ note: 'אסור לראות או לשנות' })
+    });
+    assert.equal(foreignFavoriteUpdate.status, 404);
+    const foreignFavoriteDelete = await fetch(base + `/api/me/favorites/${listingId}`, {
+      method: 'DELETE', headers: { cookie: buyerB.cookie }
+    });
+    assert.equal(foreignFavoriteDelete.status, 200);
+    const foreignNotificationRead = await fetch(base + `/api/me/notifications/${notificationId}/read`, {
+      method: 'POST', headers: { cookie: buyerB.cookie }
+    });
+    assert.equal((await foreignNotificationRead.json()).updated, 0);
+    const foreignNotificationDelete = await fetch(base + `/api/me/notifications/${notificationId}`, {
+      method: 'DELETE', headers: { cookie: buyerB.cookie }
+    });
+    assert.equal((await foreignNotificationDelete.json()).deleted, 0);
+
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE user_id=? AND listing_id=?').get(buyerA.id, listingId).n, 1);
+    assert.equal(db.prepare('SELECT name FROM saved_searches WHERE id=? AND user_id=?').get(savedSearchId, buyerA.id).name, 'חיפוש פרטי');
+    assert.equal(db.prepare('SELECT read_at FROM notifications WHERE id=? AND user_id=?').get(notificationId, buyerA.id).read_at, null);
+  } finally {
+    db.prepare('DELETE FROM notifications WHERE id=?').run(notificationId);
+    db.prepare('DELETE FROM favorites WHERE listing_id=?').run(listingId);
+    if (savedSearchId) db.prepare('DELETE FROM saved_searches WHERE id=?').run(savedSearchId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(seller.id, buyerA.id, buyerB.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(seller.id, buyerA.id, buyerB.id);
+  }
+});
