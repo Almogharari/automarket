@@ -270,3 +270,41 @@ test('buyer sent inquiries and seller inquiry mutations are isolated by account 
     db.prepare('DELETE FROM users WHERE id IN (?,?,?,?)').run(sellerA.id, sellerB.id, buyerA.id, buyerB.id);
   }
 });
+
+
+test('buyer inquiry rate limit is scoped per account and does not persist blocked requests', async () => {
+  const buyerA = createUser(randomUUID(), 'Inquiry Rate Buyer A');
+  const buyerB = createUser(randomUUID(), 'Inquiry Rate Buyer B');
+  const seller = createUser(randomUUID(), 'Inquiry Rate Seller');
+  const listingIds = Array.from({ length: 16 }, () => randomUUID());
+  const now = new Date().toISOString();
+  for (const id of listingIds) createListing(id, seller.id);
+
+  const submit = (buyer, listingId, index) => fetch(base + '/api/inquiries', {
+    method: 'POST',
+    headers: buyer.headers,
+    body: JSON.stringify({ listing_id: listingId, message: `Please send more details about this vehicle, request ${index}.` })
+  });
+
+  try {
+    for (let index = 0; index < 15; index++) {
+      const response = await submit(buyerA, listingIds[index], index);
+      assert.equal(response.status, 201, `buyer A inquiry ${index + 1} is accepted`);
+    }
+
+    const blocked = await submit(buyerA, listingIds[15], 15);
+    assert.equal(blocked.status, 429);
+    assert.equal((await blocked.json()).error, 'rate_limited');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE buyer_id=?').get(buyerA.id).n, 15,
+      'the rate-limited request is not persisted');
+
+    const independent = await submit(buyerB, listingIds[15], 15);
+    assert.equal(independent.status, 201, 'another buyer retains an independent rate-limit allowance');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE buyer_id=?').get(buyerB.id).n, 1);
+  } finally {
+    db.prepare('DELETE FROM inquiries WHERE listing_id IN (' + listingIds.map(() => '?').join(',') + ')').run(...listingIds);
+    db.prepare('DELETE FROM listings WHERE id IN (' + listingIds.map(() => '?').join(',') + ')').run(...listingIds);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?,?)').run(buyerA.id, buyerB.id, seller.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(buyerA.id, buyerB.id, seller.id);
+  }
+});
