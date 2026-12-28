@@ -129,3 +129,15 @@ test('public search remains case-insensitive after Unicode normalization', async
     assert.equal((await response.json()).items.some(x=>x.id===id),true);
   } finally { db.prepare('DELETE FROM listings WHERE id=?').run(id); }
 });
+
+test('public search rejects malformed maximum-owner filters instead of silently returning misleading empty results', async () => {
+  for (const value of ['abc', '-1', '101', '1.5', 'Infinity']) {
+    const response = await fetch(`${base}/api/listings?maxOwners=${encodeURIComponent(value)}`);
+    assert.equal(response.status, 400, `invalid maxOwners value ${value} is rejected`);
+    const payload = await response.json();
+    assert.equal(payload.error, 'invalid_search_filter');
+    assert.equal(payload.field, 'maxOwners');
+  }
+  const valid = await fetch(`${base}/api/listings?maxOwners=0`);
+  assert.equal(valid.status, 200, 'zero is a valid maximum-owner filter');
+});
