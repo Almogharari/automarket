@@ -39,7 +39,7 @@ function createAccount(id, name, sellerType = 'private', plan = '') {
 }
 
 test('removing a business team member immediately removes tenant access and releases the seat without disabling their account', async () => {
-  const ownerId = randomUUID(), memberId = randomUUID(), listingId = randomUUID(), imageId = randomUUID();
+  const ownerId = randomUUID(), memberId = randomUUID(), listingId = randomUUID(), imageId = randomUUID(), inquiryId = randomUUID();
   const owner = createAccount(ownerId, 'Revocation Business', 'business', 'basic');
   const member = createAccount(memberId, 'Former Business Admin');
   const now = new Date().toISOString();
@@ -51,6 +51,8 @@ test('removing a business team member immediately removes tenant access and rele
     .run(imageId, listingId, ownerId, 'image/png', '.png', 128, now, `revoked-${imageId}`, 0);
   await mkdir(join(temp, 'uploads'), { recursive: true });
   await writeFile(join(temp, 'uploads', imageId + '.png'), pngBytes());
+  db.prepare('INSERT INTO inquiries(id,listing_id,name,phone,message,created_at) VALUES(?,?,?,?,?,?)')
+    .run(inquiryId, listingId, 'Buyer', '0507654321', 'Interested in the vehicle', now);
 
   try {
     const before = await fetch(base + '/api/me/team', { headers: member.headers });
@@ -72,6 +74,17 @@ test('removing a business team member immediately removes tenant access and rele
       'former member cannot see the business owner inventory');
     assert.equal((await fetch(base + `/media/${imageId}`, { headers: member.headers })).status, 404,
       'former member cannot preview a private business listing photo after removal');
+    const formerMemberInbox = await fetch(base + '/api/me/inquiries', { headers: member.headers });
+    assert.equal(formerMemberInbox.status, 200);
+    assert.equal((await formerMemberInbox.json()).items.some(item => item.id === inquiryId), false,
+      'former member cannot see the business inquiry inbox after removal');
+    const formerMemberInquiryUpdate = await fetch(base + `/api/me/inquiries/${inquiryId}`, {
+      method: 'PATCH', headers: member.headers, body: JSON.stringify({ status: 'closed' })
+    });
+    assert.equal(formerMemberInquiryUpdate.status, 404,
+      'former member cannot update a business inquiry after removal');
+    assert.equal(db.prepare('SELECT seller_status FROM inquiries WHERE id=?').get(inquiryId).seller_status, 'new',
+      'former-member inquiry mutation leaves the business inquiry unchanged');
     const photoUpload = await fetch(base + `/api/me/listings/${listingId}/images`, {
       method: 'POST', headers: { cookie: member.headers.cookie, 'content-type': 'application/octet-stream' }, body: pngBytes()
     });
@@ -117,6 +130,7 @@ test('removing a business team member immediately removes tenant access and rele
     assert.equal((await memberAccount.json()).user.id, memberId,
       'removal revokes business access but does not delete or disable the member account');
   } finally {
+    db.prepare('DELETE FROM inquiries WHERE id=?').run(inquiryId);
     db.prepare('DELETE FROM listing_images WHERE id=?').run(imageId);
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
     db.prepare('DELETE FROM seller_team_members WHERE owner_id=? OR user_id=?').run(ownerId, memberId);
