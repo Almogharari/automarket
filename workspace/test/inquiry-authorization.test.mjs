@@ -339,8 +339,8 @@ test('buyers can inquire only on currently published listings', async () => {
     assert.equal(accepted.status, 201, 'a published listing accepts a valid buyer inquiry');
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE listing_id=? AND buyer_id=?').get(publishedId, buyer.id).n, 1);
   } finally {
-    db.prepare('DELETE FROM inquiries WHERE listing_id IN (${[...listingIds, publishedId].map(() => '?').join(',')})').run(...listingIds, publishedId);
-    db.prepare('DELETE FROM listings WHERE id IN (${[...listingIds, publishedId].map(() => '?').join(',')})').run(...listingIds, publishedId);
+    db.prepare('DELETE FROM inquiries WHERE listing_id IN (?,?,?,?,?,?)').run(...listingIds, publishedId);
+    db.prepare('DELETE FROM listings WHERE id IN (?,?,?,?,?,?)').run(...listingIds, publishedId);
     db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(buyer.id, seller.id);
     db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyer.id, seller.id);
   }
