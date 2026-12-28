@@ -1,12 +1,8 @@
-## 2026-12-28 — business-team access revocation (verified)
-- Regression confirms removing a business admin immediately removes business-team access and business inventory visibility, releases the seat, and preserves the former member's independent account and session.
-- GitHub Actions backup #434: 269 tests passed, 0 failed; container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
-- Mobile WebKit #188 passed: iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device acceptance.
-- Permanent backup: `backup-434-78563e8`.
-
-## Pending validation — 2026-12-28 — business-team access revocation
-- Source change prepared on top of `6c26bcd45c9dfe423f90675a2743f945eb5d19dd`: regression coverage for immediate access removal, seat release, and preservation of the former member's independent account.
-- GitHub Actions validation and permanent backup are pending. Continue only after inspecting all jobs and the resulting release.
+## 2026-12-28 — business-team access revocation and photo authorization (verified)
+- Expanded regression coverage: after removal from a business, a former member cannot access private listing photos, upload photos, reorder them, delete them, edit the listing, change its status or delete it. The business listing and photo remain unchanged; the former member's independent account and session remain active.
+- GitHub Actions backup #439: **269 tests passed, 0 failed, 0 skipped**; environment doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #193: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-439-e4f02bb`; ZIP SHA-256 `c883474d6b1cf8ae0bbabecd06606ecc0fe1cd6021f7520e9dafe5d2bb54a3c6`.
 
 ## Verified continuity handoff — 2026-12-28 — v4.9.73 session revocation boundaries
 - Latest verified code commit: `f40960e33c6926b3d81a77b2b2d1ff22f1bc5c36`; application version 4.9.73.

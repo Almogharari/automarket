@@ -1,12 +1,8 @@
-## 2026-12-28 — business-team access revocation (verified)
-- Regression confirms removing a business admin immediately removes business-team access and business inventory visibility, releases the seat, and preserves the former member's independent account and session.
-- GitHub Actions backup #434: 269 tests passed, 0 failed; container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
-- Mobile WebKit #188 passed: iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical-device acceptance.
-- Permanent backup: `backup-434-78563e8`.
-
-## 2026-12-28 — immediate business-team access revocation
-- Added an HTTP regression proving that removing a business admin immediately removes access to the business team and inventory, releases the occupied seat, and leaves the person's independent account and active session intact.
-- Validation is pending in GitHub Actions; do not treat this change as verified until the full suite, WebKit and release backup complete.
+## 2026-12-28 — business-team access revocation and photo authorization (verified)
+- Expanded regression coverage: after removal from a business, a former member cannot access private listing photos, upload photos, reorder them, delete them, edit the listing, change its status or delete it. The business listing and photo remain unchanged; the former member's independent account and session remain active.
+- GitHub Actions backup #439: **269 tests passed, 0 failed, 0 skipped**; environment doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #193: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-439-e4f02bb`; ZIP SHA-256 `c883474d6b1cf8ae0bbabecd06606ecc0fe1cd6021f7520e9dafe5d2bb54a3c6`.
 
 ## v4.9.73 — session revocation account boundary (2026-12-28)
 - Added regression coverage proving logout-all invalidates all sessions for the current account and leaves other accounts signed in.
