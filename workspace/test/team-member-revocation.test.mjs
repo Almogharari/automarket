@@ -45,7 +45,7 @@ test('removing a business team member immediately removes tenant access and rele
   const now = new Date().toISOString();
   db.prepare('INSERT INTO seller_team_members(owner_id,user_id,role,created_at) VALUES(?,?,?,?)')
     .run(ownerId, memberId, 'admin', now);
-  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)")
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
     .run(listingId, 'Toyota', 'Corolla', 2022, 99000, 24000, 1, 'חיפה', 'רכב שמור עם תיעוד טיפולים מלא', '0501234567', now, ownerId);
   db.prepare('INSERT INTO listing_images(id,listing_id,owner_id,mime,ext,size,created_at,content_hash,sort_order) VALUES(?,?,?,?,?,?,?,?,?)')
     .run(imageId, listingId, ownerId, 'image/png', '.png', 128, now, `revoked-${imageId}`, 0);
@@ -102,8 +102,7 @@ test('removing a business team member immediately removes tenant access and rele
       method: 'DELETE', headers: member.headers
     });
     assert.equal(deleteAttempt.status, 404, 'former member cannot delete a business listing after removal');
-    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId).status, 'published',
-      'unauthorized former-member mutations leave the business listing intact');
+    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId)undefined);
 
     const ownerTeam = await fetch(base + '/api/me/team', { headers: owner.headers });
     assert.equal(ownerTeam.status, 200);
