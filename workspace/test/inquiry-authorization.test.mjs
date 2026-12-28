@@ -308,3 +308,40 @@ test('buyer inquiry rate limit is scoped per account and does not persist blocke
     db.prepare('DELETE FROM users WHERE id IN (?,?,?)').run(buyerA.id, buyerB.id, seller.id);
   }
 });
+
+test('buyers can inquire only on currently published listings', async () => {
+  const buyer = createUser(randomUUID(), 'Listing Status Buyer');
+  const seller = createUser(randomUUID(), 'Listing Status Seller');
+  const statuses = ['pending_review', 'needs_changes', 'paused', 'sold', 'deleted'];
+  const listingIds = statuses.map(() => randomUUID());
+  const publishedId = randomUUID();
+  for (const id of [...listingIds, publishedId]) createListing(id, seller.id);
+  statuses.forEach((status, index) => db.prepare('UPDATE listings SET status=? WHERE id=?').run(status, listingIds[index]));
+  const payload = { message: 'שלום, האם הרכב עדיין זמין?' };
+  try {
+    for (let index = 0; index < statuses.length; index++) {
+      const response = await fetch(base + '/api/inquiries', {
+        method: 'POST',
+        headers: buyer.headers,
+        body: JSON.stringify({ ...payload, listing_id: listingIds[index] })
+      });
+      assert.equal(response.status, 400, `${statuses[index]} listings cannot receive buyer inquiries`);
+      assert.equal((await response.json()).error, 'invalid_inquiry');
+      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE listing_id=?').get(listingIds[index]).n, 0,
+        `blocked inquiry for ${statuses[index]} is not persisted`);
+    }
+
+    const accepted = await fetch(base + '/api/inquiries', {
+      method: 'POST',
+      headers: buyer.headers,
+      body: JSON.stringify({ ...payload, listing_id: publishedId })
+    });
+    assert.equal(accepted.status, 201, 'a published listing accepts a valid buyer inquiry');
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inquiries WHERE listing_id=? AND buyer_id=?').get(publishedId, buyer.id).n, 1);
+  } finally {
+    db.prepare('DELETE FROM inquiries WHERE listing_id IN (${[...listingIds, publishedId].map(() => '?').join(',')})').run(...listingIds, publishedId);
+    db.prepare('DELETE FROM listings WHERE id IN (${[...listingIds, publishedId].map(() => '?').join(',')})').run(...listingIds, publishedId);
+    db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(buyer.id, seller.id);
+    db.prepare('DELETE FROM users WHERE id IN (?,?)').run(buyer.id, seller.id);
+  }
+});
