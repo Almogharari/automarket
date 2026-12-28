@@ -119,7 +119,7 @@ test('seller profile rejects malformed or credential-bearing website URLs withou
   const url = `${base}/api/me/seller-profile`;
   const profile = { business_name: 'פרופיל תקין', city: 'חיפה', about: 'תיאור', public_phone: false };
   try {
-    for (const website of ['https://', 'https:///missing-host', 'http://seller.example.test', 'https://user:password@seller.example.test']) {
+    for (const website of ['https://', 'https://?missing-host', 'http://seller.example.test', 'https://user:password@seller.example.test']) {
       const response = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ ...profile, website }) });
       assert.equal(response.status, 400, `reject unsafe or malformed URL: ${website}`);
       assert.equal((await response.json()).error, 'invalid_website');
