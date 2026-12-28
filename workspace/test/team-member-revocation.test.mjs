@@ -1,6 +1,6 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -8,6 +8,7 @@ import { randomBytes, randomUUID, createHash } from 'node:crypto';
 
 let server, db, base, temp;
 const digest = value => createHash('sha256').update(value).digest('hex');
+const pngBytes = () => { const bytes = Buffer.alloc(128); Buffer.from([137,80,78,71,13,10,26,10]).copy(bytes); return bytes; };
 
 before(async () => {
   temp = await mkdtemp(join(tmpdir(), 'automarket-team-revocation-'));
@@ -38,7 +39,7 @@ function createAccount(id, name, sellerType = 'private', plan = '') {
 }
 
 test('removing a business team member immediately removes tenant access and releases the seat without disabling their account', async () => {
-  const ownerId = randomUUID(), memberId = randomUUID(), listingId = randomUUID();
+  const ownerId = randomUUID(), memberId = randomUUID(), listingId = randomUUID(), imageId = randomUUID();
   const owner = createAccount(ownerId, 'Revocation Business', 'business', 'basic');
   const member = createAccount(memberId, 'Former Business Admin');
   const now = new Date().toISOString();
@@ -46,6 +47,10 @@ test('removing a business team member immediately removes tenant access and rele
     .run(ownerId, memberId, 'admin', now);
   db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'published',?,?)")
     .run(listingId, 'Toyota', 'Corolla', 2022, 99000, 24000, 1, 'חיפה', 'רכב שמור עם תיעוד טיפולים מלא', '0501234567', now, ownerId);
+  db.prepare('INSERT INTO listing_images(id,listing_id,owner_id,mime,ext,size,created_at,content_hash,sort_order) VALUES(?,?,?,?,?,?,?,?,?)')
+    .run(imageId, listingId, ownerId, 'image/png', '.png', 128, now, `revoked-${imageId}`, 0);
+  await mkdir(join(temp, 'uploads'), { recursive: true });
+  await writeFile(join(temp, 'uploads', imageId + '.png'), pngBytes());
 
   try {
     const before = await fetch(base + '/api/me/team', { headers: member.headers });
@@ -65,6 +70,19 @@ test('removing a business team member immediately removes tenant access and rele
     assert.equal(formerMemberInventory.status, 200);
     assert.equal((await formerMemberInventory.json()).items.some(item => item.id === listingId), false,
       'former member cannot see the business owner inventory');
+    assert.equal((await fetch(base + `/media/${imageId}`, { headers: member.headers })).status, 404,
+      'former member cannot preview a private business listing photo after removal');
+    const photoUpload = await fetch(base + `/api/me/listings/${listingId}/images`, {
+      method: 'POST', headers: { cookie: member.headers.cookie, 'content-type': 'application/octet-stream' }, body: pngBytes()
+    });
+    assert.equal(photoUpload.status, 404, 'former member cannot upload photos to the business listing after removal');
+    const photoOrder = await fetch(base + `/api/me/listings/${listingId}/images/order`, {
+      method: 'PUT', headers: member.headers, body: JSON.stringify({ image_ids: [imageId] })
+    });
+    assert.equal(photoOrder.status, 404, 'former member cannot reorder business listing photos after removal');
+    const photoDelete = await fetch(base + `/api/me/images/${imageId}`, { method: 'DELETE', headers: member.headers });
+    assert.equal(photoDelete.status, 404, 'former member cannot delete business listing photos after removal');
+    assert.ok(db.prepare('SELECT 1 FROM listing_images WHERE id=?').get(imageId), 'unauthorized photo mutations preserve the business image');
 
     const editAttempt = await fetch(base + `/api/me/listings/${listingId}`, {
       method: 'PUT', headers: member.headers,
@@ -98,6 +116,7 @@ test('removing a business team member immediately removes tenant access and rele
     assert.equal((await memberAccount.json()).user.id, memberId,
       'removal revokes business access but does not delete or disable the member account');
   } finally {
+    db.prepare('DELETE FROM listing_images WHERE id=?').run(imageId);
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
     db.prepare('DELETE FROM seller_team_members WHERE owner_id=? OR user_id=?').run(ownerId, memberId);
     db.prepare('DELETE FROM sessions WHERE user_id IN (?,?)').run(ownerId, memberId);
