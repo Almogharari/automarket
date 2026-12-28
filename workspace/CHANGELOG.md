@@ -1,8 +1,9 @@
-## 2026-12-28 — business-team access revocation and photo authorization (verified)
-- Expanded regression coverage: after removal from a business, a former member cannot access private listing photos, upload photos, reorder them, delete them, edit the listing, change its status or delete it. The business listing and photo remain unchanged; the former member's independent account and session remain active.
-- GitHub Actions backup #439: **269 tests passed, 0 failed, 0 skipped**; environment doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
-- Mobile WebKit #193: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
-- Permanent backup: `backup-439-e4f02bb`; ZIP SHA-256 `c883474d6b1cf8ae0bbabecd06606ecc0fe1cd6021f7520e9dafe5d2bb54a3c6`.
+## 2026-12-28 — business-team access revocation and inquiry isolation (verified)
+- Regression confirms a removed team member loses business inventory, private photo and seller-inquiry access; listing edits, status changes, deletion, photo upload/reorder/delete and inquiry updates are denied. Business listing/photo/inquiry data remain unchanged.
+- Removing a member clears their inquiry assignment and records the assignment release in the business inquiry history. The member's independent account and session remain active, and the business seat is released.
+- GitHub Actions backup #441: **269 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source checks, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #195: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: `backup-441-ca5810a`; ZIP SHA-256 `9a102e479803e1ed175fbbe4d4590b45e114ec090f5e163423b3078845e0dd89`.
 
 ## v4.9.73 — session revocation account boundary (2026-12-28)
 - Added regression coverage proving logout-all invalidates all sessions for the current account and leaves other accounts signed in.
