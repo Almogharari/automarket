@@ -175,6 +175,17 @@ test('public listing detail is available only after approval and exposes seller 
     assert.equal(publicItem.disclosure.known_faults, 'שריטה בפגוש לפי הצהרת המוכר');
     assert.equal(publicItem.verification.status, 'not_verified');
 
+    const searchResponse = await fetch(`${base}/api/listings?q=Octavia`);
+    assert.equal(searchResponse.status, 200);
+    const searchItem = (await searchResponse.json()).items.find(item => item.id === listingId);
+    assert.ok(searchItem, 'the approved listing is available in public search');
+    assert.equal(searchItem.seller_id, userId, 'public seller-profile identity remains available');
+    assert.equal(
+      Object.keys(searchItem).some(key => /phone|email|password|token/i.test(key)),
+      false,
+      'public search results never expose seller contact or authentication fields'
+    );
+
     const ownerResponse = await fetch(detailUrl, { headers: sellerHeaders });
     assert.equal(ownerResponse.status, 200);
     assert.equal((await ownerResponse.json()).item.is_own, 1);
