@@ -655,3 +655,10 @@
 - Added an HTTP concurrency regression test that submits two listing creations simultaneously when a private seller has one remaining slot.
 - Confirms exactly one request succeeds, the other receives `listing_quota_reached`, and the persisted inventory remains exactly at the five-listing quota.
 - No package limits or seller workflows changed.
+
+
+## v4.9.73 — public search seller-contact privacy regression
+- Extended the public listing detail acceptance journey to verify that public search results never expose seller phone, email, password or session-token fields.
+- Validation: PASS — 275 tests, 0 failed, 0 skipped; doctor 5 passed / 1 expected missing-local-`.env` warning; UI structural check, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #203 passed (iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors); physical iPhone/Safari remains untested.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99.

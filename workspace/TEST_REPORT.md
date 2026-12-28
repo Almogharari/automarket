@@ -715,3 +715,11 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - `npm run validate`: PASS — 207 passed, 0 failed, 0 skipped.
 - GitHub Actions run #173 completed successfully; backup ZIP, SHA-256, clean restore and secondary artifact verified.
 - Physical iPhone Safari and interactive browser acceptance remain unverified.
+
+
+## 2026-12-28 — Public search seller-contact privacy
+- Added an HTTP integration regression to the approved public listing detail journey: the same listing must appear in public search, preserve its seller-profile identity, and omit all phone, email, password and session-token fields.
+- GitHub Actions backup #450: **275 passed, 0 failed, 0 skipped**. Doctor: 5 passed / 1 expected missing-local-`.env` warning. UI check: 4 inline scripts, 198 unique IDs. Production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #203 passed: iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
+- ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.

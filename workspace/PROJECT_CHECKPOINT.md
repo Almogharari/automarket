@@ -457,3 +457,13 @@
 - Continue with buyer/seller marketplace flow gaps discovered by inspecting existing UI and tests; do not rebuild completed inquiry status or reminder features.
 - Keep seller tools intentionally simple. No CRM workflow, employee/task management or analytics expansion.
 - Next useful browser batch: verify seller notification navigation from the actual inbox to the relevant inquiry, and validate account/privacy boundaries for inquiry follow-up.
+
+
+## Verified continuity handoff — 2026-12-28 — v4.9.73
+- Latest validated code commit: `259ab99c71499ab36d137f3a0f250eaa641b47ae`.
+- Public listing search regression coverage now verifies that approved search results expose no seller phone, email, password or session-token fields while retaining the public seller-profile identity.
+- GitHub Actions backup #450: **275 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; UI structural check passed (4 inline scripts, 198 unique IDs); production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #203: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
+- Workspace ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
+- The validated source and test are on `main`; no production deployment or paid provider was activated.

@@ -254,3 +254,13 @@ Continue development, validation and source backups through GitHub Actions witho
 - Run validation in GitHub Actions with Node.js 22+; the user's Windows machine does not have npm.
 - After each meaningful batch, add regression tests, update handoff docs, wait for every workflow and verify ZIP + SHA-256.
 - Chat length limits cannot be disabled; durable GitHub state and release backups make the project recoverable.
+
+
+## Verified continuity handoff — 2026-12-28 — v4.9.73
+- Latest validated code commit: `259ab99c71499ab36d137f3a0f250eaa641b47ae`.
+- Public listing search regression coverage now verifies that approved search results expose no seller phone, email, password or session-token fields while retaining the public seller-profile identity.
+- GitHub Actions backup #450: **275 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; UI structural check passed (4 inline scripts, 198 unique IDs); production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #203: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
+- Workspace ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
+- The validated source and test are on `main`; no production deployment or paid provider was activated.
