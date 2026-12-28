@@ -66,6 +66,27 @@ test('removing a business team member immediately removes tenant access and rele
     assert.equal((await formerMemberInventory.json()).items.some(item => item.id === listingId), false,
       'former member cannot see the business owner inventory');
 
+    const editAttempt = await fetch(base + `/api/me/listings/${listingId}`, {
+      method: 'PUT', headers: member.headers,
+      body: JSON.stringify({
+        make: 'Toyota', model: 'Corolla', year: 2022, price: 97000, mileage: 25000,
+        owners: 1, city: 'חיפה', description: 'רכב שמור עם תיעוד טיפולים מלא',
+        phone: '0501234567',
+        disclosure: { accident_history: 'unknown', service_history: 'unknown', test_until: '', known_faults: '' }
+      })
+    });
+    assert.equal(editAttempt.status, 404, 'former member cannot edit a business listing after removal');
+    const statusAttempt = await fetch(base + `/api/me/listings/${listingId}/status`, {
+      method: 'PATCH', headers: member.headers, body: JSON.stringify({ action: 'pause' })
+    });
+    assert.equal(statusAttempt.status, 404, 'former member cannot change a business listing status after removal');
+    const deleteAttempt = await fetch(base + `/api/me/listings/${listingId}`, {
+      method: 'DELETE', headers: member.headers
+    });
+    assert.equal(deleteAttempt.status, 404, 'former member cannot delete a business listing after removal');
+    assert.equal(db.prepare('SELECT status,price FROM listings WHERE id=?').get(listingId).status, 'published',
+      'unauthorized former-member mutations leave the business listing intact');
+
     const ownerTeam = await fetch(base + '/api/me/team', { headers: owner.headers });
     assert.equal(ownerTeam.status, 200);
     const teamData = await ownerTeam.json();
