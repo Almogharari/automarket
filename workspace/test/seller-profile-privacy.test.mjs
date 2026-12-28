@@ -153,9 +153,9 @@ test('business seller profile requires an operating city and preserves an existi
     });
     assert.equal(response.status, 400);
     assert.equal((await response.json()).error, 'city_required');
-    assert.deepEqual(db.prepare('SELECT business_name,city FROM seller_profiles WHERE user_id=?').get(userId), {
-      business_name: 'עסק קיים', city: 'חיפה'
-    });
+    const saved = db.prepare('SELECT business_name,city FROM seller_profiles WHERE user_id=?').get(userId);
+    assert.equal(saved.business_name, 'עסק קיים');
+    assert.equal(saved.city, 'חיפה');
   } finally {
     db.prepare('DELETE FROM seller_profiles WHERE user_id=?').run(userId);
     db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
