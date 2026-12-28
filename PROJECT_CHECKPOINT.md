@@ -1,3 +1,11 @@
+## Verified continuity handoff — 2026-12-28 — v4.9.73 buyer privacy isolation
+- Latest verified code commit: `d8e934df27d177ffcdbfa5be494226813f47a200`; application version 4.9.73.
+- Added an end-to-end account-isolation regression covering saved searches, favorites and their private tracking, notifications, and cross-account update/delete/read attempts. Another buyer cannot read or alter another account's private data; owner data remains unchanged.
+- GitHub Actions backup #432: **268 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (CI has no local `.env`); UI/source and continuity checks passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #186: **PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari acceptance.
+- Permanent backup: [backup-432-d8e934d](https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d); ZIP `AutoMarket_v4_9_73_workspace.zip` (5,171,948 bytes), SHA-256 `bc793a3d01190903415c4dd52b04c416bcb1e6c4470a7eb691f63c331a676fa1`.
+- Next: continue prelaunch acceptance with remaining buyer/seller journeys and account/session boundaries. No paid services or public deployment.
+
 ## Verified continuity handoff — 2026-12-27 — v4.9.73 concurrent invitation protection
 - Latest verified code commit: `db5e3ba6775a3c1736aada5d0d6f9d319a9605cc`; application version 4.9.73.
 - Fixed a race in business-team invitations: duplicate email checks now run again inside the serialized SQLite write transaction, so two simultaneous requests cannot create duplicate pending invitations or reserve two seats for one address.

@@ -1,3 +1,9 @@
+## v4.9.73 — buyer private-data isolation acceptance (2026-12-28)
+- Added end-to-end account-isolation coverage for saved searches, favorites/private buyer tracking and notifications.
+- Cross-account reads and mutations are denied or leave the owner's private data unchanged.
+- Validation: 268 tests passed, 0 failed, 0 skipped; Mobile WebKit #186 passed; backup #432 and clean restore verified.
+- Permanent backup: [backup-432-d8e934d](https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d).
+
 ## v4.9.73 — concurrent business invitation race protection (2026-12-27)
 - Duplicate pending invitations are rechecked inside the serialized write transaction; concurrent duplicate requests can no longer create multiple pending invites or reserve extra seats.
 - Added an HTTP concurrency regression confirming one invite is created and one seat is reserved.

@@ -1,16 +1,9 @@
 ## Latest verified development batch — v4.9.73
-- Fixed concurrent duplicate team invitations: one email can reserve only one pending seat, even when two invitation requests arrive simultaneously.
-- GitHub Actions backup #431: **267 tests passed, 0 failed, 0 skipped**; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
-- Mobile WebKit #185: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-431-db5e3ba
-- ZIP SHA-256: `ca543cafa31c497dddd7d21f91919ba67a83915b9829ce83d2922a168bbd87f9`.
-- Seller receives an in-app notification when a listing is approved and published.
-- Review notifications route to edit/resubmit for corrections, create a corrected listing after rejection, or view the listing after approval; actions mark the notification as read and refresh the unread count.
-- Notification preferences are respected. No paid services or public deployment added.
-- GitHub Actions backup #381: **257 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning (no local `.env`); continuity check passed; production container, persistent storage, ZIP integrity and clean restore passed.
-- Mobile WebKit #135: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
-- Release: https://github.com/Almogharari/automarket/releases/tag/backup-381-b2bb68d
-- ZIP SHA-256: `949e9ca0f969173f05d320b4aedb5ab0492999cba9edd6bf0c41c8a8ddd0f4ab`.
+- Added cross-account privacy acceptance for buyer saved searches, favorites/private tracking and notifications.
+- GitHub Actions backup #432: **268 tests passed, 0 failed, 0 skipped**; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #186: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d
+- ZIP SHA-256: `bc793a3d01190903415c4dd52b04c416bcb1e6c4470a7eb691f63c331a676fa1`.
 
 # AutoMarket v4.9.71
 

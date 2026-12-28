@@ -1,3 +1,10 @@
+## 2026-12-28 — buyer private-data account isolation
+- Added a multi-account HTTP regression for saved searches, favorites/private buyer tracking and notifications.
+- Verified another buyer cannot read or update/delete another account's saved search, cannot read or update/delete another account's favorite, and cannot mark or delete another account's notification. The original owner's data remains intact.
+- GitHub Actions #432: **268 passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected missing-`.env` warning; UI/source, continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #186: PASS (iPhone 13 emulation; not physical-device Safari).
+- Permanent release: [backup-432-d8e934d](https://github.com/Almogharari/automarket/releases/tag/backup-432-d8e934d). ZIP SHA-256: `bc793a3d01190903415c4dd52b04c416bcb1e6c4470a7eb691f63c331a676fa1`.
+
 ## 2026-12-27 — concurrent duplicate business invitations
 - Rechecked pending invitations inside the serialized SQLite write transaction, closing a race where simultaneous requests for the same email could create duplicate invitations and consume multiple seats.
 - Added an HTTP concurrency regression: exactly one request returns 201, the duplicate returns 409, only one pending invite exists, and one seat is reserved.
