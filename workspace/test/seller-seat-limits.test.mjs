@@ -357,3 +357,41 @@ test('concurrent duplicate team invitations reserve only one seat and create one
     db.prepare('DELETE FROM users WHERE id=?').run(owner);
   }
 });
+
+
+test('concurrent listing submissions cannot exceed a private seller quota', async () => {
+  const owner = randomUUID(), session = randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  const existingIds = Array.from({ length: 4 }, () => randomUUID());
+  const payload = {
+    make: 'Toyota', model: 'Corolla', year: 2022, price: 99000, mileage: 24000,
+    owners: 1, city: 'חיפה', description: 'רכב שמור עם תיעוד טיפולים מלא',
+    phone: '0501234567',
+    disclosure: { accident_history: 'unknown', service_history: 'unknown', test_until: '', known_faults: '' }
+  };
+  try {
+    db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+      .run(owner, 'Concurrent Listing Owner', `concurrent-quota-${owner}@example.test`, '0501234567', 'test-only', now, 'private', '');
+    db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+      .run(digest(session), owner, new Date(Date.now() + 86400000).toISOString(), now);
+    const insert = db.prepare('INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    for (const id of existingIds) {
+      insert.run(id, 'Toyota', 'Corolla', 2022, 99000, 24000, 1, 'חיפה', 'רכב קיים', '0501234567', 'pending_review', now, owner);
+    }
+    const headers = { cookie: `am_session=${session}`, 'content-type': 'application/json' };
+    const submit = () => fetch(base + '/api/listings', { method: 'POST', headers, body: JSON.stringify(payload) });
+    const responses = await Promise.all([submit(), submit()]);
+    assert.deepEqual(responses.map(response => response.status).sort(), [201, 409],
+      'only one of two simultaneous requests can claim the final listing slot');
+    const bodies = await Promise.all(responses.map(response => response.json()));
+    const created = bodies.find(body => body.id)?.id;
+    assert.ok(created, 'the accepted request returns its listing ID');
+    assert.equal(bodies.filter(body => body.error === 'listing_quota_reached').length, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM listings WHERE seller_id=? AND status NOT IN ('deleted','rejected','paused','sold')").get(owner).n, 5,
+      'concurrent submissions never exceed the five-listing package quota');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE seller_id=?').run(owner);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(owner);
+    db.prepare('DELETE FROM users WHERE id=?').run(owner);
+  }
+});
