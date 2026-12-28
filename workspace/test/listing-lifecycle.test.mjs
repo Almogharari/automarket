@@ -136,3 +136,56 @@ test('seller deletion records the actual prior state and removes the listing fro
     db.prepare('DELETE FROM listings WHERE id=?').run(listingId); db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId); db.prepare('DELETE FROM users WHERE id=?').run(userId);
   }
 });
+
+test('public listing detail is available only after approval and exposes seller declarations without seller contact details', async () => {
+  const userId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(userId, 'Detail Acceptance Seller', `detail-${userId}@example.test`, '0501234567', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(tokenHash, userId, new Date(Date.now() + 86400000).toISOString(), now);
+  db.prepare("INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,'pending_review',?,?)")
+    .run(listingId, 'Skoda', 'Octavia', 2022, 104000, 31000, 1, 'חיפה', 'מודעה לבדיקת פרטי רכב', '0501234567', now, userId);
+  db.prepare('INSERT INTO listing_disclosures(listing_id,accident_history,service_history,test_until,known_faults,declared_at) VALUES(?,?,?,?,?,?)')
+    .run(listingId, 'unknown', 'documented', '2027-08-31', 'שריטה בפגוש לפי הצהרת המוכר', now);
+  const sellerHeaders = { cookie: `am_session=${token}` };
+  const detailUrl = `${base}/api/listings/${listingId}`;
+  try {
+    assert.equal((await fetch(detailUrl)).status, 404, 'pending listings are not visible in public detail');
+    assert.equal((await fetch(detailUrl, { headers: sellerHeaders })).status, 404, 'seller access does not bypass publication review');
+
+    const approval = await fetch(`${base}/api/admin/listings/${listingId}/review`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-admin-token': 'test-admin-token' },
+      body: JSON.stringify({ decision: 'publish' })
+    });
+    assert.equal(approval.status, 200);
+
+    const publicResponse = await fetch(detailUrl);
+    assert.equal(publicResponse.status, 200);
+    const publicItem = (await publicResponse.json()).item;
+    assert.equal(publicItem.id, listingId);
+    assert.equal(publicItem.seller_id, userId, 'the existing public seller-profile link remains supported');
+    assert.equal(publicItem.is_own, 0);
+    assert.equal('phone' in publicItem, false, 'seller phone is not exposed by the public detail API');
+    assert.equal(publicItem.disclosure.source, 'seller_declaration');
+    assert.equal(publicItem.disclosure.verified, false);
+    assert.equal(publicItem.disclosure.service_history, 'documented');
+    assert.equal(publicItem.disclosure.known_faults, 'שריטה בפגוש לפי הצהרת המוכר');
+    assert.equal(publicItem.verification.status, 'not_verified');
+
+    const ownerResponse = await fetch(detailUrl, { headers: sellerHeaders });
+    assert.equal(ownerResponse.status, 200);
+    assert.equal((await ownerResponse.json()).item.is_own, 1);
+
+    db.prepare("UPDATE listings SET status='paused' WHERE id=?").run(listingId);
+    assert.equal((await fetch(detailUrl)).status, 404, 'paused listings are removed from public detail');
+    db.prepare("UPDATE listings SET status='deleted' WHERE id=?").run(listingId);
+    assert.equal((await fetch(detailUrl)).status, 404, 'deleted listings are removed from public detail');
+  } finally {
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
