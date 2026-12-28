@@ -105,3 +105,60 @@ test('public seller profile reveals phone only after explicit opt-in and only sh
     db.prepare('DELETE FROM users WHERE id=?').run(userId);
   }
 });
+
+
+test('seller profile rejects malformed or credential-bearing website URLs without saving partial changes', async () => {
+  const userId = randomUUID();
+  const token = randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at) VALUES(?,?,?,?,?,?)')
+    .run(userId, 'Profile URL Seller', `profile-url-${userId}@example.test`, '0507654321', 'test-only', now);
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(createHash('sha256').update(token).digest('hex'), userId, new Date(Date.now() + 86400000).toISOString(), now);
+  const headers = { cookie: `am_session=${token}`, 'content-type': 'application/json' };
+  const url = `${base}/api/me/seller-profile`;
+  const profile = { business_name: 'פרופיל תקין', city: 'חיפה', about: 'תיאור', public_phone: false };
+  try {
+    for (const website of ['https://', 'https:///missing-host', 'http://seller.example.test', 'https://user:password@seller.example.test']) {
+      const response = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ ...profile, website }) });
+      assert.equal(response.status, 400, `reject unsafe or malformed URL: ${website}`);
+      assert.equal((await response.json()).error, 'invalid_website');
+      assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seller_profiles WHERE user_id=?').get(userId).n, 0, 'invalid input must not create a partial profile');
+    }
+    const valid = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ ...profile, website: 'https://seller.example.test/store' }) });
+    assert.equal(valid.status, 200);
+    assert.equal(db.prepare('SELECT website FROM seller_profiles WHERE user_id=?').get(userId).website, 'https://seller.example.test/store');
+  } finally {
+    db.prepare('DELETE FROM seller_profiles WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});
+
+test('business seller profile requires an operating city and preserves an existing profile on rejection', async () => {
+  const userId = randomUUID();
+  const token = randomBytes(32).toString('base64url');
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+    .run(userId, 'Profile City Seller', `profile-city-${userId}@example.test`, '0507654321', 'test-only', now, 'business', 'basic');
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(createHash('sha256').update(token).digest('hex'), userId, new Date(Date.now() + 86400000).toISOString(), now);
+  db.prepare('INSERT INTO seller_profiles(user_id,business_name,about,city,website,public_phone,updated_at) VALUES(?,?,?,?,?,?,?)')
+    .run(userId, 'עסק קיים', 'תיאור קיים', 'חיפה', '', 0, now);
+  const headers = { cookie: `am_session=${token}`, 'content-type': 'application/json' };
+  try {
+    const response = await fetch(`${base}/api/me/seller-profile`, {
+      method: 'PUT', headers,
+      body: JSON.stringify({ business_name: 'שינוי שלא אמור להישמר', city: '', website: '', about: '', public_phone: false })
+    });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error, 'city_required');
+    assert.deepEqual(db.prepare('SELECT business_name,city FROM seller_profiles WHERE user_id=?').get(userId), {
+      business_name: 'עסק קיים', city: 'חיפה'
+    });
+  } finally {
+    db.prepare('DELETE FROM seller_profiles WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  }
+});

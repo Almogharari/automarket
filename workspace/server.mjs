@@ -297,7 +297,7 @@ const server=http.createServer(async(req,res)=>{try{
  if(req.method==='PUT'&&url.pathname==='/api/me/seller-profile'){
   if(!me)return json(res,401,{error:'login_required'});
   const x=await body(req),businessName=String(x.business_name||'').trim().slice(0,100),about=String(x.about||'').trim().slice(0,800),city=String(x.city||'').trim().slice(0,80),website=String(x.website||'').trim().slice(0,200),publicPhone=x.public_phone===true||x.public_phone===1;
-  if(website&&!/^https:\/\//i.test(website))return json(res,400,{error:'invalid_website',message:'קישור לאתר חייב להתחיל ב־https://'});
+  if(website){let parsedWebsite;try{parsedWebsite=new URL(website);}catch{}if(!parsedWebsite||parsedWebsite.protocol!=='https:'||!parsedWebsite.hostname||parsedWebsite.username||parsedWebsite.password)return json(res,400,{error:'invalid_website',message:'יש להזין כתובת אתר תקינה ומאובטחת (https://).'});}
   if(!city&&me.seller_type==='business')return json(res,400,{error:'city_required',message:'יש לציין עיר או אזור פעילות לעסק.'});
   const now=new Date().toISOString();
   db.prepare(`INSERT INTO seller_profiles(user_id,business_name,about,city,website,public_phone,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET business_name=excluded.business_name,about=excluded.about,city=excluded.city,website=excluded.website,public_phone=excluded.public_phone,updated_at=excluded.updated_at`).run(me.id,businessName,about,city,website,publicPhone?1:0,now);
