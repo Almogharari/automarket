@@ -351,7 +351,6 @@ try {
 
   // Seller follow-up: update the inquiry status and set a simple return-call reminder.
   await page.locator('#myInquiries').click();
-  const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;
   const sellerInquiryCard = page.locator(`[data-inquiry-id="${sellerInquiryId}"]`);
   await sellerInquiryCard.waitFor({ state: 'visible', timeout: 10000 });
   await sellerInquiryCard.locator('[name="status"]').selectOption('contacted');
