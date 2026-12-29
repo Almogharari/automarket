@@ -758,6 +758,7 @@ try {
   const staffPage = await staffContext.newPage();
   staffPage.on('pageerror', error => errors.push(error.message));
   await staffPage.goto(base + inviteHref, { waitUntil: 'domcontentloaded' });
+  await staffPage.waitForFunction(token => new URL(location.href).searchParams.get('team_invite') === token, inviteToken, { timeout: 10000 });
   await staffPage.locator('#showRegister').click();
   await staffPage.locator('#authFields input[name="name"]').fill('WebKit Staff');
   await staffPage.locator('#authFields input[name="email"]').fill(teamStaffEmail);
