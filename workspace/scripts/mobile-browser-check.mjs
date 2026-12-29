@@ -267,7 +267,9 @@ try {
   await buyerPage.locator('#filterCity').fill('חיפה');
   await buyerPage.locator('#applyFilters').click();
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
-  buyerPage.once('dialog', dialog => dialog.accept('Toyota בחיפה'));
+  await buyerPage.evaluate(() => { window.prompt = () => 'Toyota בחיפה'; });
+  assert.match(await buyerPage.evaluate(() => currentSearchParams().toString()), /q=Toyota.*city=%D7%97%D7%99%D7%A4%D7%94|city=%D7%97%D7%99%D7%A4%D7%94.*q=Toyota/,
+    'the active buyer search retains its query and city before saving');
   const savedSearchResponsePromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
   await buyerPage.locator('#saveSearch').click();
@@ -294,7 +296,7 @@ try {
   assert.equal((await resumeSearchPromise).status(), 200, 'buyer can resume saved-search alerts');
   await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('התראות פעילות'), savedSearchCreated.id);
 
-  buyerPage.once('dialog', dialog => dialog.accept('Toyota חיפה מעודכן'));
+  await buyerPage.evaluate(() => { window.prompt = () => 'Toyota חיפה מעודכן'; });
   const renameSearchPromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
   await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="rename"]`).click();
@@ -308,13 +310,13 @@ try {
   assert.equal(await buyerPage.locator('#filterCity').inputValue(), 'חיפה', 'saved search restores its city filter');
 
   await buyerPage.locator('#filterCity').fill('תל אביב');
-  buyerPage.once('dialog', dialog => dialog.accept());
+  await buyerPage.evaluate(() => { window.confirm = () => true; });
   const updateSearchPromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
   await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="update"]`).click();
   assert.equal((await updateSearchPromise).status(), 200, 'buyer can update saved filters from the current search');
   await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('תל אביב'), savedSearchCreated.id);
-  buyerPage.once('dialog', dialog => dialog.accept());
+  await buyerPage.evaluate(() => { window.confirm = () => true; });
   const deleteSearchPromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'DELETE');
   await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="delete"]`).click();
