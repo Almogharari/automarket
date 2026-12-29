@@ -367,6 +367,42 @@ try {
   });
   assert.equal(closedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id).seller_status, 'closed',
     'closed inquiry status is reflected in buyer history');
+
+  // Exercise seller editing of a published listing through the actual account UI.
+  // A saved edit must return the listing to moderation and remove it from public visibility.
+  const sellerListingCard = page.locator(`[data-listing-id="${pendingListing.id}"]`);
+  await sellerListingCard.getByRole('button', { name: 'עריכת מודעה' }).click();
+  const editDialog = page.locator('#sellerEditDialog');
+  await editDialog.waitFor({ state: 'visible', timeout: 10000 });
+  const revisedDescription = 'תיאור מעודכן שנשלח לבדיקה מחדש דרך ממשק המוכר.';
+  await editDialog.locator('[name="description"]').fill(revisedDescription);
+  const editResponsePromise = page.waitForResponse(response =>
+    response.url().includes('/api/me/listings/' + pendingListing.id) && response.request().method() === 'PUT');
+  await editDialog.locator('#sellerEditSubmit').click();
+  const editResponse = await editResponsePromise;
+  assert.equal(editResponse.status(), 200, 'seller can save listing edits from the account UI');
+  await editDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  const editedPublicDetail = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(editedPublicDetail.status, 404, 'edited published listing is hidden while awaiting re-approval');
+  const editedSellerInventory = await page.evaluate(async () => {
+    const response = await fetch('/api/me/listings');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(editedSellerInventory.status, 200);
+  const editedSellerListing = editedSellerInventory.data.items.find(item => item.id === pendingListing.id);
+  assert.equal(editedSellerListing.status, 'pending_review', 'saved edit returns the listing to moderation');
+  assert.equal(editedSellerListing.description, revisedDescription, 'seller inventory reflects the saved description');
+
+  // Re-approve the edited listing through the real administrator panel.
+  await page.locator('#loadPending').click();
+  const editedPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await editedPendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await editedPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+  const reapprovedPublicDetail = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(reapprovedPublicDetail.status, 200, 're-approved edited listing returns to public visibility');
+  assert.equal((await reapprovedPublicDetail.json()).description, revisedDescription);
+
   await buyerContext.close();
   await context.close();
 
