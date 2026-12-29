@@ -1246,7 +1246,7 @@ test('v3.74 public vehicle search rejects reversed numeric ranges at the API bou
     const response = await fetch(base + '/api/listings?' + query);
     assert.equal(response.status, 400, query);
     const data = await response.json();
-    assert.equal(data.error, 'invalid_search_range');
+    assert.equal(data.error, 'invalid_search_filter');
   }
 });
 
