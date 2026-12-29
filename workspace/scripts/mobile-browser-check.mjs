@@ -411,6 +411,84 @@ try {
   assert.equal(reapprovedPublicDetail.status, 200, 're-approved edited listing returns to public visibility');
   assert.equal((await reapprovedPublicDetail.json()).item.description, revisedDescription, 'public detail exposes the re-approved edited description');
 
+  // Exercise published photo management through the seller inventory UI.
+  // Adding a photo to a live listing must return it to moderation; reordering
+  // and removing photos must preserve the same review and public-visibility rules.
+  const secondPhotoUpload = await page.evaluate(async listingId => {
+    const bytes = new Uint8Array(128);
+    bytes.set([137,80,78,71,13,10,26,10]);
+    const response = await fetch('/api/me/listings/' + encodeURIComponent(listingId) + '/images', {
+      method: 'POST', headers: { 'content-type': 'image/png' }, body: bytes
+    });
+    return { status: response.status, data: await response.json() };
+  }, pendingListing.id);
+  assert.equal(secondPhotoUpload.status, 201, 'seller can add another photo to the published listing');
+  assert.equal(secondPhotoUpload.data.status, 'pending_review', 'adding a photo returns the published listing to review');
+  const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
+
+  await page.locator('#loadPending').click();
+  const photoPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await photoPendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await photoPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+
+  await page.locator('#myListings').click();
+  await page.waitForFunction(id => {
+    const card = document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`);
+    return card?.querySelectorAll('.seller-managed-photo').length === 2;
+  }, pendingListing.id, { timeout: 10000 });
+  const photoCard = page.locator(`[data-listing-id="${pendingListing.id}"]`);
+  const imageOrderBefore = await page.evaluate(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    return data.items.find(item => item.id === id).images.map(image => image.id);
+  }, pendingListing.id);
+  assert.equal(imageOrderBefore.length, 2, 'seller inventory exposes both managed listing photos');
+  await photoCard.locator('.seller-photo-move[aria-label="הזזת תמונה 2 שמאלה"]').click();
+  await page.waitForFunction(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    const images = data.items.find(item => item.id === id)?.images || [];
+    return images.length === 2 && images[0].id !== window.__automarketInitialSecondPhoto;
+  }, pendingListing.id, { timeout: 10000 }).catch(async () => {});
+  const imageOrderAfter = await page.evaluate(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    return data.items.find(item => item.id === id).images.map(image => image.id);
+  }, pendingListing.id);
+  assert.deepEqual(imageOrderAfter, [imageOrderBefore[1], imageOrderBefore[0]], 'seller UI persists the new cover-photo order');
+  const afterReorderPublic = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(afterReorderPublic.status, 404, 'changing the cover photo returns the listing to review and hides it');
+
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator(`[data-listing-id="${pendingListing.id}"] .seller-photo-remove[aria-label="הסרת תמונה 2"]`).click();
+  await page.waitForFunction(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    return data.items.find(item => item.id === id)?.images.length === 1;
+  }, pendingListing.id, { timeout: 10000 });
+  const afterRemovalInventory = await page.evaluate(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    const item = data.items.find(entry => entry.id === id);
+    return { status: item.status, images: item.images.map(image => image.id) };
+  }, pendingListing.id);
+  assert.equal(afterRemovalInventory.status, 'pending_review', 'removing a photo preserves moderation status');
+  assert.deepEqual(afterRemovalInventory.images, [imageOrderAfter[0]], 'seller UI removes only the selected photo and retains the cover');
+  const afterRemovalPublic = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(afterRemovalPublic.status, 404, 'listing remains private after a photo is removed');
+
+  await page.locator('#loadPending').click();
+  const finalPhotoPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await finalPhotoPendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await finalPhotoPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+  const finalPhotoPublicDetail = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
+  assert.equal(finalPhotoPublicDetail.status, 200, 'listing returns to public visibility after photo review');
+  assert.equal((await finalPhotoPublicDetail.json()).item.images.length, 1, 'public listing exposes the retained photo after approval');
+
+
   await buyerContext.close();
   await context.close();
 
