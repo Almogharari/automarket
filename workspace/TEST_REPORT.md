@@ -767,3 +767,11 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit acceptance passed with the additional cross-account privacy assertions. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-481-884255d
 - ZIP SHA-256: `200a78fd6b29c1e173c9308f580d9a6941e8bbc1518da735cd6dad8b5ef00647`.
+
+
+## 2026-12-29 — Concurrent listing quota coverage across every package
+- Expanded the simultaneous final-slot submission regression from the private plan to private/basic/advanced/premium quotas (5/15/30/50). For every package, exactly one concurrent submission succeeds and the other is rejected; no quota overshoot occurs.
+- GitHub Actions backup #483: **280 passed, 0 failed**; production container startup, health and persistent storage passed.
+- Mobile WebKit workflow passed. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-483-cb19513
+- ZIP SHA-256: `79e834390a6573c561ef4de6a6c6f1b1a0951ff60ac148ca88cf2ac583ca0491`.

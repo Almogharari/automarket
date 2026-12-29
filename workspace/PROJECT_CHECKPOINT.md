@@ -518,3 +518,14 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-481-884255d
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,221,257 bytes; SHA-256 `200a78fd6b29c1e173c9308f580d9a6941e8bbc1518da735cd6dad8b5ef00647`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — concurrent package quota enforcement
+- Verified code commit: `cb19513bf62335e625489ba59b001e8f13f95ba3`.
+- Expanded the concurrent listing-submission test from private sellers only to all four packages: private (5), business basic (15), advanced (30), and premium (50).
+- For each package, two simultaneous submissions compete for the final slot; exactly one succeeds, one is rejected with `listing_quota_reached`, and the active listing count remains exactly at the package limit.
+- GitHub Actions backup #483: **280 tests passed, 0 failed**; production container health, startup and persistent storage passed; permanent workspace ZIP and SHA-256 sidecar published.
+- Mobile WebKit: **PASS** — full browser acceptance remains green, including inquiry notification navigation and cross-account privacy. Emulation is not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-483-cb19513
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,222,500 bytes; SHA-256 `79e834390a6573c561ef4de6a6c6f1b1a0951ff60ac148ca88cf2ac583ca0491`.
+- No production deployment or paid external provider was activated.
