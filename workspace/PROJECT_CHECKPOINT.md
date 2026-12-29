@@ -507,3 +507,14 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-479-91a1328
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,218,919 bytes; SHA-256 `1a8df61f9290ee4e8bc8b05815de6edca1c0bf9536792c049b459eec8d7e2711`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — inquiry privacy boundaries
+- Verified code commit: `884255d6ed9a48713645168d4bed8fa6c75ce6e8`.
+- Added a second authenticated buyer to the real WebKit journey. Verified that this account cannot see the first buyer's sent-inquiry history, seller inbox, or seller notification; cannot delete the seller's notification; and cannot mutate the seller's inquiry.
+- Verified the original seller still owns the notification and the inquiry remains closed after all foreign-account attempts.
+- GitHub Actions backup #481: **280 tests passed, 0 failed**; production container health, startup and persistent storage passed; permanent workspace ZIP and SHA-256 sidecar published.
+- Mobile WebKit: **PASS** — cross-account inquiry privacy journey plus exact notification navigation/focus, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-481-884255d
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,221,257 bytes; SHA-256 `200a78fd6b29c1e173c9308f580d9a6941e8bbc1518da735cd6dad8b5ef00647`.
+- No production deployment or paid external provider was activated.

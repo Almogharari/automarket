@@ -758,3 +758,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit acceptance passed, including the complete inquiry navigation assertion and mobile/desktop layout checks. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-479-91a1328
 - ZIP SHA-256: `1a8df61f9290ee4e8bc8b05815de6edca1c0bf9536792c049b459eec8d7e2711`.
+
+
+## 2026-12-29 — Buyer/seller inquiry privacy browser acceptance
+- Added a second authenticated buyer to the end-to-end browser journey. The second account cannot read the first buyer's inquiry history or seller inbox, cannot see or delete the seller's notification, and cannot change the seller's inquiry.
+- Verified the seller's original notification remains present and the inquiry remains closed after the unauthorized attempts.
+- GitHub Actions backup #481: **280 passed, 0 failed**; production container startup, health and persistent storage passed.
+- Mobile WebKit acceptance passed with the additional cross-account privacy assertions. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-481-884255d
+- ZIP SHA-256: `200a78fd6b29c1e173c9308f580d9a6941e8bbc1518da735cd6dad8b5ef00647`.
