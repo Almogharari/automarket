@@ -777,6 +777,42 @@ try {
   assert.equal(staffTeamState.data.members.length, 1, 'sales member can see only their own membership');
   assert.equal(staffTeamState.data.invites.length, 0, 'sales member cannot view private team invitations');
   assert.match(await staffPage.locator('#sellerPlanPanel').textContent(), /חשבון צוות/, 'team member sees the simplified team account state');
+  const salesListingAccess = await staffPage.evaluate(async listingId => {
+    const calls = [
+      ['inventory', '/api/me/listings', { method: 'GET' }],
+      ['inventory_export', '/api/me/listings/export', { method: 'GET' }],
+      ['inventory_actions', '/api/me/team/inventory/actions', { method: 'GET' }],
+      ['edit', '/api/me/listings/' + encodeURIComponent(listingId), { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{}' }],
+      ['delete', '/api/me/listings/' + encodeURIComponent(listingId), { method: 'DELETE' }],
+      ['price', '/api/me/listings/bulk-price', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids: [listingId], mode: 'set', amount: 80000 }) }],
+      ['bulk_status', '/api/me/listings/bulk-status', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids: [listingId], action: 'pause' }) }],
+      ['status', '/api/me/listings/' + encodeURIComponent(listingId) + '/status', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'pause' }) }]
+    ];
+    const results = await Promise.all(calls.map(async ([name, url, options]) => {
+      const response = await fetch(url, options);
+      return { name, status: response.status };
+    }));
+    return results;
+  }, pendingListing.id);
+  assert.deepEqual(salesListingAccess, [
+    { name: 'inventory', status: 403 },
+    { name: 'inventory_export', status: 403 },
+    { name: 'inventory_actions', status: 403 },
+    { name: 'edit', status: 403 },
+    { name: 'delete', status: 403 },
+    { name: 'price', status: 403 },
+    { name: 'bulk_status', status: 403 },
+    { name: 'status', status: 403 }
+  ], 'sales membership cannot read, export, edit, delete, price or change the status of business listings');
+  await page.evaluate(id => { window.__automarketPermissionListingId = id; }, pendingListing.id);
+  const ownerInventoryAfterSalesAttempts = await page.evaluate(async () => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    const listing = data.items.find(item => item.id === window.__automarketPermissionListingId);
+    return { status: response.status, listing: listing && { id: listing.id, status: listing.status, price: listing.price } };
+  });
+  assert.equal(ownerInventoryAfterSalesAttempts.status, 200, 'the business owner retains inventory access after denied sales actions');
+  assert.deepEqual(ownerInventoryAfterSalesAttempts.listing, { id: pendingListing.id, status: 'published', price: 90000 }, 'denied sales actions do not mutate the owner listing');
   await page.locator('#myInquiries').click();
   await page.waitForFunction(() => document.querySelector('#sellerTeamPanel')?.textContent.includes('2 מתוך 10'), null, { timeout: 10000 });
   const staffMemberId = staffTeamState.data.members[0].user_id;
