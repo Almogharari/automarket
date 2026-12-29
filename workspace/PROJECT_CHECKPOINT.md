@@ -476,3 +476,13 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
 - Workspace ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
 - The validated source and test are on `main`; no production deployment or paid provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — v4.9.73 numeric public-search validation
+- Latest validated code commit: `294d13d79f6c44ca0aca1b5fc50b753a8617f49c`.
+- Unified numeric search-filter validation now rejects malformed, negative, decimal and out-of-range values and inverted price/year/mileage ranges; valid explicit zero values are preserved.
+- GitHub Actions backup workflow #465: completed successfully. Full `npm run validate`, backup creation and verification, ZIP integrity, SHA-256, clean restore and production container startup/health with persistent SQLite and uploads all completed successfully.
+- Mobile WebKit workflow #218: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is browser emulation, not physical iPhone/Safari testing.
+- Permanent backup release: https://github.com/Almogharari/automarket/releases/tag/backup-466-294d13d
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,212,259 bytes; SHA-256 `9d1db058c1ad4ce58bb891da2b778739cc6e909db998f8e3e15a05295dc4fe23`.
+- No production deployment or paid external provider was activated.

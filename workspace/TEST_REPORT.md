@@ -733,7 +733,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
 
 
-## 2026-12-29 — Numeric public-search filter regression follow-up
+## 2026-12-29 — Numeric public-search filter validation
 - Fixed unified validation for malformed, negative, decimal and out-of-range numeric filters; inverted price/year/mileage ranges are rejected with field-specific 400 responses.
 - Preserved explicit zero values for supported numeric filters and expanded the zero-boundary regression case.
-- Validation is pending GitHub Actions execution on this exact source revision; do not treat this section as a passing test result until the workflow completes.
+- GitHub Actions backup workflow #465: **PASS** — full `npm run validate`, backup creation and verification, ZIP integrity, SHA-256, clean restore, and production container startup/health with persistent SQLite and uploads.
+- Mobile WebKit workflow #218: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-466-294d13d
+- ZIP SHA-256: `9d1db058c1ad4ce58bb891da2b778739cc6e909db998f8e3e15a05295dc4fe23`.
