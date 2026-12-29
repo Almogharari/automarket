@@ -352,6 +352,7 @@ try {
   assert.equal(resolvedReportData.items.some(item => item.id === createdReport.data.id), false);
 
 
+  await buyerPage.locator('#clearFilters').click();
   await buyerPage.locator('#q').fill('Toyota Corolla');
   await buyerPage.locator('#search').click();
   await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
