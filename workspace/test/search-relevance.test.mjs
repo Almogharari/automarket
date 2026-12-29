@@ -138,6 +138,15 @@ test('public search rejects malformed maximum-owner filters instead of silently 
     assert.equal(payload.error, 'invalid_search_filter');
     assert.equal(payload.field, 'maxOwners');
   }
-  const valid = await fetch(`${base}/api/listings?maxOwners=0`);
-  assert.equal(valid.status, 200, 'zero is a valid maximum-owner filter');
+  for (const [field,value] of [['minPrice','-1'],['maxPrice','10000001'],['minYear','1979'],['maxYear','9999'],['minMileage','1000001'],['maxMileage','1.5']]) {
+    const response = await fetch(`${base}/api/listings?${field}=${encodeURIComponent(value)}`);
+    assert.equal(response.status, 400, `invalid ${field} value ${value} is rejected`);
+    assert.equal((await response.json()).field, field);
+  }
+  for (const query of ['minPrice=100&maxPrice=50','minYear=2024&maxYear=2020','minMileage=90000&maxMileage=1000']) {
+    const response = await fetch(`${base}/api/listings?${query}`);
+    assert.equal(response.status, 400, `inverted range ${query} is rejected`);
+  }
+  const valid = await fetch(`${base}/api/listings?maxOwners=0&minPrice=0&minYear=1980&minMileage=0`);
+  assert.equal(valid.status, 200, 'zero is a valid lower-bound or owner filter');
 });
