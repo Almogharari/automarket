@@ -529,3 +529,15 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-483-cb19513
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,222,500 bytes; SHA-256 `79e834390a6573c561ef4de6a6c6f1b1a0951ff60ac148ca88cf2ac583ca0491`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — saved-search and price-alert isolation
+- Verified code commit: `37352bb11ce111c1e19b10e18b29c525055c14d9`.
+- Added HTTP regression coverage for saved-search account isolation: each account sees only its own saved searches; a foreign account cannot delete another user's search; the owner can delete it.
+- Verified paused saved searches do not trigger new-listing alerts, and repeating moderation after publication cannot create a duplicate new-listing alert.
+- Added price-drop notification coverage: a saved vehicle crossing the buyer's target price notifies only the favoriting buyer with price alerts enabled; muted and unrelated accounts receive no alert.
+- GitHub Actions backup #485: **282 tests passed, 0 failed**. Doctor: 5 passed with 1 expected missing-local-`.env` warning; UI and continuity checks passed; production container startup, health and persistent storage passed.
+- Mobile WebKit workflow #237: **PASS** — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-485-37352bb
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,226,270 bytes; SHA-256 `44c90b42e57dc9e112f92eab355b9c9d7c625aaeff4f6df003f7290c856276d1`.
+- No production deployment or paid external provider was activated.

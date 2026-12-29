@@ -775,3 +775,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit workflow passed. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-483-cb19513
 - ZIP SHA-256: `79e834390a6573c561ef4de6a6c6f1b1a0951ff60ac148ca88cf2ac583ca0491`.
+
+
+## 2026-12-29 — Saved-search and price-alert isolation
+- Added HTTP coverage for saved-search account privacy, owner-only deletion, paused alert behavior and duplicate prevention after a listing is already published.
+- Added price-drop coverage proving a target-price alert is delivered only to a buyer who favorited the listing and enabled price alerts; muted and unrelated accounts receive none.
+- GitHub Actions backup #485: **282 passed, 0 failed**. Doctor 5 passed / 1 expected missing-local-`.env` warning; UI, continuity, production container health and persistent storage passed.
+- Mobile WebKit workflow #237 passed: iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-485-37352bb
+- ZIP SHA-256: `44c90b42e57dc9e112f92eab355b9c9d7c625aaeff4f6df003f7290c856276d1`.
