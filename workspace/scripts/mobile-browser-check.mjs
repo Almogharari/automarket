@@ -409,7 +409,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
   const reapprovedPublicDetail = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(reapprovedPublicDetail.status, 200, 're-approved edited listing returns to public visibility');
-  assert.equal((await reapprovedPublicDetail.json()).description, revisedDescription);
+  assert.equal((await reapprovedPublicDetail.json()).item.description, revisedDescription, 'public detail exposes the re-approved edited description');
 
   await buyerContext.close();
   await context.close();
