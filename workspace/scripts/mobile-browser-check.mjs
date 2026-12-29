@@ -262,6 +262,8 @@ try {
   await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
   // Buyer saved-search and favorite-price-target journey through the actual UI.
   await buyerPage.locator('#q').fill('Toyota');
+  await buyerPage.locator('#toggleFilters').click();
+  await buyerPage.locator('#filterCity').waitFor({ state: 'visible', timeout: 10000 });
   await buyerPage.locator('#filterCity').fill('חיפה');
   await buyerPage.locator('#applyFilters').click();
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
