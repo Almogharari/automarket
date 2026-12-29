@@ -364,6 +364,42 @@ try {
   await buyerMessage.fill('שלום, אשמח לקבל פרטים נוספים ולתאם שיחה לגבי הרכב.');
   await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
   await buyerPage.waitForFunction(id => document.querySelector('#sent-' + CSS.escape(id))?.textContent.includes('הפנייה נשלחה למוכר'), pendingListing.id, { timeout: 10000 });
+  // Save the same live listing to buyer favorites and set a personal target price.
+  const favoriteResponsePromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/favorites') && response.request().method() === 'POST');
+  await buyerPage.evaluate(id => window.toggleFavorite(id, false), pendingListing.id);
+  const favoriteResponse = await favoriteResponsePromise;
+  assert.equal(favoriteResponse.status(), 201, 'buyer can save a listing to favorites');
+  if (!(await buyerPage.locator('.account-secondary').evaluate(details => details.open))) {
+    await buyerPage.locator('.account-secondary summary').click();
+  }
+  await buyerPage.locator('#myFavorites').click();
+  const favoriteCard = buyerPage.locator(`[data-favorite="${pendingListing.id}"]`);
+  await favoriteCard.waitFor({ state: 'visible', timeout: 10000 });
+  await favoriteCard.locator('.favorite-target-price').fill('95000');
+  const targetPricePromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/favorites/' + pendingListing.id) && response.request().method() === 'PATCH');
+  await favoriteCard.locator('.favorite-save').click();
+  assert.equal((await targetPricePromise).status(), 200, 'buyer can save a personal target price in the favorites panel');
+  const savedFavoriteState = await buyerPage.evaluate(async id => {
+    const response = await fetch('/api/me/favorites');
+    const data = await response.json();
+    return data.items.find(item => item.id === id);
+  }, pendingListing.id);
+  assert.equal(savedFavoriteState.target_price, 95000, 'personal target price is persisted on the saved listing');
+
+  await buyerPage.locator('#myNotifications').click();
+  const priceDropPreference = buyerPage.locator('[data-pref="price_drops"]');
+  const disablePriceAlertsPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/notification-preferences') && response.request().method() === 'PATCH');
+  await priceDropPreference.uncheck();
+  assert.equal((await disablePriceAlertsPromise).status(), 200, 'buyer can pause price-drop notifications from the notification center');
+  const enablePriceAlertsPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/notification-preferences') && response.request().method() === 'PATCH');
+  await priceDropPreference.check();
+  assert.equal((await enablePriceAlertsPromise).status(), 200, 'buyer can re-enable price-drop notifications');
+  await buyerPage.waitForFunction(() => document.querySelector('#notificationPreferenceStatus')?.textContent.includes('העדפות ההתראות נשמרו'));
+
 
   const buyerHistory = await buyerPage.evaluate(async () => {
     const response = await fetch('/api/me/sent-inquiries');
