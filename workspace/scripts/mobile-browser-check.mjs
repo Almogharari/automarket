@@ -765,7 +765,7 @@ try {
   await staffPage.locator('#authFields input[name="password"]').fill('WebKitStaff123!');
   await staffPage.locator('#authForm button[type="submit"]').click();
   await staffPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
-  await staffPage.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('הצטרפת לצוות העסק בהצלחה'), null, { timeout: 10000 });
+  await staffPage.waitForFunction(() => document.querySelector('#sellerPlanPanel')?.textContent.includes('חשבון צוות'), null, { timeout: 10000 });
   const staffTeamState = await staffPage.evaluate(async () => {
     const response = await fetch('/api/me/team');
     return { status: response.status, data: await response.json() };
