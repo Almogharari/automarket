@@ -189,7 +189,13 @@ try {
   await page.locator('#confirmListingSubmission').waitFor({ state: 'visible', timeout: 10000 });
   assert.match(await page.locator('#qualityNotice').textContent(), /בדוק את פרטי המודעה/,
     'quality review is shown before a listing is submitted');
+  const listingCreateResponsePromise = page.waitForResponse(response =>
+    response.url().endsWith('/api/listings') && response.request().method() === 'POST', { timeout: 15000 });
   await page.locator('#confirmListingSubmission').click();
+  const listingCreateResponse = await listingCreateResponsePromise;
+  const listingCreateData = await listingCreateResponse.json().catch(() => ({}));
+  assert.equal(listingCreateResponse.status(), 201,
+    `confirmed listing is accepted by the server: ${JSON.stringify(listingCreateData)}`);
   await page.locator('#postPublishActions').waitFor({ state: 'visible', timeout: 10000 });
   await page.locator('#postPublishStatus button').waitFor({ state: 'visible', timeout: 10000 });
   assert.match(await page.locator('#notice').textContent(), /המודעה התקבלה וממתינה לבדיקה/,
