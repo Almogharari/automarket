@@ -147,6 +147,6 @@ test('public search rejects malformed maximum-owner filters instead of silently 
     const response = await fetch(`${base}/api/listings?${query}`);
     assert.equal(response.status, 400, `inverted range ${query} is rejected`);
   }
-  const valid = await fetch(`${base}/api/listings?maxOwners=0&minPrice=0&minYear=1980&minMileage=0`);
+  const valid = await fetch(`${base}/api/listings?maxOwners=0&minPrice=0&maxPrice=0&minYear=1980&minMileage=0&maxMileage=0`);
   assert.equal(valid.status, 200, 'zero is a valid lower-bound or owner filter');
 });
