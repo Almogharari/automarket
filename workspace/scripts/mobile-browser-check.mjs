@@ -428,7 +428,7 @@ try {
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
 
   await page.locator('#loadPending').click();
-  const photoPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  const photoPendingCard = page.locator('#adminResults .item').filter({ hasText: revisedDescription }).first();
   await photoPendingCard.waitFor({ state: 'visible', timeout: 10000 });
   await photoPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
@@ -474,7 +474,7 @@ try {
   assert.equal(afterRemovalPublic.status, 404, 'listing remains private after a photo is removed');
 
   await page.locator('#loadPending').click();
-  const finalPhotoPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  const finalPhotoPendingCard = page.locator('#adminResults .item').filter({ hasText: revisedDescription }).first();
   await finalPhotoPendingCard.waitFor({ state: 'visible', timeout: 10000 });
   await finalPhotoPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
