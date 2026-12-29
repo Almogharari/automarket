@@ -731,3 +731,9 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit #203 passed: iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
 - ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
+
+
+## 2026-12-29 — Numeric public-search filter regression follow-up
+- Fixed unified validation for malformed, negative, decimal and out-of-range numeric filters; inverted price/year/mileage ranges are rejected with field-specific 400 responses.
+- Preserved explicit zero values for supported numeric filters and expanded the zero-boundary regression case.
+- Validation is pending GitHub Actions execution on this exact source revision; do not treat this section as a passing test result until the workflow completes.
