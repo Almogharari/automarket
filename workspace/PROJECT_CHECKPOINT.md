@@ -541,3 +541,15 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-485-37352bb
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,226,270 bytes; SHA-256 `44c90b42e57dc9e112f92eab355b9c9d7c625aaeff4f6df003f7290c856276d1`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — saved-search and buyer price-target browser journey
+- Verified browser-test commit: `19dfc003cab5a28bad82471bc7e98345356ca6b1`; latest validated follow-up commit: `65505a2e8cdb3b6aa44efb70e1b3934d05152021`; latest code/test commit: `19dfc003cab5a28bad82471bc7e98345356ca6b1`.
+- Expanded the real WebKit buyer journey to save a search, pause and resume its alerts, rename it, apply it, update its filters and delete it.
+- The same browser journey saves a live listing to favorites, sets a personal target price, and turns price-drop preferences off and back on through the notification center.
+- A follow-up regression resets the temporary saved-search filters before the buyer inquiry flow and preserves the open/closed state of the secondary account navigation.
+- GitHub Actions backup #494: **282 tests passed, 0 failed**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; production container startup, health and persistent storage passed.
+- Mobile WebKit workflow #246: **PASS** — saved-search management, favorites and target-price browser journey, notification preference toggles, iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-494-19dfc00
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,230,853 bytes; SHA-256 `eb4abe6fc866a0a2a94c6811534cce75be9e00bcf056f73fbdd0868ae7806280`.
+- No production deployment or paid external provider was activated.
