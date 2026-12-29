@@ -369,7 +369,10 @@ try {
     'closed inquiry status is reflected in buyer history');
 
   // Exercise seller editing of a published listing through the actual account UI.
+  // Switch from the inquiry inbox to the seller inventory and wait for its async render.
   // A saved edit must return the listing to moderation and remove it from public visibility.
+  await page.locator('#myListings').click();
+  await page.waitForFunction(id => Boolean(document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`)), pendingListing.id, { timeout: 10000 });
   const sellerListingCard = page.locator(`[data-listing-id="${pendingListing.id}"]`);
   await sellerListingCard.waitFor({ state: 'visible', timeout: 10000 });
   assert.equal(await sellerListingCard.count(), 1, 'seller inventory contains the published listing before editing');
