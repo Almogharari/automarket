@@ -740,3 +740,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit workflow #218: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-466-294d13d
 - ZIP SHA-256: `9d1db058c1ad4ce58bb891da2b778739cc6e909db998f8e3e15a05295dc4fe23`.
+
+
+## 2026-12-29 — Seller listing photo lifecycle browser acceptance
+- Corrected the browser fixture: the initial photo upload is intentionally intercepted to test retry behavior, so it does not create a real database photo. The lifecycle journey now uploads two distinct real images before testing reorder and removal.
+- End-to-end WebKit journey passed: add photos to published listing; verify moderation and public hiding; approve; verify both photos in seller inventory; reorder and confirm persistence/re-review; remove selected photo; verify remaining photo and re-review; approve and verify public listing/photo.
+- GitHub Actions backup run #475: **280 tests passed, 0 failed**. Production container startup, health and persistent storage passed.
+- Mobile WebKit passed on iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-475-e9d4dc6
+- ZIP SHA-256: `cc5e53e2d1e370ff1007740da451adc962e6956842b79d12afa63de02eeb6203`.

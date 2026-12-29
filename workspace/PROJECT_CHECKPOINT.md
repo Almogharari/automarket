@@ -486,3 +486,13 @@
 - Permanent backup release: https://github.com/Almogharari/automarket/releases/tag/backup-466-294d13d
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,212,259 bytes; SHA-256 `9d1db058c1ad4ce58bb891da2b778739cc6e909db998f8e3e15a05295dc4fe23`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — seller listing photo lifecycle
+- Latest validated code commit: `e9d4dc6590d1ec404335e85fd2eda7d11f46ccbc`.
+- Browser journey now creates two actual distinct uploaded photos on the published seller listing, then verifies moderation visibility, seller inventory rendering, photo reordering, selected-photo removal and reapproval through the real seller/admin UI and APIs.
+- GitHub Actions backup run #475: **280 tests passed, 0 failed**; production container health, startup and persistent storage passed; permanent versioned workspace ZIP and SHA-256 sidecar published.
+- Mobile WebKit workflow: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-475-e9d4dc6
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,216,630 bytes; SHA-256 `cc5e53e2d1e370ff1007740da451adc962e6956842b79d12afa63de02eeb6203`.
+- No production deployment or paid external provider was activated.
