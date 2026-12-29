@@ -399,6 +399,30 @@ try {
   await priceDropPreference.check();
   assert.equal((await enablePriceAlertsPromise).status(), 200, 'buyer can re-enable price-drop notifications');
   await buyerPage.waitForFunction(() => document.querySelector('#notificationPreferenceStatus')?.textContent.includes('העדפות ההתראות נשמרו'));
+  // Seller price reduction must reach the buyer who saved the listing and crossed their target price.
+  const sellerPriceDropJourney = await page.evaluate(async id => {
+    const currentResponse = await fetch('/api/listings/' + id);
+    const currentPayload = await currentResponse.json();
+    const current = currentPayload.item || currentPayload;
+    const response = await fetch('/api/me/listings/bulk-price', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ids: [id], mode: 'set', amount: 90000 })
+    });
+    return { status: response.status, data: await response.json(), previousPrice: current.price };
+  }, pendingListing.id);
+  assert.equal(sellerPriceDropJourney.status, 200, 'seller can publish a price reduction through the authorized bulk-price endpoint');
+  assert.ok(sellerPriceDropJourney.previousPrice > 95000, 'the test listing price begins above the buyer target price');
+  assert.equal(sellerPriceDropJourney.data.notified, 1, 'price reduction sends one target-price notification to the saved buyer');
+  const buyerPriceNotice = await buyerPage.evaluate(async id => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return data.items.filter(item => item.listing_id === id && item.type === 'target_price_reached');
+  }, pendingListing.id);
+  assert.equal(buyerPriceNotice.length, 1, 'buyer receives exactly one notification when the seller crosses the saved target price');
+  assert.equal(buyerPriceNotice[0].old_price, sellerPriceDropJourney.previousPrice);
+  assert.equal(buyerPriceNotice[0].new_price, 90000);
+  assert.match(buyerPriceNotice[0].message, /מחיר היעד האישי שלך/);
+
 
 
   const buyerHistory = await buyerPage.evaluate(async () => {
