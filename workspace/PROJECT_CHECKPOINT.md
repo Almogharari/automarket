@@ -496,3 +496,14 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-475-e9d4dc6
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,216,630 bytes; SHA-256 `cc5e53e2d1e370ff1007740da451adc962e6956842b79d12afa63de02eeb6203`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-29 — inquiry notification navigation
+- Verified code commit: `91a1328b5c8658417646fcd8f4843af16fdf14ab`.
+- Fixed a real UI race: opening an inquiry notification now awaits the seller inbox's asynchronous render before locating, scrolling to, focusing and highlighting the exact inquiry card.
+- Notifications now expose their exact ID in the DOM. Browser acceptance clicks the matching notification rather than the first notification with a similar title, then verifies that only its read state changes.
+- GitHub Actions backup #479: **280 tests passed, 0 failed**; production container health, startup and persistent storage passed; permanent workspace ZIP and SHA-256 sidecar published.
+- Mobile WebKit: **PASS** — exact inquiry notification navigation, focus/highlight, notification read-state isolation, plus iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari testing.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-479-91a1328
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,218,919 bytes; SHA-256 `1a8df61f9290ee4e8bc8b05815de6edca1c0bf9536792c049b459eec8d7e2711`.
+- No production deployment or paid external provider was activated.

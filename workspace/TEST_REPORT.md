@@ -749,3 +749,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit passed on iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-475-e9d4dc6
 - ZIP SHA-256: `cc5e53e2d1e370ff1007740da451adc962e6956842b79d12afa63de02eeb6203`.
+
+
+## 2026-12-29 — Seller inquiry notification navigation and read-state isolation
+- Fixed notification-to-inbox navigation to await the actual asynchronous inbox loader instead of awaiting a DOM click (which returns immediately). The exact inquiry card is now scrolled into view, focused and highlighted after rendering.
+- Added stable notification ID attributes and browser coverage that opens the precise notification, confirms focus/highlight on the linked inquiry, and verifies all other notification read states remain unchanged.
+- GitHub Actions backup #479: **280 passed, 0 failed**; production container startup, health and persistent storage passed.
+- Mobile WebKit acceptance passed, including the complete inquiry navigation assertion and mobile/desktop layout checks. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-479-91a1328
+- ZIP SHA-256: `1a8df61f9290ee4e8bc8b05815de6edca1c0bf9536792c049b459eec8d7e2711`.
