@@ -319,17 +319,35 @@ try {
   assert.ok(sellerInbox.notifications.items.some(item => item.type === 'inquiry' && item.listing_id === pendingListing.id),
     'seller receives an inquiry notification for the contacted listing');
 
-  // Inquiry notification opens the exact matching seller inbox card and marks only that notification read.
+  // Opening a notification must await the inbox render, focus the exact inquiry and mutate only its own read state.
   await page.locator('.account-secondary summary').click();
   await page.locator('#myNotifications').click();
-  const inquiryNotice = page.locator('.notification-item').filter({ has: page.getByText('התקבלה פנייה חדשה') }).first();
+  const openedInquiryNotice = sellerInbox.notifications.items.find(item => item.type === 'inquiry' && item.listing_id === pendingListing.id);
+  assert.ok(openedInquiryNotice?.id, 'seller notification is linked to the exact buyer inquiry');
+  const noticeStatesBeforeOpen = await page.evaluate(async () => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return Object.fromEntries(data.items.map(item => [item.id, item.read_at || null]));
+  });
+  const inquiryNotice = page.locator(`[data-notification-id="${openedInquiryNotice.id}"]`);
   await inquiryNotice.waitFor({ state: 'visible', timeout: 10000 });
   await inquiryNotice.locator('.notification-action').click();
-  await page.locator(`[data-inquiry-id="${buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id}"]`).waitFor({ state: 'visible', timeout: 10000 });
-  const openedInquiryNotice = sellerInbox.notifications.items.find(item => item.type === 'inquiry' && item.listing_id === pendingListing.id);
-  const readNoticeState = await page.evaluate(async id => { const response = await fetch('/api/me/notifications?limit=100'); const data = await response.json(); return data.items.find(item => item.id === id)?.read_at || null; }, openedInquiryNotice.id);
-  assert.ok(readNoticeState, 'opening the inquiry notification marks only that notification as read');
-  await page.locator('#myInquiries').click();
+  const sellerInquiryId = buyerHistory.data.items.find(item => item.listing_id === pendingListing.id).id;
+  const targetInquiryCard = page.locator(`[data-inquiry-id="${sellerInquiryId}"]`);
+  await targetInquiryCard.waitFor({ state: 'visible', timeout: 10000 });
+  await page.waitForFunction(id => {
+    const card = document.querySelector(`[data-inquiry-id="${CSS.escape(id)}"]`);
+    return document.activeElement === card && card?.classList.contains('notification-target-highlight');
+  }, sellerInquiryId, { timeout: 10000 });
+  const noticeStatesAfterOpen = await page.evaluate(async () => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return Object.fromEntries(data.items.map(item => [item.id, item.read_at || null]));
+  });
+  assert.ok(noticeStatesAfterOpen[openedInquiryNotice.id], 'opening the inquiry notification marks its linked notification as read');
+  for (const [id, readAt] of Object.entries(noticeStatesBeforeOpen)) {
+    if (id !== openedInquiryNotice.id) assert.equal(noticeStatesAfterOpen[id], readAt, 'opening one notification leaves every other notification read state unchanged');
+  }
 
   // Seller follow-up: update the inquiry status and set a simple return-call reminder.
   await page.locator('#myInquiries').click();
