@@ -757,7 +757,7 @@ try {
   const staffContext = await browser.newContext({ ...devices['iPhone 13'] });
   const staffPage = await staffContext.newPage();
   staffPage.on('pageerror', error => errors.push(error.message));
-  await staffPage.goto(base, { waitUntil: 'domcontentloaded' });
+  await staffPage.goto(base + inviteHref, { waitUntil: 'domcontentloaded' });
   await staffPage.locator('#showRegister').click();
   await staffPage.locator('#authFields input[name="name"]').fill('WebKit Staff');
   await staffPage.locator('#authFields input[name="email"]').fill(teamStaffEmail);
@@ -765,13 +765,7 @@ try {
   await staffPage.locator('#authFields input[name="password"]').fill('WebKitStaff123!');
   await staffPage.locator('#authForm button[type="submit"]').click();
   await staffPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
-  const acceptedTeamInvite = await staffPage.evaluate(async token => {
-    const response = await fetch('/api/me/team/accept', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token })
-    });
-    return { status: response.status, data: await response.json() };
-  }, inviteToken);
-  assert.equal(acceptedTeamInvite.status, 200, 'the invited email can accept its own business invitation');
+  await staffPage.waitForFunction(() => document.querySelector('#toastRegion')?.textContent.includes('הצטרפת לצוות העסק בהצלחה'), null, { timeout: 10000 });
   const staffTeamState = await staffPage.evaluate(async () => {
     const response = await fetch('/api/me/team');
     return { status: response.status, data: await response.json() };
