@@ -1,3 +1,14 @@
+## 2026-12-30 — verified seller status lifecycle and team permission boundaries
+
+- Fixed business invitation URL handling: search URL synchronization now preserves a valid `team_invite` token, allowing a new invited user to complete registration and join the business account.
+- Added browser acceptance for the sales team role: inventory reads, CSV export, team inventory actions, listing edit/delete, bulk price/status changes and individual status changes all return 403; the owner's published listing remains unchanged.
+- Added the complete seller listing-status browser journey: pause removes a listing from public view and notifies its favoriting buyer; resume requires moderation; sold removes it from public view and notifies the buyer; reopening also requires moderator approval before public visibility returns.
+- GitHub Actions backup #503 verified the invitation-link fix; backup #504 verified sales-role restrictions; backup #505 verified the full listing-status lifecycle. Latest backup: **282 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; production container startup, health and persistent storage passed.
+- Mobile WebKit workflow #257: **PASS** — seller registration and team invitation, sales-role permission checks, listing pause/resume/sold/reopen, moderation, buyer notifications, iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Emulation is not physical iPhone/Safari testing.
+- Latest verified code commit: `9c0c2f038ce3b2e3bedd09dde5730d81fa0fa0e0`.
+- Permanent backup: [backup-505-9c0c2f0](https://github.com/Almogharari/automarket/releases/tag/backup-505-9c0c2f0); ZIP `AutoMarket_v4_9_73_workspace.zip`, 5,238,658 bytes; SHA-256 `16d0239278abf28db7d6c4ab0bc2ad92f33a2982d120e53373e10a677ff6f0aa`.
+- Application version remains v4.9.73. No paid services or public deployment were activated. Continue consolidated prelaunch acceptance; physical iPhone/Safari, hosting/domain, production secrets, remote customer-data backups and external payment/email/SMS providers remain outstanding and require separate approval where applicable.
+
 ## 2026-12-28 — buyer inquiry publication-state acceptance
 - Added end-to-end coverage for inquiry eligibility across pending-review, needs-changes, paused, sold, deleted and published listing states; rejected inquiries are not stored.
 - Validation: 275 tests passed, 0 failed, 0 skipped; Mobile WebKit #202 passed; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
