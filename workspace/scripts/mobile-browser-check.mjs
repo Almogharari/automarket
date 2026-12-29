@@ -385,6 +385,61 @@ try {
   assert.equal(closedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id).seller_status, 'closed',
     'closed inquiry status is reflected in buyer history');
 
+  // A second authenticated buyer must not discover, mutate or delete the first buyer's private inquiry data.
+  const privacyBuyerContext = await browser.newContext({ ...devices['iPhone 13'] });
+  const privacyBuyerPage = await privacyBuyerContext.newPage();
+  privacyBuyerPage.on('pageerror', error => errors.push(error.message));
+  await privacyBuyerPage.goto(base, { waitUntil: 'domcontentloaded' });
+  await privacyBuyerPage.locator('#showRegister').click();
+  await privacyBuyerPage.locator('#authFields input[name="name"]').fill('WebKit Privacy Buyer');
+  await privacyBuyerPage.locator('#authFields input[name="email"]').fill(`webkit-privacy-buyer-${Date.now()}@example.test`);
+  await privacyBuyerPage.locator('#authFields input[name="phone"]').fill('0509876544');
+  await privacyBuyerPage.locator('#authFields input[name="password"]').fill('WebKitPrivacy123!');
+  await privacyBuyerPage.locator('#authForm button[type="submit"]').click();
+  await privacyBuyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  const crossAccountAttempt = await privacyBuyerPage.evaluate(async ({ inquiryId, notificationId }) => {
+    const [historyResponse, inboxResponse, notificationsResponse, deleteResponse, mutationResponse] = await Promise.all([
+      fetch('/api/me/sent-inquiries'),
+      fetch('/api/me/inquiries'),
+      fetch('/api/me/notifications'),
+      fetch('/api/me/notifications/' + encodeURIComponent(notificationId), { method: 'DELETE' }),
+      fetch('/api/me/inquiries/' + encodeURIComponent(inquiryId), {
+        method: 'PATCH', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ status: 'contacted' })
+      })
+    ]);
+    return {
+      historyStatus: historyResponse.status, history: await historyResponse.json(),
+      inboxStatus: inboxResponse.status, inbox: await inboxResponse.json(),
+      notificationsStatus: notificationsResponse.status, notifications: await notificationsResponse.json(),
+      deleteStatus: deleteResponse.status, deleted: await deleteResponse.json(),
+      mutationStatus: mutationResponse.status, mutation: await mutationResponse.json()
+    };
+  }, { inquiryId: sellerInquiryId, notificationId: openedInquiryNotice.id });
+  assert.equal(crossAccountAttempt.historyStatus, 200);
+  assert.equal(crossAccountAttempt.history.items.length, 0, 'a second buyer cannot see another buyer sent-inquiry history');
+  assert.equal(crossAccountAttempt.inboxStatus, 200);
+  assert.equal(crossAccountAttempt.inbox.items.length, 0, 'a buyer account cannot read a seller inquiry inbox');
+  assert.equal(crossAccountAttempt.notificationsStatus, 200);
+  assert.equal(crossAccountAttempt.notifications.items.some(item => item.id === openedInquiryNotice.id), false,
+    'a second buyer cannot see the seller notification');
+  assert.equal(crossAccountAttempt.deleteStatus, 200);
+  assert.equal(crossAccountAttempt.deleted.deleted, 0, 'a second buyer cannot delete another account notification');
+  assert.equal(crossAccountAttempt.mutationStatus, 404, 'a second buyer cannot mutate the seller inquiry');
+  const sellerDataAfterForeignAttempts = await page.evaluate(async ({ inquiryId, notificationId }) => {
+    const [inquiriesResponse, notificationsResponse] = await Promise.all([
+      fetch('/api/me/inquiries'), fetch('/api/me/notifications?limit=100')
+    ]);
+    const inquiries = await inquiriesResponse.json(), notifications = await notificationsResponse.json();
+    return {
+      status: inquiries.items.find(item => item.id === inquiryId)?.seller_status,
+      notificationStillOwned: notifications.items.some(item => item.id === notificationId)
+    };
+  }, { inquiryId: sellerInquiryId, notificationId: openedInquiryNotice.id });
+  assert.equal(sellerDataAfterForeignAttempts.status, 'closed', 'foreign mutation leaves the seller inquiry unchanged');
+  assert.equal(sellerDataAfterForeignAttempts.notificationStillOwned, true, 'foreign deletion leaves the seller notification intact');
+  await privacyBuyerContext.close();
+
   // Exercise seller editing of a published listing through the actual account UI.
   // Switch from the inquiry inbox to the seller inventory and wait for its async render.
   // A saved edit must return the listing to moderation and remove it from public visibility.
