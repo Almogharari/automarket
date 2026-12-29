@@ -422,6 +422,45 @@ try {
   assert.equal(buyerPriceNotice[0].old_price, sellerPriceDropJourney.previousPrice);
   assert.equal(buyerPriceNotice[0].new_price, 90000);
   assert.match(buyerPriceNotice[0].message, /מחיר היעד האישי שלך/);
+  const buyerNoticeReadStatesBefore = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return Object.fromEntries(data.items.map(item => [item.id, item.read_at || null]));
+  });
+  const targetPriceNoticeCard = buyerPage.locator('[data-notification-id="' + buyerPriceNotice[0].id + '"]');
+  await targetPriceNoticeCard.waitFor({ state: 'visible', timeout: 10000 });
+  await targetPriceNoticeCard.locator('.notification-action').click();
+  const targetFavoriteCard = buyerPage.locator('[data-favorite="' + pendingListing.id + '"]');
+  await targetFavoriteCard.waitFor({ state: 'visible', timeout: 10000 });
+  await buyerPage.waitForFunction(id => {
+    const card = document.querySelector('.buyer-favorite-card[data-favorite="' + CSS.escape(id) + '"]');
+    return document.activeElement === card && card?.classList.contains('notification-target-highlight');
+  }, pendingListing.id, { timeout: 10000 });
+  assert.match(await targetFavoriteCard.textContent(), /90,000/, 'opening the price alert shows the saved vehicle with its reduced current price');
+  const buyerNoticeReadStatesAfter = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return Object.fromEntries(data.items.map(item => [item.id, item.read_at || null]));
+  });
+  assert.ok(buyerNoticeReadStatesAfter[buyerPriceNotice[0].id], 'opening a price notification marks that notification as read');
+  for (const [id, readAt] of Object.entries(buyerNoticeReadStatesBefore)) {
+    if (id !== buyerPriceNotice[0].id) assert.equal(buyerNoticeReadStatesAfter[id], readAt, 'opening one price notification leaves every other notification read state unchanged');
+  }
+  const repeatedPriceSet = await page.evaluate(async id => {
+    const response = await fetch('/api/me/listings/bulk-price', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ids: [id], mode: 'set', amount: 90000 })
+    });
+    return { status: response.status, data: await response.json() };
+  }, pendingListing.id);
+  assert.equal(repeatedPriceSet.status, 200, 'repeating the current listing price is safely accepted');
+  assert.equal(repeatedPriceSet.data.notified, 0, 'repeating the same price does not create another price-drop notification');
+  const targetPriceNoticeCountAfterRepeat = await buyerPage.evaluate(async id => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return data.items.filter(item => item.listing_id === id && item.type === 'target_price_reached').length;
+  }, pendingListing.id);
+  assert.equal(targetPriceNoticeCountAfterRepeat, 1, 'the buyer keeps exactly one target-price notification after a repeated unchanged price');
 
 
 
