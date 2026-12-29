@@ -826,6 +826,55 @@ try {
     return { status: response.status, data: await response.json() };
   });
   assert.equal(removedStaffTeam.status, 403, 'removing a team member revokes their team access immediately');
+  // Verify the full seller listing-status lifecycle and the buyer notifications it triggers.
+  const pauseResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/listings/' + pendingListing.id + '/status') && response.request().method() === 'PATCH');
+  await page.evaluate(async id => { window.confirm = () => true; await window.changeListingStatus(id, 'pause'); }, pendingListing.id);
+  const pauseResponse = await pauseResponsePromise;
+  assert.equal(pauseResponse.status(), 200, 'seller can pause a published listing through the account UI');
+  assert.equal((await pauseResponse.json()).status, 'paused');
+  assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 404, 'paused listing is removed from public search and detail');
+  const pauseNotice = await buyerPage.evaluate(async id => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return data.items.filter(item => item.listing_id === id && item.type === 'listing_update' && item.message.includes('הושהתה זמנית'));
+  }, pendingListing.id);
+  assert.equal(pauseNotice.length, 1, 'buyer who saved the car receives one notification when the seller pauses it');
+  const resumeResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/listings/' + pendingListing.id + '/status') && response.request().method() === 'PATCH');
+  await page.evaluate(async id => { window.confirm = () => true; await window.changeListingStatus(id, 'resume'); }, pendingListing.id);
+  const resumeResponse = await resumeResponsePromise;
+  assert.equal(resumeResponse.status(), 200, 'seller can request to resume a paused listing');
+  assert.equal((await resumeResponse.json()).status, 'pending_review', 'resuming a paused listing requires moderation before it becomes public');
+  assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 404, 'resubmitted listing remains private until moderator approval');
+  await page.locator('#loadPending').click();
+  const resumedPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await resumedPendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await resumedPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+  assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 200, 'moderator approval restores the listing to public visibility');
+  const soldResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/listings/' + pendingListing.id + '/status') && response.request().method() === 'PATCH');
+  await page.evaluate(async id => { window.confirm = () => true; await window.changeListingStatus(id, 'sold'); }, pendingListing.id);
+  const soldResponse = await soldResponsePromise;
+  assert.equal(soldResponse.status(), 200, 'seller can mark a published listing as sold');
+  assert.equal((await soldResponse.json()).status, 'sold');
+  assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 404, 'sold listing is no longer publicly available');
+  const soldNotice = await buyerPage.evaluate(async id => {
+    const response = await fetch('/api/me/notifications?limit=100');
+    const data = await response.json();
+    return data.items.filter(item => item.listing_id === id && item.type === 'listing_update' && item.message.includes('סומן כנמכר'));
+  }, pendingListing.id);
+  assert.equal(soldNotice.length, 1, 'buyer who saved the car receives one sold notification');
+  const reopenResponsePromise = page.waitForResponse(response => response.url().includes('/api/me/listings/' + pendingListing.id + '/status') && response.request().method() === 'PATCH');
+  await page.evaluate(async id => { window.confirm = () => true; await window.changeListingStatus(id, 'reopen'); }, pendingListing.id);
+  const reopenResponse = await reopenResponsePromise;
+  assert.equal(reopenResponse.status(), 200, 'seller can reopen a sold listing');
+  assert.equal((await reopenResponse.json()).status, 'pending_review', 'reopening a sold listing also requires moderation');
+  await page.locator('#loadPending').click();
+  const reopenedPendingCard = page.locator('#adminResults .item').filter({ hasText: 'Toyota Corolla' }).first();
+  await reopenedPendingCard.waitFor({ state: 'visible', timeout: 10000 });
+  await reopenedPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
+  await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
+  assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 200, 'reopened listing is public only after the second moderator approval');
+
   await staffContext.close();
 
   await buyerContext.close();
