@@ -260,6 +260,65 @@ try {
   await buyerPage.locator('#authFields input[name="password"]').fill('WebKitBuyer123!');
   await buyerPage.locator('#authForm button[type="submit"]').click();
   await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  // Buyer saved-search and favorite-price-target journey through the actual UI.
+  await buyerPage.locator('#q').fill('Toyota');
+  await buyerPage.locator('#filterCity').fill('חיפה');
+  await buyerPage.locator('#applyFilters').click();
+  await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
+  buyerPage.once('dialog', dialog => dialog.accept('Toyota בחיפה'));
+  const savedSearchResponsePromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
+  await buyerPage.locator('#saveSearch').click();
+  const savedSearchResponse = await savedSearchResponsePromise;
+  assert.equal(savedSearchResponse.status(), 201, 'buyer saves the current search from the search toolbar');
+  const savedSearchCreated = await savedSearchResponse.json();
+  assert.ok(savedSearchCreated.id, 'saved-search creation returns its stable ID');
+  await buyerPage.locator('.account-secondary summary').click();
+  await buyerPage.locator('#mySavedSearches').click();
+  const savedSearchCard = buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"]`);
+  await savedSearchCard.waitFor({ state: 'visible', timeout: 10000 });
+  assert.match(await savedSearchCard.textContent(), /Toyota בחיפה/);
+  assert.match(await savedSearchCard.textContent(), /התראות פעילות/);
+
+  const pauseSearchPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
+  await savedSearchCard.locator('[data-saved-action="alerts"]').click();
+  assert.equal((await pauseSearchPromise).status(), 200, 'buyer can pause saved-search alerts from the saved-search card');
+  await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('התראות מושהות'), savedSearchCreated.id);
+  const resumeCard = buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"]`);
+  const resumeSearchPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
+  await resumeCard.locator('[data-saved-action="alerts"]').click();
+  assert.equal((await resumeSearchPromise).status(), 200, 'buyer can resume saved-search alerts');
+  await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('התראות פעילות'), savedSearchCreated.id);
+
+  buyerPage.once('dialog', dialog => dialog.accept('Toyota חיפה מעודכן'));
+  const renameSearchPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
+  await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="rename"]`).click();
+  assert.equal((await renameSearchPromise).status(), 200, 'buyer can rename a saved search');
+  await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('Toyota חיפה מעודכן'), savedSearchCreated.id);
+
+  const applyCard = buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"]`);
+  await applyCard.locator('[data-saved-action="apply"]').click();
+  await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
+  assert.equal(await buyerPage.locator('#q').inputValue(), 'Toyota', 'saved search restores its free-text query');
+  assert.equal(await buyerPage.locator('#filterCity').inputValue(), 'חיפה', 'saved search restores its city filter');
+
+  await buyerPage.locator('#filterCity').fill('תל אביב');
+  buyerPage.once('dialog', dialog => dialog.accept());
+  const updateSearchPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'PATCH');
+  await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="update"]`).click();
+  assert.equal((await updateSearchPromise).status(), 200, 'buyer can update saved filters from the current search');
+  await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('תל אביב'), savedSearchCreated.id);
+  buyerPage.once('dialog', dialog => dialog.accept());
+  const deleteSearchPromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches/' + savedSearchCreated.id) && response.request().method() === 'DELETE');
+  await buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"] [data-saved-action="delete"]`).click();
+  assert.equal((await deleteSearchPromise).status(), 200, 'buyer can delete their saved search from the account UI');
+  await buyerPage.waitForFunction(id => !document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`), savedSearchCreated.id);
+
   // Create a real buyer report in the authenticated buyer session, then resolve it in the admin UI.
   const createdReport = await buyerPage.evaluate(async listingId => {
     const response = await fetch('/api/listings/report', {
