@@ -422,6 +422,8 @@ try {
   assert.equal(buyerPriceNotice[0].old_price, sellerPriceDropJourney.previousPrice);
   assert.equal(buyerPriceNotice[0].new_price, 90000);
   assert.match(buyerPriceNotice[0].message, /מחיר היעד האישי שלך/);
+  // Refresh the already-open notification center after the seller creates the alert.
+  await buyerPage.locator('#myNotifications').click();
   const buyerNoticeReadStatesBefore = await buyerPage.evaluate(async () => {
     const response = await fetch('/api/me/notifications?limit=100');
     const data = await response.json();
