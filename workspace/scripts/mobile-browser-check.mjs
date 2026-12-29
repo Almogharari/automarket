@@ -415,7 +415,7 @@ try {
   // Adding a photo to a live listing must return it to moderation; reordering
   // and removing photos must preserve the same review and public-visibility rules.
   const secondPhotoUpload = await page.evaluate(async listingId => {
-    const bytes = new Uint8Array(128);
+    const bytes = new Uint8Array(128).fill(37);
     bytes.set([137,80,78,71,13,10,26,10]);
     const response = await fetch('/api/me/listings/' + encodeURIComponent(listingId) + '/images', {
       method: 'POST', headers: { 'content-type': 'image/png' }, body: bytes
@@ -446,12 +446,6 @@ try {
   }, pendingListing.id);
   assert.equal(imageOrderBefore.length, 2, 'seller inventory exposes both managed listing photos');
   await photoCard.locator('.seller-photo-move[aria-label="הזזת תמונה 2 שמאלה"]').click();
-  await page.waitForFunction(async id => {
-    const response = await fetch('/api/me/listings');
-    const data = await response.json();
-    const images = data.items.find(item => item.id === id)?.images || [];
-    return images.length === 2 && images[0].id !== window.__automarketInitialSecondPhoto;
-  }, pendingListing.id, { timeout: 10000 }).catch(async () => {});
   const imageOrderAfter = await page.evaluate(async id => {
     const response = await fetch('/api/me/listings');
     const data = await response.json();
