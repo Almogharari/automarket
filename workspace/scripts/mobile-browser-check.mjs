@@ -414,16 +414,19 @@ try {
   // Exercise published photo management through the seller inventory UI.
   // Adding a photo to a live listing must return it to moderation; reordering
   // and removing photos must preserve the same review and public-visibility rules.
-  const secondPhotoUpload = await page.evaluate(async listingId => {
-    const bytes = new Uint8Array(128).fill(37);
-    bytes.set([137,80,78,71,13,10,26,10]);
-    const response = await fetch('/api/me/listings/' + encodeURIComponent(listingId) + '/images', {
-      method: 'POST', headers: { 'content-type': 'image/png' }, body: bytes
-    });
-    return { status: response.status, data: await response.json() };
+  const photoUploads = await page.evaluate(async listingId => {
+    const upload = async fill => {
+      const bytes = new Uint8Array(128).fill(fill);
+      bytes.set([137,80,78,71,13,10,26,10]);
+      const response = await fetch('/api/me/listings/' + encodeURIComponent(listingId) + '/images', {
+        method: 'POST', headers: { 'content-type': 'image/png' }, body: bytes
+      });
+      return { status: response.status, data: await response.json() };
+    };
+    return [await upload(37), await upload(73)];
   }, pendingListing.id);
-  assert.equal(secondPhotoUpload.status, 201, 'seller can add another photo to the published listing');
-  assert.equal(secondPhotoUpload.data.status, 'pending_review', 'adding a photo returns the published listing to review');
+  assert.deepEqual(photoUploads.map(upload => upload.status), [201, 201], 'seller can add two distinct photos to the published listing');
+  assert.ok(photoUploads.every(upload => upload.data.status === 'pending_review'), 'adding photos returns the published listing to review');
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
 
