@@ -731,6 +731,72 @@ try {
   assert.equal((await finalPhotoPublicDetail.json()).item.images.length, 1, 'public listing exposes the retained photo after approval');
 
 
+  // Business team invitation lifecycle: the invite is email-bound, reserves a seat,
+  // grants only the simple team membership, and releases the seat when removed.
+  await page.locator('#myInquiries').click();
+  const teamPanel = page.locator('#sellerTeamPanel');
+  await teamPanel.waitFor({ state: 'visible', timeout: 10000 });
+  const teamStaffEmail = `webkit-staff-${Date.now()}@example.test`;
+  await teamPanel.locator('#simpleTeamEmail').fill(teamStaffEmail);
+  await teamPanel.locator('#simpleTeamInvite button[type="submit"]').click();
+  const inviteLink = teamPanel.locator('#simpleTeamInviteResult a');
+  await inviteLink.waitFor({ state: 'visible', timeout: 10000 });
+  const inviteHref = await inviteLink.getAttribute('href');
+  const inviteToken = new URL(inviteHref, base).searchParams.get('team_invite');
+  assert.match(inviteToken || '', /^[A-Za-z0-9_-]{40,60}$/, 'seller UI creates a valid shareable team invitation');
+  await teamPanel.locator('#simpleTeamEmail').fill(teamStaffEmail);
+  await teamPanel.locator('#simpleTeamInvite button[type="submit"]').click();
+  await page.waitForFunction(() => document.querySelector('#simpleTeamInviteResult')?.textContent.includes('כבר קיימת הזמנה ממתינה'), null, { timeout: 10000 });
+  const mismatchedInviteAttempt = await buyerPage.evaluate(async token => {
+    const response = await fetch('/api/me/team/accept', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token })
+    });
+    return { status: response.status, data: await response.json() };
+  }, inviteToken);
+  assert.equal(mismatchedInviteAttempt.status, 403, 'an account with a different email cannot accept the invitation');
+  const staffContext = await browser.newContext({ ...devices['iPhone 13'] });
+  const staffPage = await staffContext.newPage();
+  staffPage.on('pageerror', error => errors.push(error.message));
+  await staffPage.goto(base, { waitUntil: 'domcontentloaded' });
+  await staffPage.locator('#showRegister').click();
+  await staffPage.locator('#authFields input[name="name"]').fill('WebKit Staff');
+  await staffPage.locator('#authFields input[name="email"]').fill(teamStaffEmail);
+  await staffPage.locator('#authFields input[name="phone"]').fill('0501234568');
+  await staffPage.locator('#authFields input[name="password"]').fill('WebKitStaff123!');
+  await staffPage.locator('#authForm button[type="submit"]').click();
+  await staffPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  const acceptedTeamInvite = await staffPage.evaluate(async token => {
+    const response = await fetch('/api/me/team/accept', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token })
+    });
+    return { status: response.status, data: await response.json() };
+  }, inviteToken);
+  assert.equal(acceptedTeamInvite.status, 200, 'the invited email can accept its own business invitation');
+  const staffTeamState = await staffPage.evaluate(async () => {
+    const response = await fetch('/api/me/team');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(staffTeamState.status, 200);
+  assert.equal(staffTeamState.data.role, 'sales', 'accepted invitation grants the simple sales membership');
+  assert.equal(staffTeamState.data.can_manage, false, 'sales membership cannot manage team seats or invitations');
+  assert.equal(staffTeamState.data.members.length, 1, 'sales member can see only their own membership');
+  assert.equal(staffTeamState.data.invites.length, 0, 'sales member cannot view private team invitations');
+  assert.match(await staffPage.locator('#sellerPlanPanel').textContent(), /חשבון צוות/, 'team member sees the simplified team account state');
+  await page.locator('#myInquiries').click();
+  await page.waitForFunction(() => document.querySelector('#sellerTeamPanel')?.textContent.includes('2 מתוך 10'), null, { timeout: 10000 });
+  const staffMemberId = staffTeamState.data.members[0].user_id;
+  const removeStaffButton = teamPanel.locator('.simple-team-remove[data-user="' + staffMemberId + '"]');
+  await removeStaffButton.waitFor({ state: 'visible', timeout: 10000 });
+  page.once('dialog', dialog => dialog.accept());
+  await removeStaffButton.click();
+  await page.waitForFunction(() => document.querySelector('#sellerTeamPanel')?.textContent.includes('1 מתוך 10'), null, { timeout: 10000 });
+  const removedStaffTeam = await staffPage.evaluate(async () => {
+    const response = await fetch('/api/me/team');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(removedStaffTeam.status, 403, 'removing a team member revokes their team access immediately');
+  await staffContext.close();
+
   await buyerContext.close();
   await context.close();
 
