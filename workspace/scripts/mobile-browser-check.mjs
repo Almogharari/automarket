@@ -402,12 +402,14 @@ try {
   await buyerPage.locator('#search').click();
   await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
   const buyerMessage = buyerPage.locator('#cars').locator('#msg-' + pendingListing.id);
+  const buyerInquiryButton = buyerPage.locator('#cars').locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`);
+  const buyerSentNotice = buyerPage.locator('#cars').locator('#sent-' + pendingListing.id);
   await buyerMessage.fill('היי');
-  await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
-  assert.match(await buyerPage.locator('#sent-' + pendingListing.id).textContent(), /5 עד 1,000 תווים/,
+  await buyerInquiryButton.click();
+  assert.match(await buyerSentNotice.textContent(), /5 עד 1,000 תווים/,
     'buyer-facing form blocks messages that are too short');
   await buyerMessage.fill('שלום, אשמח לקבל פרטים נוספים ולתאם שיחה לגבי הרכב.');
-  await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
+  await buyerInquiryButton.click();
   await buyerPage.waitForFunction(id => document.querySelector('#sent-' + CSS.escape(id))?.textContent.includes('הפנייה נשלחה למוכר'), pendingListing.id, { timeout: 10000 });
   // Save the same live listing to buyer favorites and set a personal target price.
   const favoriteResponsePromise = buyerPage.waitForResponse(response =>
