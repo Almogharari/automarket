@@ -683,3 +683,11 @@
 - Validation: PASS — 275 tests, 0 failed, 0 skipped; doctor 5 passed / 1 expected missing-local-`.env` warning; UI structural check, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Mobile WebKit #203 passed (iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors); physical iPhone/Safari remains untested.
 - Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99.
+
+
+## v4.9.73 — Buyer favorites privacy and availability regression
+- Added HTTP coverage for account-isolated favorites, seller tenant self-favorite denial, buyer-private notes/status/target prices, owner-only deletion and invalid target-price rejection.
+- Favorites are explicitly rejected for pending-review, paused and sold listings.
+- Validation: **283 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI, continuity, production container health and persistent storage passed.
+- Mobile WebKit passed (iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors); physical iPhone/Safari remains untested.
+- Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a.

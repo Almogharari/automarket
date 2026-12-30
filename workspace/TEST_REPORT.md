@@ -815,3 +815,12 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit workflow #246 passed: saved-search management, favorites/target price and notification preferences, plus iPhone 13 emulation, RTL, 320px and desktop layout. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-494-19dfc00
 - Workspace ZIP SHA-256: `eb4abe6fc866a0a2a94c6811534cce75be9e00bcf056f73fbdd0868ae7806280`.
+
+
+## 2026-12-30 — Buyer favorites security and listing-state validation
+- Added HTTP regression coverage for anonymous denial, seller owner/admin/sales self-favorite denial, separate buyer records, private note/status/target-price isolation, owner-only delete, and invalid target-price non-mutation.
+- Verified pending-review, paused and sold listings cannot be added to favorites; published listing remains eligible.
+- GitHub Actions backup #520: **283 passed, 0 failed, 0 skipped**. Doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; production container startup, health and persistent storage passed; archive integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #52779351082 passed: iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors. Physical iPhone/Safari remains untested.
+- Release: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
+- ZIP SHA-256: `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.

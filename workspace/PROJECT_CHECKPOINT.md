@@ -574,3 +574,14 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-494-19dfc00
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,230,853 bytes; SHA-256 `eb4abe6fc866a0a2a94c6811534cce75be9e00bcf056f73fbdd0868ae7806280`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-30 — buyer favorites account isolation
+- Latest validated source commit: `f9da11a6e1557e3558af6081a5c7e642b93a976d`.
+- Added HTTP security coverage for anonymous access, seller-tenant self-favoriting denial (owner/admin/sales), buyer-to-buyer favorite privacy, private note/status/target-price isolation, owner-only deletion and invalid target-price rejection without partial mutation.
+- Added explicit rejection coverage for pending-review, paused and sold listings; only published listings may be favorited.
+- GitHub Actions backup #520: **283 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI and continuity checks passed; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit #52779351082: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,253,507 bytes; SHA-256 `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.
+- No production deployment or paid external provider was activated.

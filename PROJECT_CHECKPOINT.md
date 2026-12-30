@@ -294,3 +294,14 @@ Continue development, validation and source backups through GitHub Actions witho
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-450-259ab99
 - Workspace ZIP SHA-256: `a852a64ddbbf61f4adf832d71f9ef7de9ab32c4d8c8c36bde342ea6e46402ec6`.
 - The validated source and test are on `main`; no production deployment or paid provider was activated.
+
+
+## Verified continuity handoff — 2026-12-30 — buyer favorites account isolation
+- Latest validated source commit: `f9da11a6e1557e3558af6081a5c7e642b93a976d`.
+- Added buyer-favorites security coverage: anonymous access is denied; seller owner, business admin and sales member cannot favorite their own tenant listing; two buyers' private notes, status and target price remain isolated; one buyer cannot delete another buyer's favorite; invalid target prices do not mutate stored data.
+- Extended coverage to reject favorites for listings in pending-review, paused and sold states.
+- GitHub Actions backup #520: **283 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI intentionally has no local `.env`; UI structural and continuity checks passed; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Mobile WebKit run #52779351082: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is emulation, not physical iPhone/Safari acceptance.
+- Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
+- Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,253,507 bytes; SHA-256 `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.
+- App version remains v4.9.73. No production deployment or paid provider was activated.
