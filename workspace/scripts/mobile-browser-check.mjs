@@ -680,7 +680,7 @@ try {
   await page.locator('#myListings').click();
   await page.waitForFunction(id => {
     const card = [...document.querySelectorAll('.seller-listing-item')]
-      .find(element => element.dataset.listingId === id);
+      .find(element => String(element.dataset.listingId) === String(id));
     return card?.querySelectorAll('.seller-managed-photo img').length === 2;
   }, pendingListing.id, { timeout: 15000 });
   assert.equal(await photoCardForUpload.locator('.seller-managed-photo img').count(), 2,
