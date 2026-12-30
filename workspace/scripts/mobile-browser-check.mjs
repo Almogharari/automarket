@@ -605,32 +605,6 @@ try {
   assert.equal(closedBuyerHistory.data.items.find(item => item.listing_id === pendingListing.id).seller_status, 'closed',
     'closed inquiry status is reflected in buyer history');
 
-  // Buyer can remove a saved vehicle from the actual favorites panel; removal persists.
-  await buyerPage.locator('#myFavorites').click();
-  const favoriteCardForRemoval = buyerPage.locator(`[data-favorite="${pendingListing.id}"]`);
-  await favoriteCardForRemoval.waitFor({ state: 'visible', timeout: 10000 });
-  const removeFavoriteResponse = buyerPage.waitForResponse(response =>
-    response.url().includes('/api/me/favorites/' + pendingListing.id) && response.request().method() === 'DELETE');
-  await favoriteCardForRemoval.locator('button[onclick^="removeFavorite("]').click();
-  assert.equal((await removeFavoriteResponse).status(), 200, 'buyer can remove a saved vehicle from the favorites UI');
-  await buyerPage.waitForFunction(id => !document.querySelector(`[data-favorite="${CSS.escape(id)}"]`), pendingListing.id, { timeout: 10000 });
-  const favoritesAfterRemoval = await buyerPage.evaluate(async () => {
-    const response = await fetch('/api/me/favorites');
-    return { status: response.status, data: await response.json() };
-  });
-  assert.equal(favoritesAfterRemoval.status, 200);
-  assert.equal(favoritesAfterRemoval.data.items.some(item => item.id === pendingListing.id), false,
-    'removed favorite is absent from the buyer account after the UI action');
-  await buyerPage.reload({ waitUntil: 'domcontentloaded' });
-  await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
-  const favoritesAfterReload = await buyerPage.evaluate(async () => {
-    const response = await fetch('/api/me/favorites');
-    const data = await response.json();
-    return data.items;
-  });
-  assert.equal(favoritesAfterReload.some(item => item.id === pendingListing.id), false,
-    'favorite removal remains persisted after a buyer page reload');
-
   // A second authenticated buyer must not discover, mutate or delete the first buyer's private inquiry data.
   const privacyBuyerContext = await browser.newContext({ ...devices['iPhone 13'] });
   const privacyBuyerPage = await privacyBuyerContext.newPage();
@@ -978,6 +952,33 @@ try {
   await reopenedPendingCard.locator('button[onclick*="reviewListing"][onclick*="publish"]').click();
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין מודעות שממתינות לבדיקה.'), null, { timeout: 10000 });
   assert.equal((await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id))).status, 200, 'reopened listing is public only after the second moderator approval');
+
+  // Buyer can remove a saved vehicle from the actual favorites panel; removal persists.
+  await buyerPage.locator('#myFavorites').click();
+  const favoriteCardForRemoval = buyerPage.locator(`[data-favorite="${pendingListing.id}"]`);
+  await favoriteCardForRemoval.waitFor({ state: 'visible', timeout: 10000 });
+  const removeFavoriteResponse = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/favorites/' + pendingListing.id) && response.request().method() === 'DELETE');
+  await favoriteCardForRemoval.locator('button[onclick^="removeFavorite("]').click();
+  assert.equal((await removeFavoriteResponse).status(), 200, 'buyer can remove a saved vehicle from the favorites UI');
+  await buyerPage.waitForFunction(id => !document.querySelector(`[data-favorite="${CSS.escape(id)}"]`), pendingListing.id, { timeout: 10000 });
+  const favoritesAfterRemoval = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/favorites');
+    return { status: response.status, data: await response.json() };
+  });
+  assert.equal(favoritesAfterRemoval.status, 200);
+  assert.equal(favoritesAfterRemoval.data.items.some(item => item.id === pendingListing.id), false,
+    'removed favorite is absent from the buyer account after the UI action');
+  await buyerPage.reload({ waitUntil: 'domcontentloaded' });
+  await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  const favoritesAfterReload = await buyerPage.evaluate(async () => {
+    const response = await fetch('/api/me/favorites');
+    const data = await response.json();
+    return data.items;
+  });
+  assert.equal(favoritesAfterReload.some(item => item.id === pendingListing.id), false,
+    'favorite removal remains persisted after a buyer page reload');
+
 
   await staffContext.close();
 
