@@ -30,7 +30,7 @@ test('inspection directory rejects missing, too-short and control-character loca
   globalThis.fetch = async () => { providerCalls++; throw new Error('provider should not be called'); };
   try {
     for (const location of ['', 'ח', 'חיפה\u0000מרכז']) {
-      const response = await fetch(`${base}/api/inspection-centers?location=${encodeURIComponent(location)}`);
+      const response = await originalFetch(`${base}/api/inspection-centers?location=${encodeURIComponent(location)}`);
       assert.equal(response.status, 400);
       assert.equal((await response.json()).error, 'location_required');
     }
@@ -67,7 +67,7 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
   };
   try {
     const url = `${base}/api/inspection-centers?location=${encodeURIComponent('חיפה')}&radius=100`;
-    const first = await fetch(url);
+    const first = await originalFetch(url);
     assert.equal(first.status, 200);
     const data = await first.json();
     assert.equal(data.radius_km, 50, 'requested radius is capped at 50 km');
@@ -82,7 +82,7 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
     assert.match(data.notice, /המאגר עשוי להיות חלקי/);
     assert.match(data.source.attribution, /OpenStreetMap/);
 
-    const cached = await fetch(url);
+    const cached = await originalFetch(url);
     assert.equal(cached.status, 200);
     assert.equal((await cached.json()).cached, true);
     assert.equal(geocoderCalls, 1);
@@ -103,7 +103,7 @@ test('inspection directory returns a safe fallback when the external places prov
     throw new Error(`unexpected provider: ${url.hostname}`);
   };
   try {
-    const response = await fetch(`${base}/api/inspection-centers?location=${encodeURIComponent('קריית מוצקין')}`);
+    const response = await originalFetch(`${base}/api/inspection-centers?location=${encodeURIComponent('קריית מוצקין')}`);
     assert.equal(response.status, 503);
     const data = await response.json();
     assert.equal(data.error, 'inspection_search_unavailable');
