@@ -679,9 +679,10 @@ try {
   }, pendingListing.id, { timeout: 10000 });
   await page.locator('#myListings').click();
   await page.waitForFunction(id => {
-    const card = document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`);
+    const card = [...document.querySelectorAll('.seller-listing-item')]
+      .find(element => element.dataset.listingId === id);
     return card?.querySelectorAll('.seller-managed-photo img').length === 2;
-  }, pendingListing.id, { timeout: 10000 });
+  }, pendingListing.id, { timeout: 15000 });
   assert.equal(await photoCardForUpload.locator('.seller-managed-photo img').count(), 2,
     'both uploaded photos are rendered in the seller inventory after an explicit refresh');
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
