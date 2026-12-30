@@ -1,3 +1,12 @@
+## 2026-12-30 — latest continuity handoff verified (backup #521)
+
+- Latest main commit: `1eb5ea4f8000b5db134e34a0d97d248b6a750249` (documentation-only acceptance handoff; application version remains v4.9.73).
+- GitHub Actions WebKit run **52797202901: PASS** — iPhone 13 browser emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is not physical iPhone/Safari testing.
+- GitHub Actions backup run **52797202845: PASS** — **283 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; production container startup/health and persistent database/uploads passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-521-1eb5ea4](https://github.com/Almogharari/automarket/releases/tag/backup-521-1eb5ea4). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,255,026 bytes; SHA-256 `4c3c5a3fd72c7a1f4e578aab1a5d858b82e7354baf5553407bff87a7914da6fd`.
+- The buyer-favorites API security coverage remains at 283 passing tests; this documentation-only commit does not change application code or test behavior.
+- No production deployment, paid service or external provider was activated. Continue the prelaunch review without enabling paid services or deployment without explicit approval.
+
 ## 2026-12-30 — seller photo management UI acceptance verified
 
 - Completed and verified the seller's managed-photo journey through the visible inventory controls: upload two distinct images, refresh and render both images, reorder the cover image, remove one selected image, and confirm the listing remains private while each photo change awaits moderation.

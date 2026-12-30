@@ -1,3 +1,12 @@
+## 2026-12-30 — verified documentation handoff and backup #521
+
+- Documentation-only commit: `1eb5ea4f8000b5db134e34a0d97d248b6a750249`.
+- Backup workflow **52797202845: PASS** — 283 tests passed, 0 failed, 0 skipped; doctor 5 passed, 0 failed, 1 expected missing-local-`.env` warning; production container startup/health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- WebKit workflow **52797202901: PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent backup: [backup-521-1eb5ea4](https://github.com/Almogharari/automarket/releases/tag/backup-521-1eb5ea4).
+- ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,255,026 bytes; SHA-256 `4c3c5a3fd72c7a1f4e578aab1a5d858b82e7354baf5553407bff87a7914da6fd`.
+- App version remains v4.9.73. No application code changed in this documentation-only handoff.
+
 ## 2026-12-30 — seller photo management UI acceptance verified
 
 - Completed and verified the seller's managed-photo journey through the visible inventory controls: upload two distinct images, refresh and render both images, reorder the cover image, remove one selected image, and confirm the listing remains private while each photo change awaits moderation.
