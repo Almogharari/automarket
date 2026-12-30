@@ -662,13 +662,16 @@ try {
   const photoCardForUpload = page.locator(`[data-listing-id="${pendingListing.id}"]`);
   const managedPhotoInput = photoCardForUpload.locator('input[type="file"][onchange*="uploadListingImages"]');
   const managedPhotoPng = Buffer.concat([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64'), Buffer.alloc(64)]);
+  // Keep the PNG signature valid while making the second fixture's bytes distinct;
+  // the upload API correctly rejects identical image content as a duplicate.
+  const managedPhotoPngSecond = Buffer.concat([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64'), Buffer.alloc(64, 1)]);
   const photoUploadResponses = Promise.all([
     page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST'),
     page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST')
   ]);
   await managedPhotoInput.setInputFiles([
     { name: 'managed-photo-one.png', mimeType: 'image/png', buffer: managedPhotoPng },
-    { name: 'managed-photo-two.png', mimeType: 'image/png', buffer: managedPhotoPng }
+    { name: 'managed-photo-two.png', mimeType: 'image/png', buffer: managedPhotoPngSecond }
   ]);
   const photoUploads = await photoUploadResponses;
   assert.deepEqual(photoUploads.map(response => response.status()), [201, 201], 'seller can add two distinct photos through the visible inventory control');
