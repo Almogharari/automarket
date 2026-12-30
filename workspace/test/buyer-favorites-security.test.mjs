@@ -65,6 +65,18 @@ test('buyer favorites and private notes are isolated by account; seller tenant c
     }
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=?').get(listingId).n, 0);
 
+    // Only currently published listings may be added to a buyer's private favorites.
+    for (const status of ['pending_review', 'paused', 'sold']) {
+      db.prepare('UPDATE listings SET status=? WHERE id=?').run(status, listingId);
+      const unavailable = await fetch(favoriteUrl, {
+        method: 'POST', headers: buyerA.headers, body: JSON.stringify({ listing_id: listingId })
+      });
+      assert.equal(unavailable.status, 404, `buyer cannot favorite a listing in ${status} state`);
+    }
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM favorites WHERE listing_id=?').get(listingId).n, 0,
+      'unpublished listing states never create favorite rows');
+    db.prepare("UPDATE listings SET status='published' WHERE id=?").run(listingId);
+
     const addA = await fetch(favoriteUrl, {
       method: 'POST', headers: buyerA.headers, body: JSON.stringify({ listing_id: listingId })
     });
