@@ -1,3 +1,11 @@
+## 2026-12-30 — inspection-center radius and coordinate filtering
+
+- Filtered invalid latitude/longitude values and any inspection-center result beyond the requested radius, independently of upstream provider behavior.
+- Added regression coverage for invalid coordinates and out-of-radius provider results.
+- Verified with GitHub Actions: 286 tests passed, 0 failed, 0 skipped; WebKit mobile/desktop emulation passed; production container health and persistent storage passed; archive integrity, SHA-256 and clean restore passed.
+- Published permanent workspace backup [backup-528-e2c8de2](https://github.com/Almogharari/automarket/releases/tag/backup-528-e2c8de2).
+- App version remains v4.9.73.
+
 ## 2026-12-30 — verified continuity handoff
 
 - Recorded successful GitHub Actions validation for documentation commit `1eb5ea4f8000b5db134e34a0d97d248b6a750249`: 283 tests passed, 0 failed, 0 skipped; WebKit mobile/desktop emulation passed; production container health and persistent storage passed; archive integrity, SHA-256 and clean restore passed.

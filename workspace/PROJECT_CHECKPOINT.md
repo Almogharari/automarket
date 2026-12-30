@@ -1,3 +1,12 @@
+## 2026-12-30 — inspection-center radius filtering verified (backup #528)
+
+- Latest application commit: `e2c8de2d47a349d00311c6fd7eb1c1e4d1b938ed` — invalid latitude/longitude values and results beyond the requested inspection-search radius are now discarded before returning results.
+- Added regression fixtures for missing coordinates, out-of-range coordinates and a provider result outside the selected radius.
+- GitHub Actions backup run **52841053963: PASS** — **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; UI structural and continuity checks passed; production container startup/health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- GitHub Actions WebKit run **52841054047: PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px viewport, desktop layout and no uncaught page errors. This is browser emulation, not physical iPhone/Safari testing.
+- Permanent backup: [backup-528-e2c8de2](https://github.com/Almogharari/automarket/releases/tag/backup-528-e2c8de2). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,260,926 bytes; SHA-256 `7807884daad05cd2da2685019a32a3d4e26696a6d1a3fbbd6efda2a5eb275508`.
+- Application version remains v4.9.73. No public deployment, paid service or external provider activation.
+
 ## 2026-12-30 — latest continuity handoff verified (backup #521)
 
 - Latest main commit: `1eb5ea4f8000b5db134e34a0d97d248b6a750249` (documentation-only acceptance handoff; application version remains v4.9.73).

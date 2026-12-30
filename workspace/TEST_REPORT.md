@@ -1,3 +1,14 @@
+## 2026-12-30 — inspection-center result radius and coordinate validation (verified)
+
+- Application commit: `e2c8de2d47a349d00311c6fd7eb1c1e4d1b938ed`.
+- Inspection-center results now reject invalid coordinate ranges and are filtered to the requested radius even if the upstream provider returns an out-of-range item.
+- Regression tests cover null coordinates, coordinates outside legal latitude/longitude ranges, and a result geographically outside the requested radius.
+- Backup workflow **52841053963: PASS** — 286 tests passed, 0 failed, 0 skipped; doctor 5 passed, 0 failed, 1 expected missing-local-`.env` warning; production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- WebKit workflow **52841054047: PASS** — iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent backup: [backup-528-e2c8de2](https://github.com/Almogharari/automarket/releases/tag/backup-528-e2c8de2).
+- ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,260,926 bytes; SHA-256 `7807884daad05cd2da2685019a32a3d4e26696a6d1a3fbbd6efda2a5eb275508`.
+- App version remains v4.9.73.
+
 ## 2026-12-30 — verified documentation handoff and backup #521
 
 - Documentation-only commit: `1eb5ea4f8000b5db134e34a0d97d248b6a750249`.
