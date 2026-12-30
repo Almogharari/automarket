@@ -672,12 +672,18 @@ try {
   ]);
   const photoUploads = await photoUploadResponses;
   assert.deepEqual(photoUploads.map(response => response.status()), [201, 201], 'seller can add two distinct photos through the visible inventory control');
+  await page.waitForFunction(async id => {
+    const response = await fetch('/api/me/listings');
+    const data = await response.json();
+    return data.items.find(item => item.id === id)?.images?.length === 2;
+  }, pendingListing.id, { timeout: 10000 });
+  await page.locator('#myListings').click();
   await page.waitForFunction(id => {
     const card = document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`);
-    return card?.querySelectorAll('.seller-managed-photos img').length === 2;
+    return card?.querySelectorAll('.seller-managed-photo img').length === 2;
   }, pendingListing.id, { timeout: 10000 });
-  assert.equal(await photoCardForUpload.locator('.seller-managed-photos img').count(), 2,
-    'both uploaded photos are rendered in the refreshed seller inventory');
+  assert.equal(await photoCardForUpload.locator('.seller-managed-photo img').count(), 2,
+    'both uploaded photos are rendered in the seller inventory after an explicit refresh');
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
 
