@@ -257,6 +257,32 @@ try {
 
   const buyerContext = await browser.newContext({ ...devices['iPhone 13'] });
   const buyerPage = await buyerContext.newPage();
+  const auditBuyerSurface = async surface => {
+    const findings = await buyerPage.evaluate(() => {
+      const visible = element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden';
+      const labelled = element => {
+        const ids = (element.getAttribute('aria-labelledby') || '').split(/\\s+/).filter(Boolean);
+        const referenced = ids.some(id => document.getElementById(id)?.textContent.trim());
+        return Boolean(element.getAttribute('aria-label')?.trim() || referenced ||
+          element.getAttribute('title')?.trim() || element.labels?.length || element.textContent?.trim());
+      };
+      const unnamed = selector => [...document.querySelectorAll(selector)]
+        .filter(element => visible(element) && !labelled(element))
+        .map(element => element.outerHTML.slice(0, 180));
+      return {
+        buttons: unnamed('button'),
+        fields: unnamed('input:not([type="hidden"]),select,textarea'),
+        links: unnamed('a[href]'),
+        dialogs: [...document.querySelectorAll('dialog,[role="dialog"]')]
+          .filter(element => !element.getAttribute('aria-label')?.trim() &&
+            !(element.getAttribute('aria-labelledby') || '').split(/\\s+/).some(id => document.getElementById(id)?.textContent.trim()))
+          .map(element => element.id || element.tagName),
+        imagesWithoutAlt: [...document.querySelectorAll('img:not([alt])')].map(element => element.outerHTML.slice(0, 180))
+      };
+    });
+    assert.deepEqual(findings, { buttons: [], fields: [], links: [], dialogs: [], imagesWithoutAlt: [] },
+      `buyer ${surface} exposes accessible names for dynamic controls and media: ${JSON.stringify(findings)}`);
+  };
   buyerPage.on('pageerror', error => errors.push(error.message));
   await buyerPage.goto(base, { waitUntil: 'domcontentloaded' });
   await buyerPage.locator('#showRegister').click();
@@ -302,6 +328,7 @@ try {
   assert.equal(inspectionResponse.status(), 200, 'buyer inspection finder receives a successful search response');
   const inspectionResult = buyerPage.locator('#inspectionResults .item').first();
   await inspectionResult.waitFor({ state: 'visible', timeout: 10000 });
+  await auditBuyerSurface('inspection-center dialog');
   assert.match(await inspectionResult.textContent(), /מכון בדיקה לדוגמה/, 'inspection results render the returned center name');
   assert.match(await inspectionResult.textContent(), /3\.2 ק״מ/, 'inspection results display the returned distance');
   assert.equal(await inspectionResult.locator('a').filter({ hasText: 'ניווט' }).getAttribute('href'),
@@ -333,6 +360,7 @@ try {
   await buyerPage.locator('#mySavedSearches').click();
   const savedSearchCard = buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"]`);
   await savedSearchCard.waitFor({ state: 'visible', timeout: 10000 });
+  await auditBuyerSurface('saved-search panel');
   assert.match(await savedSearchCard.textContent(), /Toyota בחיפה/);
   assert.match(await savedSearchCard.textContent(), /התראות פעילות/);
 
@@ -423,6 +451,7 @@ try {
   await buyerPage.locator('#myFavorites').click();
   const favoriteCard = buyerPage.locator(`[data-favorite="${pendingListing.id}"]`);
   await favoriteCard.waitFor({ state: 'visible', timeout: 10000 });
+  await auditBuyerSurface('favorites panel');
   await favoriteCard.locator('.favorite-target-price').fill('95000');
   const targetPricePromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/favorites/' + pendingListing.id) && response.request().method() === 'PATCH');
