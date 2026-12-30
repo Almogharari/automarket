@@ -1,3 +1,14 @@
+## 2026-12-30 — inspection-center buyer UI journey (verified)
+
+- Latest test commit: `efcd50ef5d4c5d346a1f481d727cfc954760e583`.
+- Added WebKit acceptance for the buyer-facing inspection finder: open listing detail, submit selected locality/radius, render the returned inspection center and distance, validate navigation URL, and display OpenStreetMap attribution and completeness notice.
+- Corrected the pre-existing buyer inquiry browser selectors to scope duplicate listing IDs to the primary listings region after the detail dialog has been opened.
+- Backup workflow **52842316585: PASS** — 286 tests passed, 0 failed, 0 skipped; doctor 5 passed, 0 failed, 1 expected missing-local-`.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- WebKit workflow **52842316631: PASS** — buyer inspection finder plus iPhone 13 emulation, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. Not a physical iPhone/Safari test.
+- Permanent backup: [backup-532-efcd50e](https://github.com/Almogharari/automarket/releases/tag/backup-532-efcd50e).
+- ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,264,350 bytes; SHA-256 `82e0b63754578ee5cb4227df2550f421c385c228e52895b5249449549ea2e071`.
+- App version remains v4.9.73.
+
 ## 2026-12-30 — inspection-center result radius and coordinate validation (verified)
 
 - Application commit: `e2c8de2d47a349d00311c6fd7eb1c1e4d1b938ed`.

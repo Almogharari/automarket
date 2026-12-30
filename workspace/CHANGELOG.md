@@ -1,3 +1,11 @@
+## 2026-12-30 — inspection-center buyer browser acceptance
+
+- Added a mobile WebKit buyer journey covering listing detail, inspection-center search, rendered results, distance, map navigation and OpenStreetMap attribution.
+- Scoped buyer inquiry browser controls to the primary listing region after opening listing detail.
+- Verified: 286 tests passed, 0 failed, 0 skipped; full mobile/desktop WebKit run passed; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Published permanent workspace backup [backup-532-efcd50e](https://github.com/Almogharari/automarket/releases/tag/backup-532-efcd50e).
+- App version remains v4.9.73.
+
 ## 2026-12-30 — inspection-center radius and coordinate filtering
 
 - Filtered invalid latitude/longitude values and any inspection-center result beyond the requested radius, independently of upstream provider behavior.

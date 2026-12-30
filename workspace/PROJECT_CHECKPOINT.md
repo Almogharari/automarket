@@ -1,3 +1,11 @@
+## 2026-12-30 — inspection-center buyer browser journey verified (backup #532)
+
+- Latest main commit: `efcd50ef5d4c5d346a1f481d727cfc954760e583` — extended WebKit browser acceptance to open a public listing, search inspection centers from the buyer detail view, and verify rendered center name, distance, navigation link, provider attribution and completeness notice. Buyer inquiry selectors are scoped to the listing-card region after opening detail view to avoid duplicate-ID ambiguity.
+- GitHub Actions WebKit run **52842316631: PASS** — the full iPhone 13 browser-emulation flow passed, including the inspection-center finder, Hebrew RTL, search, 320px viewport, desktop layout and no uncaught page errors. This is not physical iPhone/Safari testing.
+- GitHub Actions backup run **52842316585: PASS** — **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; production container startup/health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-532-efcd50e](https://github.com/Almogharari/automarket/releases/tag/backup-532-efcd50e). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,264,350 bytes; SHA-256 `82e0b63754578ee5cb4227df2550f421c385c228e52895b5249449549ea2e071`.
+- Application version remains v4.9.73. No public deployment, paid service or external provider activation.
+
 ## 2026-12-30 — inspection-center radius filtering verified (backup #528)
 
 - Latest application commit: `e2c8de2d47a349d00311c6fd7eb1c1e4d1b938ed` — invalid latitude/longitude values and results beyond the requested inspection-search radius are now discarded before returning results.
