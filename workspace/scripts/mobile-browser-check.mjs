@@ -836,7 +836,7 @@ try {
     await action.waitFor({ state: 'visible', timeout: 10000 });
     await page.evaluate(() => { window.confirm = () => true; });
     const responsePromise = page.waitForResponse(response =>
-      response.url().includes('/api/me/listings/' + ${pendingListing.id} + '/status') &&
+      response.url().includes('/api/me/listings/' + pendingListing.id + '/status') &&
       response.request().method() === 'PATCH');
     await action.click();
     return responsePromise;
