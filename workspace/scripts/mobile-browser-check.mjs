@@ -266,6 +266,51 @@ try {
   await buyerPage.locator('#authFields input[name="password"]').fill('WebKitBuyer123!');
   await buyerPage.locator('#authForm button[type="submit"]').click();
   await buyerPage.locator('#accountArea').waitFor({ state: 'visible', timeout: 10000 });
+  // Exercise the inspection-center finder through the actual buyer listing-detail UI.
+  await buyerPage.route('**/api/inspection-centers?*', async route => {
+    const url = new URL(route.request().url());
+    assert.equal(url.searchParams.get('location'), 'חיפה', 'inspection search sends the selected locality');
+    assert.equal(url.searchParams.get('radius'), '25', 'inspection search sends the selected radius');
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        location: 'חיפה',
+        radius_km: 25,
+        items: [{
+          id: 'osm-node-123', name: 'מכון בדיקה לדוגמה', address: 'רחוב הרכב 1', city: 'חיפה',
+          distance_km: 3.2, inspection_service: 'dedicated_facility', operator: 'מפעיל לדוגמה',
+          brand: null, opening_hours: '08:00-17:00', phone: '04-1234567',
+          map_url: 'https://www.openstreetmap.org/?mlat=32.8&mlon=34.9#map=17/32.8/34.9',
+          website: 'https://example.test/', source_url: 'https://www.openstreetmap.org/node/123'
+        }],
+        notice: 'המאגר עשוי להיות חלקי.',
+        source: { name: 'OpenStreetMap', attribution: '© OpenStreetMap contributors' },
+        maps_search_url: 'https://www.google.com/maps/search/?api=1&query=inspection'
+      })
+    });
+  });
+  const inspectionListingButton = buyerPage.locator('.card-actions button[onclick*="showListingDetails"]').first();
+  await inspectionListingButton.waitFor({ state: 'visible', timeout: 10000 });
+  await inspectionListingButton.click();
+  await buyerPage.locator('#inspectionLocation').waitFor({ state: 'visible', timeout: 10000 });
+  await buyerPage.locator('#inspectionLocation').fill('חיפה');
+  const inspectionResponsePromise = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/inspection-centers?') && response.request().method() === 'GET');
+  await buyerPage.locator('#detailInspection button[onclick="findInspectionCenters()"]').click();
+  const inspectionResponse = await inspectionResponsePromise;
+  assert.equal(inspectionResponse.status(), 200, 'buyer inspection finder receives a successful search response');
+  const inspectionResult = buyerPage.locator('#inspectionResults .item').first();
+  await inspectionResult.waitFor({ state: 'visible', timeout: 10000 });
+  assert.match(await inspectionResult.textContent(), /מכון בדיקה לדוגמה/, 'inspection results render the returned center name');
+  assert.match(await inspectionResult.textContent(), /3\.2 ק״מ/, 'inspection results display the returned distance');
+  assert.equal(await inspectionResult.locator('a').filter({ hasText: 'ניווט' }).getAttribute('href'),
+    'https://www.openstreetmap.org/?mlat=32.8&mlon=34.9#map=17/32.8/34.9',
+    'inspection result exposes its validated map navigation link');
+  assert.match(await buyerPage.locator('#inspectionResults').textContent(), /OpenStreetMap contributors/,
+    'inspection finder displays source attribution and completeness notice');
+  await buyerPage.unroute('**/api/inspection-centers?*');
+  await buyerPage.locator('#listingDialog button[aria-label="סגירת פרטי הרכב"]').click();
   // Buyer saved-search and favorite-price-target journey through the actual UI.
   await buyerPage.locator('#q').fill('Toyota');
   await buyerPage.locator('#toggleFilters').click();
