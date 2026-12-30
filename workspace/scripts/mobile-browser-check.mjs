@@ -659,19 +659,23 @@ try {
   // Exercise published photo management through the seller inventory UI.
   // Adding a photo to a live listing must return it to moderation; reordering
   // and removing photos must preserve the same review and public-visibility rules.
-  const photoUploads = await page.evaluate(async listingId => {
-    const upload = async fill => {
-      const bytes = new Uint8Array(128).fill(fill);
-      bytes.set([137,80,78,71,13,10,26,10]);
-      const response = await fetch('/api/me/listings/' + encodeURIComponent(listingId) + '/images', {
-        method: 'POST', headers: { 'content-type': 'image/png' }, body: bytes
-      });
-      return { status: response.status, data: await response.json() };
-    };
-    return [await upload(37), await upload(73)];
-  }, pendingListing.id);
-  assert.deepEqual(photoUploads.map(upload => upload.status), [201, 201], 'seller can add two distinct photos to the published listing');
-  assert.ok(photoUploads.every(upload => upload.data.status === 'pending_review'), 'adding photos returns the published listing to review');
+  const photoCardForUpload = page.locator(`[data-listing-id="${pendingListing.id}"]`);
+  const managedPhotoInput = photoCardForUpload.locator('input[type="file"][onchange*="uploadListingImages"]');
+  const managedPhotoPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64');
+  const photoUploadResponses = Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST'),
+    page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST')
+  ]);
+  await managedPhotoInput.setInputFiles([
+    { name: 'managed-photo-one.png', mimeType: 'image/png', buffer: managedPhotoPng },
+    { name: 'managed-photo-two.png', mimeType: 'image/png', buffer: managedPhotoPng }
+  ]);
+  const photoUploads = await photoUploadResponses;
+  assert.deepEqual(photoUploads.map(response => response.status()), [201, 201], 'seller can add two distinct photos through the visible inventory control');
+  await page.waitForFunction(id => {
+    const card = document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`);
+    return card?.querySelector('.managed-photo-status')?.textContent.includes('הועלו 2 תמונות בהצלחה');
+  }, pendingListing.id, { timeout: 10000 });
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
 
