@@ -42,10 +42,9 @@ test('inspection directory rejects missing, too-short and control-character loca
 
 test('inspection directory bounds radius, filters invalid coordinates, sanitizes contacts and caches results', async () => {
   const originalFetch = globalThis.fetch;
-  let geocoderCalls = 0, overpassCalls = 0, overpassBody = '', providerHosts = [];
+  let geocoderCalls = 0, overpassCalls = 0, overpassBody = '';
   globalThis.fetch = async (input, options = {}) => {
     const url = new URL(input);
-    providerHosts.push(url.hostname);
     if (url.hostname === 'nominatim.openstreetmap.org') {
       geocoderCalls++;
       return new Response(JSON.stringify([{ lat: '32.794', lon: '34.989' }]), { status: 200 });
@@ -69,7 +68,7 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
   try {
     const url = `${base}/api/inspection-centers?location=${encodeURIComponent('חיפה')}&radius=100`;
     const first = await originalFetch(url);
-    assert.equal(first.status, 200, `provider calls: ${providerHosts.join(',')}; response: ${await first.text()}`);
+    assert.equal(first.status, 200);
     const data = await first.json();
     assert.equal(data.radius_km, 50, 'requested radius is capped at 50 km');
     assert.match(overpassBody, /around:50000,/);
