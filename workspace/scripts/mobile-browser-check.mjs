@@ -401,7 +401,7 @@ try {
   await buyerPage.locator('#q').fill('Toyota Corolla');
   await buyerPage.locator('#search').click();
   await buyerPage.waitForFunction(id => Boolean(document.querySelector('#msg-' + CSS.escape(id))), pendingListing.id, { timeout: 10000 });
-  const buyerMessage = buyerPage.locator('#msg-' + pendingListing.id);
+  const buyerMessage = buyerPage.locator('#cars').locator('#msg-' + pendingListing.id);
   await buyerMessage.fill('היי');
   await buyerPage.locator(`button[onclick="sendInquiry('${pendingListing.id}')"]`).click();
   assert.match(await buyerPage.locator('#sent-' + pendingListing.id).textContent(), /5 עד 1,000 תווים/,
