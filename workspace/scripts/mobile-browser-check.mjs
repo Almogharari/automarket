@@ -661,7 +661,7 @@ try {
   // and removing photos must preserve the same review and public-visibility rules.
   const photoCardForUpload = page.locator(`[data-listing-id="${pendingListing.id}"]`);
   const managedPhotoInput = photoCardForUpload.locator('input[type="file"][onchange*="uploadListingImages"]');
-  const managedPhotoPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64');
+  const managedPhotoPng = Buffer.concat([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=', 'base64'), Buffer.alloc(64)]);
   const photoUploadResponses = Promise.all([
     page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST'),
     page.waitForResponse(response => response.url().endsWith('/api/me/listings/' + pendingListing.id + '/images') && response.request().method() === 'POST')
