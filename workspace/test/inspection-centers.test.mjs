@@ -60,7 +60,9 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
         { type: 'node', id: 12, lat: 32.810, lon: 34.995, tags: {
           name: 'מכון רחוק', phone: '04-1234567', website: 'https://example.test/'
         } },
-        { type: 'node', id: 13, lat: null, lon: 34.99, tags: { name: 'מיקום לא תקין' } }
+        { type: 'node', id: 13, lat: null, lon: 34.99, tags: { name: 'מיקום לא תקין' } },
+        { type: 'node', id: 14, lat: 999, lon: 181, tags: { name: 'קואורדינטות מחוץ לטווח' } },
+        { type: 'node', id: 15, lat: 34.2, lon: 35.9, tags: { name: 'מחוץ לרדיוס' } }
       ] }), { status: 200 });
     }
     throw new Error(`unexpected provider: ${url.hostname}`);
@@ -72,7 +74,7 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
     const data = await first.json();
     assert.equal(data.radius_km, 50, 'requested radius is capped at 50 km');
     assert.match(overpassBody, /around:50000,/);
-    assert.equal(data.items.length, 2, 'entries without valid numeric coordinates are discarded');
+    assert.equal(data.items.length, 2, 'entries with invalid coordinates or outside the requested radius are discarded');
     assert.equal(data.items[0].name, 'מכון קרוב');
     assert.equal(data.items[0].phone, null, 'unsafe contact phone is discarded');
     assert.equal(data.items[0].website, null, 'non-HTTP website is discarded');
