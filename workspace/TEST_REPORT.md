@@ -1,3 +1,13 @@
+## 2026-12-30 — seller photo management UI acceptance verified
+
+- Completed and verified the seller's managed-photo journey through the visible inventory controls: upload two distinct images, refresh and render both images, reorder the cover image, remove one selected image, and confirm the listing remains private while each photo change awaits moderation.
+- The browser fixture now uses two distinct PNG byte sequences because the server correctly rejects duplicate image content; this was a test-fixture correction, not a relaxation of the upload rules.
+- GitHub Actions backup run **52745284694**: **282 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected warning because CI has no local `.env`; UI structural checks and continuity checks passed; ZIP SHA-256, archive integrity and clean restore passed; production container startup, health and persistent storage passed.
+- Mobile WebKit run **52745284801: PASS** — seller photo upload, reorder and removal UI journey, plus existing mobile/desktop checks, iPhone 13 emulation, Hebrew RTL, 320px viewport and no uncaught page errors. This is browser emulation, not physical iPhone/Safari testing.
+- Latest verified code commit: `4f84d357c9a61eb61144c86c9233ded0fbeae70c`.
+- Permanent backup: [backup-517-4f84d35](https://github.com/Almogharari/automarket/releases/tag/backup-517-4f84d35); ZIP `AutoMarket_v4_9_73_workspace.zip`, 5,244,737 bytes; SHA-256 `98faf3d29b723b0b98b63315204d5388d7af439603a1e60e16697b5cdc490aca`.
+- Application version remains v4.9.73. No paid services or public deployment were activated. Continue consolidated prelaunch acceptance, prioritizing remaining buyer/seller journeys and security boundaries. Physical iPhone/Safari, hosting/domain, production secrets, remote customer-data backups and external payment/email/SMS providers remain outstanding; do not activate paid services or deployment without approval.
+
 ## 2026-12-30 — verified seller status lifecycle and team permission boundaries
 
 - Fixed business invitation URL handling: search URL synchronization now preserves a valid `team_invite` token, allowing a new invited user to complete registration and join the business account.
