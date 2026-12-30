@@ -674,8 +674,10 @@ try {
   assert.deepEqual(photoUploads.map(response => response.status()), [201, 201], 'seller can add two distinct photos through the visible inventory control');
   await page.waitForFunction(id => {
     const card = document.querySelector(`[data-listing-id="${CSS.escape(id)}"]`);
-    return card?.querySelector('.managed-photo-status')?.textContent.includes('הועלו 2 תמונות בהצלחה');
+    return card?.querySelectorAll('.seller-managed-photos img').length === 2;
   }, pendingListing.id, { timeout: 10000 });
+  assert.equal(await photoCardForUpload.locator('.seller-managed-photos img').count(), 2,
+    'both uploaded photos are rendered in the refreshed seller inventory');
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
 
