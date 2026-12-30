@@ -1,3 +1,11 @@
+## 2026-12-30 — buyer favorites removal UI acceptance verified (backup #535)
+
+- Latest test commit: `2c75764ff43097ad014f6e2f2b07d6ed205f8cab` — added a WebKit browser journey that removes a saved vehicle through the buyer favorites UI, confirms the DELETE response, verifies the card disappears, checks the account API and confirms removal persists after reload.
+- GitHub Actions WebKit run **52844674240: PASS** — full buyer/seller journey, favorite removal, listing lifecycle notifications, iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught browser errors. This is emulation, not physical iPhone/Safari.
+- GitHub Actions backup run **52844674422: PASS** — **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; production container startup/health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-535-2c75764](https://github.com/Almogharari/automarket/releases/tag/backup-535-2c75764). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,266,624 bytes; SHA-256 `fa2f7dc24317215f7b12aeb5ef787baa1404cc9d119da9e0f7fa1f2d5f2d47ae`.
+- App version remains v4.9.73. No public deployment or paid service activation.
+
 ## 2026-12-30 — inspection-center buyer browser journey verified (backup #532)
 
 - Latest main commit: `efcd50ef5d4c5d346a1f481d727cfc954760e583` — extended WebKit browser acceptance to open a public listing, search inspection centers from the buyer detail view, and verify rendered center name, distance, navigation link, provider attribution and completeness notice. Buyer inquiry selectors are scoped to the listing-card region after opening detail view to avoid duplicate-ID ambiguity.

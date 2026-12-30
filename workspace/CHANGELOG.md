@@ -1,3 +1,10 @@
+## 2026-12-30 — buyer favorites removal browser acceptance
+
+- Added a buyer UI regression covering favorite removal, disappearance from the favorites panel, account API state and persistence after page reload.
+- Verified full WebKit buyer/seller journey and listing lifecycle notifications; 286 tests passed, 0 failed, 0 skipped.
+- Permanent workspace backup [backup-535-2c75764](https://github.com/Almogharari/automarket/releases/tag/backup-535-2c75764).
+- App version remains v4.9.73.
+
 ## 2026-12-30 — inspection-center buyer browser acceptance
 
 - Added a mobile WebKit buyer journey covering listing detail, inspection-center search, rendered results, distance, map navigation and OpenStreetMap attribution.

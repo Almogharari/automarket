@@ -1,3 +1,12 @@
+## 2026-12-30 — buyer favorites removal UI journey (verified)
+
+- Test commit: `2c75764ff43097ad014f6e2f2b07d6ed205f8cab`.
+- Added WebKit coverage for removing a saved listing through the favorites UI; verifies successful DELETE, card disappearance, API absence and persistence after reload.
+- WebKit workflow **52844674240: PASS** — complete mobile/desktop browser suite, listing lifecycle notifications, Hebrew RTL, 320px viewport and no uncaught frontend errors. iPhone 13 emulation only, not physical device testing.
+- Backup workflow **52844674422: PASS** — 286 tests passed, 0 failed, 0 skipped; doctor 5 passed, 1 expected missing-local-`.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup [backup-535-2c75764](https://github.com/Almogharari/automarket/releases/tag/backup-535-2c75764); ZIP SHA-256 `fa2f7dc24317215f7b12aeb5ef787baa1404cc9d119da9e0f7fa1f2d5f2d47ae`.
+- App version remains v4.9.73.
+
 ## 2026-12-30 — inspection-center buyer UI journey (verified)
 
 - Latest test commit: `efcd50ef5d4c5d346a1f481d727cfc954760e583`.
