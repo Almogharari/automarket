@@ -51,7 +51,7 @@ test('inspection directory bounds radius, filters invalid coordinates, sanitizes
     }
     if (url.hostname === 'overpass-api.de') {
       overpassCalls++;
-      overpassBody = String(options.body);
+      overpassBody = String(options.body?.get?.('data') ?? options.body);
       return new Response(JSON.stringify({ elements: [
         { type: 'node', id: 11, lat: 32.800, lon: 34.990, tags: {
           name: 'מכון קרוב', phone: 'javascript:alert(1)', website: 'javascript:alert(1)',
