@@ -677,13 +677,21 @@ try {
     const data = await response.json();
     return data.items.find(item => item.id === id)?.images?.length === 2;
   }, pendingListing.id, { timeout: 10000 });
+  const refreshedInventoryResponsePromise = page.waitForResponse(response =>
+    response.url().endsWith('/api/me/listings') && response.request().method() === 'GET', { timeout: 15000 });
   await page.locator('#myListings').click();
+  const refreshedInventoryResponse = await refreshedInventoryResponsePromise;
+  assert.equal(refreshedInventoryResponse.status(), 200, 'seller inventory refresh succeeds after photo upload');
+  const refreshedInventoryData = await refreshedInventoryResponse.json();
+  const refreshedPhotoListing = refreshedInventoryData.items.find(item => String(item.id) === String(pendingListing.id));
+  assert.equal(refreshedPhotoListing?.images?.length, 2,
+    'refreshed seller inventory API includes both persisted photos');
   await page.waitForFunction(id => {
     const card = [...document.querySelectorAll('.seller-listing-item')]
       .find(element => String(element.dataset.listingId) === String(id));
-    return card?.querySelectorAll('.seller-managed-photo img').length === 2;
+    return card?.querySelectorAll('.seller-managed-photos .seller-managed-photo img').length === 2;
   }, pendingListing.id, { timeout: 15000 });
-  assert.equal(await photoCardForUpload.locator('.seller-managed-photo img').count(), 2,
+  assert.equal(await photoCardForUpload.locator('.seller-managed-photos .seller-managed-photo img').count(), 2,
     'both uploaded photos are rendered in the seller inventory after an explicit refresh');
   const hiddenAfterPhotoAdd = await fetch(base + '/api/listings/' + encodeURIComponent(pendingListing.id));
   assert.equal(hiddenAfterPhotoAdd.status, 404, 'listing is hidden publicly while its added photo is reviewed');
