@@ -651,3 +651,5 @@
 - Fixed the report-reason prompt so Cancel or an empty response exits without sending a report; only an explicit option 1–6 is accepted. Invalid input is rejected before asking for optional details or sending a request.
 - Replaced the report browser test's direct API submission with the actual visible listing-card report action. The WebKit journey verifies prompt cancellation sends no POST, then submits a valid report through the UI and resolves it in the admin queue.
 - GitHub Actions validation and permanent backup are pending; the prior verified baseline remains commit 552bf33d846546e6509a4d42d0ef068c0dc90c45 / backup #552 until all workflows pass.
+
+- Backup workflow #52958843004 exposed a pre-existing continuity gate: the standalone v4.9.73 preview was not byte-identical to the edited served HTML. The preview has now been synchronized with `workspace/public/index.html`; retry validation is pending.

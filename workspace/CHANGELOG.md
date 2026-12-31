@@ -745,3 +745,5 @@
 ## 2026-12-31 — Listing report cancellation safety
 - Report prompt cancellation and empty input now exit without submitting a report; invalid reason values are rejected before submission.
 - WebKit coverage exercises the visible buyer report control, cancellation no-op, valid report creation and admin resolution. GitHub Actions validation pending.
+
+- Synchronized the standalone v4.9.73 preview with the served HTML after the backup continuity check correctly rejected a stale preview. Validation retry pending.

@@ -892,3 +892,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Fixed a cancellation bug where dismissing the report-reason prompt was coerced to numeric zero and could accidentally select the first report reason.
 - Browser acceptance now clicks the visible report control, verifies Cancel produces no report request, submits a valid report through both prompts, and confirms the admin can resolve it.
 - Validation and backup pending GitHub Actions; do not treat this batch as verified until both browser and backup workflows complete successfully.
+
+- First backup attempt #52958843004 stopped at the preview/source identity check because the standalone preview had not been updated with the UI fix. The preview is synchronized in the follow-up commit; full validation and backup retry are pending.
