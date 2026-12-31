@@ -886,3 +886,9 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - WebKit workflow #52944144252: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
 - Backup workflow #52944144310: **286 passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected missing-local-`.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #551: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). ZIP SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.
+
+
+## 2026-12-31 — Listing report prompt cancellation and visible browser flow
+- Fixed a cancellation bug where dismissing the report-reason prompt was coerced to numeric zero and could accidentally select the first report reason.
+- Browser acceptance now clicks the visible report control, verifies Cancel produces no report request, submits a valid report through both prompts, and confirms the admin can resolve it.
+- Validation and backup pending GitHub Actions; do not treat this batch as verified until both browser and backup workflows complete successfully.

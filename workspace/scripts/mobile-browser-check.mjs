@@ -432,17 +432,45 @@ try {
   assert.equal((await deleteSavedSearchPromise).status(), 200, 'buyer can delete a saved search through its visible card control');
   await buyerPage.waitForFunction(id => !document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`), savedSearchCreated.id);
 
-  // Create a real buyer report in the authenticated buyer session, then resolve it in the admin UI.
-  const createdReport = await buyerPage.evaluate(async listingId => {
-    const response = await fetch('/api/listings/report', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ listing_id: listingId, reason: 'פרטים שגויים', message: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' })
-    });
-    return { status: response.status, data: await response.json() };
-  }, pendingListing.id);
-  assert.equal(createdReport.status, 201, 'authenticated buyer can submit a report for the published listing');
+  // Exercise listing reports through the visible buyer control, including prompt cancellation.
+  await buyerPage.locator('#clearFilters').click();
+  await buyerPage.locator('#q').fill('Toyota Corolla');
+  await buyerPage.locator('#search').click();
+  const reportButton = buyerPage.locator(`button[onclick="reportListing('${pendingListing.id}')"]`);
+  await reportButton.waitFor({ state: 'visible', timeout: 10000 });
+  let canceledReportRequests = 0;
+  const countCanceledReport = request => {
+    if (request.url().includes('/api/listings/report') && request.method() === 'POST') canceledReportRequests++;
+  };
+  buyerPage.on('request', countCanceledReport);
+  buyerPage.once('dialog', async dialog => {
+    assert.equal(dialog.type(), 'prompt', 'report action first asks for a reason');
+    await dialog.dismiss();
+  });
+  await reportButton.click();
+  assert.equal(canceledReportRequests, 0, 'canceling the report-reason prompt must not submit the first reason accidentally');
+  buyerPage.off('request', countCanceledReport);
+  const reportDialogs = [];
+  const handleReportDialogs = async dialog => {
+    reportDialogs.push(dialog.type());
+    if (dialog.type() === 'prompt') {
+      const promptIndex = reportDialogs.filter(type => type === 'prompt').length;
+      await dialog.accept(promptIndex === 1 ? '1' : '');
+    } else {
+      await dialog.accept();
+    }
+  };
+  buyerPage.on('dialog', handleReportDialogs);
+  const createdReportResponse = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/listings/report') && response.request().method() === 'POST');
+  await reportButton.click();
+  const createdReport = await createdReportResponse;
+  assert.equal(createdReport.status(), 201, 'authenticated buyer can submit a report through the visible listing control');
+  const createdReportPayload = await createdReport.json();
+  assert.deepEqual(reportDialogs, ['prompt', 'prompt', 'alert'], 'report flow asks for a reason and optional details, then confirms submission');
+  buyerPage.off('dialog', handleReportDialogs);
   await page.locator('#loadReports').click();
-  const reportCard = page.locator('#adminResults .item').filter({ hasText: 'בדיקת מסלול דיווח מלא דרך הדפדפן.' }).first();
+  const reportCard = page.locator('#adminResults .item').filter({ hasText: 'פרטים שגויים' }).first();
   await reportCard.waitFor({ state: 'visible', timeout: 10000 });
   await reportCard.locator('button[onclick*="resolveReport"][onclick*="resolved"]').click();
   await page.waitForFunction(() => document.querySelector('#adminResults')?.textContent.includes('אין דיווחים פתוחים.'), null, { timeout: 10000 });
@@ -452,7 +480,7 @@ try {
   });
   assert.equal(reportQueueAfterResolution.status, 200);
   const resolvedReportData = await reportQueueAfterResolution.json();
-  assert.equal(resolvedReportData.items.some(item => item.id === createdReport.data.id), false);
+  assert.equal(resolvedReportData.items.some(item => item.id === createdReportPayload.id), false);
 
 
   await buyerPage.locator('#clearFilters').click();

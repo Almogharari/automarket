@@ -740,3 +740,8 @@
 - Mobile browser coverage explicitly handles the advanced-filter panel collapsing after search application and reopens it only when hidden.
 - Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected CI `.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Verified backup: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.
+
+
+## 2026-12-31 — Listing report cancellation safety
+- Report prompt cancellation and empty input now exit without submitting a report; invalid reason values are rejected before submission.
+- WebKit coverage exercises the visible buyer report control, cancellation no-op, valid report creation and admin resolution. GitHub Actions validation pending.

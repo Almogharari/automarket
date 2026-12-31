@@ -645,3 +645,9 @@
 - Backup workflow #52944144310: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI and continuity checks passed; production container startup/health and persistent database/upload storage passed; ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #551: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,273,026 bytes; SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.
 - App version remains v4.9.73. No production deployment or paid provider was activated.
+
+
+## Development batch — 2026-12-31 — listing-report cancellation safety
+- Fixed the report-reason prompt so Cancel or an empty response exits without sending a report; only an explicit option 1–6 is accepted. Invalid input is rejected before asking for optional details or sending a request.
+- Replaced the report browser test's direct API submission with the actual visible listing-card report action. The WebKit journey verifies prompt cancellation sends no POST, then submits a valid report through the UI and resolves it in the admin queue.
+- GitHub Actions validation and permanent backup are pending; the prior verified baseline remains commit 552bf33d846546e6509a4d42d0ef068c0dc90c45 / backup #552 until all workflows pass.
