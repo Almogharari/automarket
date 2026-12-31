@@ -655,3 +655,5 @@
 - Backup workflow #52958843004 exposed a pre-existing continuity gate: the standalone v4.9.73 preview was not byte-identical to the edited served HTML. The preview has now been synchronized with `workspace/public/index.html`; retry validation is pending.
 
 - WebKit run #52958945380 exposed duplicate report controls in both the main results and recently viewed cards. The test now scopes the visible action to the main `#cars` results list; rerun pending.
+
+- WebKit run #52959195221 showed the saved-search rename test's temporary `window.prompt` stub was still active during the report journey, so the report received the stubbed search name and correctly rejected it. The browser test now restores the native prompt before exercising report cancellation and submission.

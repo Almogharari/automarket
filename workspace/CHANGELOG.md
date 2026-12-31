@@ -749,3 +749,5 @@
 - Synchronized the standalone v4.9.73 preview with the served HTML after the backup continuity check correctly rejected a stale preview. Validation retry pending.
 
 - Scoped the report browser journey to the main listing results because the same listing can also appear in recently viewed cards. WebKit rerun pending.
+
+- Restored the native browser prompt before the listing-report UI journey; the preceding saved-search rename stub had otherwise intercepted report-reason input. WebKit rerun pending.

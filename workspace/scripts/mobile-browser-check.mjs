@@ -433,6 +433,8 @@ try {
   await buyerPage.waitForFunction(id => !document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`), savedSearchCreated.id);
 
   // Exercise listing reports through the visible buyer control, including prompt cancellation.
+  // Restore the native prompt after the saved-search rename test temporarily stubs it.
+  await buyerPage.evaluate(() => { delete window.prompt; });
   await buyerPage.locator('#clearFilters').click();
   await buyerPage.locator('#q').fill('Toyota Corolla');
   await buyerPage.locator('#search').click();
