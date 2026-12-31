@@ -671,3 +671,11 @@
 - GitHub Actions backup run #559: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI intentionally has no local `.env`; UI and continuity checks passed; production container startup/health, persistent database/upload storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #559: [backup-559-ef0bb85](https://github.com/Almogharari/automarket/releases/tag/backup-559-ef0bb85). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,279,983 bytes; SHA-256: `a0f1df8afb6b23f124f93edec0003ba1aa80e02cbfa33309e4c11dc00c0d6f4b`.
 - The standalone v4.9.73 preview was synchronized with the served HTML and the continuity identity check passed. App version remains v4.9.73. No production deployment or paid provider was activated.
+
+
+## 2026-12-31 — Listing report authorization and duplicate protection — verified
+- Added automated server security coverage for anonymous access, invalid reason, own-listing report rejection, unpublished listing rejection, accepted third-party published listing, message length cap, and duplicate report prevention with no extra database writes.
+- GitHub Actions mobile WebKit run #53039149105: **PASS** — mobile iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors.
+- GitHub Actions backup run #53039149114: **287 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI intentionally has no local `.env`; UI and continuity checks passed; production container startup/health, persistent database/upload storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #561: [backup-561-5b92b91](https://github.com/Almogharari/automarket/releases/tag/backup-561-5b92b91). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,286,664 bytes; SHA-256: `c440f5808893b383cb00244904b164192743999e6a5bd387f897de96874faba5`.
+- App version remains v4.9.73. No production deployment or paid provider was activated.
