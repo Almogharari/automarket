@@ -417,7 +417,7 @@ try {
   assert.equal(await buyerPage.locator('#q').inputValue(), 'Toyota', 'saved search restores its free-text query');
   assert.equal(await buyerPage.locator('#filterCity').inputValue(), 'חיפה', 'saved search restores its city filter');
 
-  await buyerPage.locator('#toggleFilters').click();
+  if (await buyerPage.locator('#filterCity').isHidden()) await buyerPage.locator('#toggleFilters').click();
   await buyerPage.locator('#filterCity').waitFor({ state: 'visible', timeout: 10000 });
   await buyerPage.locator('#filterCity').fill('תל אביב');
   await buyerPage.evaluate(() => { window.confirm = () => true; });
