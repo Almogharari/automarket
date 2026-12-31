@@ -871,3 +871,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Verified HTTP 200 and a valid `items` response before asserting restored filters and URL state.
 - WebKit: PASS. Backup validation: **286 passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #541: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). SHA-256: `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.
+
+
+## 2026-12-31 — Seller listing editor visible-action browser validation
+- Changed the seller listing edit journey to click the actual “עריכת מודעה” action in the listing card instead of calling `editMyListing()` directly.
+- The full browser flow still verifies saving, re-review moderation state and public search visibility.
+- WebKit workflow #52918770632: PASS. Backup workflow #52918770615: **286 passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #543: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087). ZIP SHA-256: `6200173f2635f9c74002772cf3b962f14e694b32a1fc8ebf2d62b2229951f46e`.

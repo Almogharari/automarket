@@ -726,3 +726,10 @@
 - The browser test now activates the visible saved-search Apply button, waits for the actual `GET /api/listings` request containing the saved Toyota and Haifa filters, verifies HTTP 200 and a valid results array, and then checks restored URL/form state.
 - Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected CI warning; production container health and persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Verified backup: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30).
+
+
+## v4.9.73 — Seller listing editor visible-action regression
+- Seller browser acceptance now opens the editor by clicking the visible “עריכת מודעה” control on the seller listing card, rather than invoking an internal JavaScript function.
+- The journey continues to verify save, moderation re-review and public visibility behavior.
+- Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected CI `.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Verified backup: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087).

@@ -627,3 +627,11 @@
 - WebKit workflow #52916911415: **PASS**. Backup workflow #52916911346: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected missing-local-`.env` warning; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #541: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). ZIP size 5,269,339 bytes; SHA-256 `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.
 - iPhone 13 is emulated, not a physical-device test. No production deployment or paid provider was activated.
+
+
+## Verified continuity handoff — 2026-12-31 — seller edit visible action
+- Latest validated code commit: `a8dc0874125befa09826e601dd7e4c40cfb0188d`.
+- Browser acceptance now clicks the visible “עריכת מודעה” button from the seller listing card, rather than calling the internal editor function. Save, moderation re-review and public visibility lifecycle remain covered.
+- WebKit #52918770632: **PASS**. Backup #52918770615: **286 passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected CI `.env` warning; production container, persistent storage, archive integrity, SHA-256 and clean restore passed.
+- Permanent backup #543: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087). ZIP 5,271,191 bytes; SHA-256 `6200173f2635f9c74002772cf3b962f14e694b32a1fc8ebf2d62b2229951f46e`.
+- iPhone 13 is emulated; physical iPhone/Safari remains untested. No production deployment or paid provider was activated.

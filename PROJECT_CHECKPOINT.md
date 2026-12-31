@@ -348,3 +348,12 @@ Continue development, validation and source backups through GitHub Actions witho
 - GitHub Actions backup run #52916911346: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI/continuity checks, production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,269,339 bytes; SHA-256: `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.
 - App version remains v4.9.73. No paid services or public deployment.
+
+
+## Verified continuity handoff — 2026-12-31 — seller listing editor visible action
+- Latest validated code commit: `a8dc0874125befa09826e601dd7e4c40cfb0188d`.
+- Seller listing edit browser journey now clicks the actual visible “עריכת מודעה” button on the seller's listing card instead of invoking the internal `editMyListing()` function directly. The flow continues through save, moderation re-review and public visibility checks.
+- WebKit workflow #52918770632: **PASS** — full mobile/desktop browser journey, including iPhone 13 emulation, Hebrew RTL, 320px viewport and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Backup workflow #52918770615: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI and continuity checks, production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #543: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,271,191 bytes; SHA-256 `6200173f2635f9c74002772cf3b962f14e694b32a1fc8ebf2d62b2229951f46e`.
+- App version remains v4.9.73. No production deployment or paid provider was activated.
