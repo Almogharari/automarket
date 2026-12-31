@@ -900,3 +900,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - WebKit attempt #52959195221 failed because the earlier saved-search rename test left a temporary `window.prompt` override in place. The report journey now deletes that override to restore the native browser prompt before its cancellation and submission assertions.
 
 - WebKit attempt #52959460350 verified no request on cancellation, but the subsequent native prompt interaction timed out. The successful UI submission now uses a deterministic prompt stub after the native cancellation check, and still asserts the real report POST returns HTTP 201.
+
+- WebKit attempt #52959794179 failed at the final uncaught-error check because deleting the temporary prompt override removed `window.prompt` in WebKit. The cancellation branch now uses a deterministic `null` prompt stub rather than deleting the global; valid UI submission remains HTTP-verified.

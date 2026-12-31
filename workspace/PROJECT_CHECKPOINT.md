@@ -659,3 +659,5 @@
 - WebKit run #52959195221 showed the saved-search rename test's temporary `window.prompt` stub was still active during the report journey, so the report received the stubbed search name and correctly rejected it. The browser test now restores the native prompt before exercising report cancellation and submission.
 
 - WebKit run #52959460350 confirmed the cancellation assertion but timed out on the valid submission because native prompt event handling in this runner did not complete the second interaction reliably. The test now keeps native prompt handling for the cancellation check, then uses a controlled prompt/alert stub for the valid visible-button submission and verifies the actual HTTP 201 response.
+
+- WebKit run #52959794179 showed that deleting the prompt override also removes `window.prompt` in this WebKit environment. The cancellation test now deterministically simulates Cancel by making the prompt return `null`, then verifies no POST; the valid submission continues to use controlled prompt responses.

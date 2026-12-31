@@ -753,3 +753,5 @@
 - Restored the native browser prompt before the listing-report UI journey; the preceding saved-search rename stub had otherwise intercepted report-reason input. WebKit rerun pending.
 
 - Made the report browser journey deterministic: native prompt dismissal remains tested, while the successful visible-control submission uses controlled prompt responses and verifies the real HTTP 201 result.
+
+- Updated the cancellation browser test to simulate Cancel by returning `null` from a prompt stub, avoiding WebKit's non-configurable global prompt behavior.
