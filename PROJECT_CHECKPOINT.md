@@ -339,3 +339,12 @@ Continue development, validation and source backups through GitHub Actions witho
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,253,507 bytes; SHA-256 `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.
 - App version remains v4.9.73. No production deployment or paid provider was activated.
+
+
+## Verified continuity handoff — 2026-12-31 — saved-search application journey
+- Latest validated code commit: `68f8e307fd799420387c11c4fa213d281c0af143`.
+- Browser test now applies a saved search through its visible card control, waits for the actual public `/api/listings` request, and verifies HTTP 200 plus a valid results array before checking that the saved Toyota/Haifa filters are restored.
+- GitHub Actions WebKit run #52916911415: **PASS**. Buyer/seller UI journeys, saved-search controls, notification deep links, favorite removal, accessibility, Hebrew RTL, 320px and desktop checks passed. iPhone 13 is emulated; physical iPhone/Safari remains untested.
+- GitHub Actions backup run #52916911346: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI/continuity checks, production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,269,339 bytes; SHA-256: `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.
+- App version remains v4.9.73. No paid services or public deployment.

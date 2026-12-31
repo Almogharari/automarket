@@ -864,3 +864,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Mobile WebKit #52779351082 passed: iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors. Physical iPhone/Safari remains untested.
 - Release: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
 - ZIP SHA-256: `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.
+
+
+## 2026-12-31 — Saved-search apply browser validation
+- Extended the buyer saved-search journey to click the actual Apply control and wait for the real public listing request with the saved Toyota/Haifa filters.
+- Verified HTTP 200 and a valid `items` response before asserting restored filters and URL state.
+- WebKit: PASS. Backup validation: **286 passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #541: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). SHA-256: `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.

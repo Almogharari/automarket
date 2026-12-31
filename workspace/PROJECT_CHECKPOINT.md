@@ -619,3 +619,11 @@
 - Permanent backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a
 - Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,253,507 bytes; SHA-256 `cb39319cf1a0acf6219e3704c31565a1353772d1ae1e4d31280880791b7deb4d`.
 - No production deployment or paid external provider was activated.
+
+
+## Verified continuity handoff — 2026-12-31 — saved-search apply request
+- Latest validated code commit: `68f8e307fd799420387c11c4fa213d281c0af143`.
+- Saved-search browser coverage now proves the visible Apply action triggers a real public listing search request with the stored Toyota and Haifa filters; the response is checked before confirming the search form and URL are restored.
+- WebKit workflow #52916911415: **PASS**. Backup workflow #52916911346: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected missing-local-`.env` warning; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #541: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30). ZIP size 5,269,339 bytes; SHA-256 `6191ae940389debc08cf4e53791f1df38ced33e6840a05d4d6c3d14e63a5e66b`.
+- iPhone 13 is emulated, not a physical-device test. No production deployment or paid provider was activated.

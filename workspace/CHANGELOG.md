@@ -720,3 +720,9 @@
 - Validation: **283 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI, continuity, production container health and persistent storage passed.
 - Mobile WebKit passed (iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught errors); physical iPhone/Safari remains untested.
 - Verified backup: https://github.com/Almogharari/automarket/releases/tag/backup-520-f9da11a.
+
+
+## v4.9.73 — Saved-search apply request regression
+- The browser test now activates the visible saved-search Apply button, waits for the actual `GET /api/listings` request containing the saved Toyota and Haifa filters, verifies HTTP 200 and a valid results array, and then checks restored URL/form state.
+- Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected CI warning; production container health and persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Verified backup: [backup-541-68f8e30](https://github.com/Almogharari/automarket/releases/tag/backup-541-68f8e30).
