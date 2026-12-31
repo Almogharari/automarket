@@ -347,13 +347,13 @@ try {
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
   assert.match(await buyerPage.evaluate(() => currentSearchParams().toString()), /q=Toyota.*city=%D7%97%D7%99%D7%A4%D7%94|city=%D7%97%D7%99%D7%A4%D7%94.*q=Toyota/,
     'the active buyer search retains its query and city before saving');
-  buyerPage.once('dialog', async dialog => {
-    assert.equal(dialog.type(), 'prompt', 'saving a search asks the buyer to name it');
-    await dialog.accept('Toyota בחיפה');
-  });
+  const savedSearchNamingDialog = buyerPage.waitForEvent('dialog');
   const createSavedSearchResponse = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
   await buyerPage.locator('#saveSearch').click();
+  const namingDialog = await savedSearchNamingDialog;
+  assert.equal(namingDialog.type(), 'prompt', 'saving a search asks the buyer to name it');
+  await namingDialog.accept('Toyota בחיפה');
   assert.equal((await createSavedSearchResponse).status(), 201,
     'buyer can save the active search by clicking the visible save-search control');
   const savedSearchListAfterCreate = await buyerPage.evaluate(async () => {
