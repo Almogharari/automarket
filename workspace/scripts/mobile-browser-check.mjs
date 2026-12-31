@@ -709,10 +709,9 @@ try {
   const sellerListingCard = page.locator(`[data-listing-id="${pendingListing.id}"]`);
   await sellerListingCard.waitFor({ state: 'visible', timeout: 10000 });
   assert.equal(await sellerListingCard.count(), 1, 'seller inventory contains the published listing before editing');
-  // Invoke the same editor entry point used by the listing action and seller notification.
-  // This avoids relying on the card's action-button layout while still testing the real editor,
-  // authenticated API save, moderation transition, and public visibility lifecycle.
-  await page.evaluate(id => window.editMyListing(id), pendingListing.id);
+  // Open the editor using the visible action a seller actually clicks.
+  const editListingAction = sellerListingCard.locator('button[onclick*="editMyListing"]', { hasText: 'עריכת מודעה' });
+  await editListingAction.click();
   const editDialog = page.locator('#sellerEditDialog');
   await editDialog.waitFor({ state: 'visible', timeout: 10000 });
   const revisedDescription = 'תיאור מעודכן שנשלח לבדיקה מחדש דרך ממשק המוכר.';
