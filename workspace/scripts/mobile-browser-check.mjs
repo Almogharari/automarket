@@ -436,7 +436,7 @@ try {
   await buyerPage.locator('#clearFilters').click();
   await buyerPage.locator('#q').fill('Toyota Corolla');
   await buyerPage.locator('#search').click();
-  const reportButton = buyerPage.locator(`button[onclick="reportListing('${pendingListing.id}')"]`);
+  const reportButton = buyerPage.locator('#cars').locator(`button[onclick="reportListing('${pendingListing.id}')"]`);
   await reportButton.waitFor({ state: 'visible', timeout: 10000 });
   let canceledReportRequests = 0;
   const countCanceledReport = request => {

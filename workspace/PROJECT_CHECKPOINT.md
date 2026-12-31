@@ -653,3 +653,5 @@
 - GitHub Actions validation and permanent backup are pending; the prior verified baseline remains commit 552bf33d846546e6509a4d42d0ef068c0dc90c45 / backup #552 until all workflows pass.
 
 - Backup workflow #52958843004 exposed a pre-existing continuity gate: the standalone v4.9.73 preview was not byte-identical to the edited served HTML. The preview has now been synchronized with `workspace/public/index.html`; retry validation is pending.
+
+- WebKit run #52958945380 exposed duplicate report controls in both the main results and recently viewed cards. The test now scopes the visible action to the main `#cars` results list; rerun pending.

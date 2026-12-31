@@ -894,3 +894,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - Validation and backup pending GitHub Actions; do not treat this batch as verified until both browser and backup workflows complete successfully.
 
 - First backup attempt #52958843004 stopped at the preview/source identity check because the standalone preview had not been updated with the UI fix. The preview is synchronized in the follow-up commit; full validation and backup retry are pending.
+
+- WebKit attempt #52958945380 reached the report UI but failed because the same listing also appeared in the recently viewed section, making the test locator ambiguous. Scoped the locator to the main results list; rerun pending.
