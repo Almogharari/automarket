@@ -348,7 +348,11 @@ try {
   await buyerPage.evaluate(() => { window.prompt = () => 'Toyota בחיפה'; });
   assert.match(await buyerPage.evaluate(() => currentSearchParams().toString()), /q=Toyota.*city=%D7%97%D7%99%D7%A4%D7%94|city=%D7%97%D7%99%D7%A4%D7%94.*q=Toyota/,
     'the active buyer search retains its query and city before saving');
-  await buyerPage.evaluate(async () => { await window.saveCurrentSearch(); });
+  const createSavedSearchResponse = buyerPage.waitForResponse(response =>
+    response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
+  await buyerPage.locator('#saveSearch').click();
+  assert.equal((await createSavedSearchResponse).status(), 201,
+    'buyer can save the active search by clicking the visible save-search control');
   const savedSearchListAfterCreate = await buyerPage.evaluate(async () => {
     const response = await fetch('/api/me/saved-searches');
     return { status: response.status, data: await response.json() };
@@ -454,7 +458,10 @@ try {
   // Save the same live listing to buyer favorites and set a personal target price.
   const favoriteResponsePromise = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/favorites') && response.request().method() === 'POST');
-  await buyerPage.evaluate(id => window.toggleFavorite(id, false), pendingListing.id);
+  const pendingListingCard = buyerPage.locator('#cars article.car').filter({ hasText: 'Toyota Corolla' }).first();
+  await pendingListingCard.waitFor({ state: 'visible', timeout: 10000 });
+  const saveFavoriteButton = pendingListingCard.locator('button.card-favorite[aria-label="שמירה במועדפים"]');
+  await saveFavoriteButton.click();
   const favoriteResponse = await favoriteResponsePromise;
   assert.equal(favoriteResponse.status(), 201, 'buyer can save a listing to favorites');
   if (!(await buyerPage.locator('.account-secondary').evaluate(details => details.open))) {
