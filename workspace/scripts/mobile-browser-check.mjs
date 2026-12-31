@@ -347,6 +347,14 @@ try {
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
   assert.match(await buyerPage.evaluate(() => currentSearchParams().toString()), /q=Toyota.*city=%D7%97%D7%99%D7%A4%D7%94|city=%D7%97%D7%99%D7%A4%D7%94.*q=Toyota/,
     'the active buyer search retains its query and city before saving');
+  await buyerPage.waitForFunction(() => Boolean(currentUser), null, { timeout: 10000 });
+  const savedSearchPreconditions = await buyerPage.evaluate(() => ({
+    authenticated: Boolean(currentUser),
+    validFilters: validateSearchFilters(),
+    saveButtonEnabled: !document.querySelector('#saveSearch')?.disabled
+  }));
+  assert.deepEqual(savedSearchPreconditions, { authenticated: true, validFilters: true, saveButtonEnabled: true },
+    'buyer is authenticated and has valid active filters before saving');
   const savedSearchNamingDialog = buyerPage.waitForEvent('dialog');
   const createSavedSearchResponse = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
