@@ -733,3 +733,10 @@
 - The journey continues to verify save, moderation re-review and public visibility behavior.
 - Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected CI `.env` warning; production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Verified backup: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087).
+
+
+## v4.9.73 — Saved-search visible-control and mobile filter-state regression
+- Buyer browser acceptance now creates saved searches through the visible Save button and verifies the persisted record, alert pause/resume, rename, Apply request and restored search filters, update-filter and Delete actions through visible controls.
+- Mobile browser coverage explicitly handles the advanced-filter panel collapsing after search application and reopens it only when hidden.
+- Validation: WebKit PASS; **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected CI `.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Verified backup: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.

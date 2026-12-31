@@ -878,3 +878,11 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - The full browser flow still verifies saving, re-review moderation state and public search visibility.
 - WebKit workflow #52918770632: PASS. Backup workflow #52918770615: **286 passed, 0 failed, 0 skipped**; doctor 5 passed / 1 expected missing-local-`.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #543: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087). ZIP SHA-256: `6200173f2635f9c74002772cf3b962f14e694b32a1fc8ebf2d62b2229951f46e`.
+
+
+## 2026-12-31 — Saved-search visible controls and mobile filter-state browser validation
+- Buyer browser acceptance now exercises the visible Save, alert pause/resume, rename, Apply, update-filter and Delete controls; verifies persistence and the actual public listings response for saved filters.
+- Corrected the mobile test to reopen the advanced filter panel after applying search filters and to inspect visibility before interacting with it.
+- WebKit workflow #52944144252: PASS — iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Backup workflow #52944144310: **286 passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected missing-local-`.env` warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #551: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). ZIP SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.

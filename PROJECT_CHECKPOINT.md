@@ -357,3 +357,13 @@ Continue development, validation and source backups through GitHub Actions witho
 - Backup workflow #52918770615: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI and continuity checks, production container startup/health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
 - Permanent backup #543: [backup-543-a8dc087](https://github.com/Almogharari/automarket/releases/tag/backup-543-a8dc087). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,271,191 bytes; SHA-256 `6200173f2635f9c74002772cf3b962f14e694b32a1fc8ebf2d62b2229951f46e`.
 - App version remains v4.9.73. No production deployment or paid provider was activated.
+
+
+## Verified continuity handoff — 2026-12-31 — saved-search visible controls and mobile filter state
+- Latest validated workspace commit: `03a7d57e82a02db420a4fe54c2b9460ec14e798f`.
+- Buyer browser coverage now creates a saved search through the visible Save control, handles the native naming prompt, verifies the persisted record, pauses and resumes alerts, renames the saved search, applies it and verifies the actual public listing response, updates its filters and deletes it through visible card controls.
+- The mobile test now explicitly reopens the advanced filter panel after applying filters, and checks its visibility before using the Save control; after applying a saved search, it checks the panel state before updating filters.
+- WebKit workflow #52944144252: **PASS** — iPhone 13 emulation, Hebrew RTL, search input, 320px narrow viewport, desktop layout and no uncaught page errors. Physical iPhone/Safari remains untested.
+- Backup workflow #52944144310: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning because CI has no local `.env`; UI and continuity checks passed; production container startup/health and persistent database/upload storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #551: [backup-551-03a7d57](https://github.com/Almogharari/automarket/releases/tag/backup-551-03a7d57). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,273,026 bytes; SHA-256: `ddb40591521591d6069378319060442dd908a84082507dd50167a0b04373aebd`.
+- App version remains v4.9.73. No production deployment or paid provider was activated.
