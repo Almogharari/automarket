@@ -345,9 +345,12 @@ try {
   await buyerPage.locator('#filterCity').fill('חיפה');
   await buyerPage.locator('#applyFilters').click();
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
-  await buyerPage.evaluate(() => { window.prompt = () => 'Toyota בחיפה'; });
   assert.match(await buyerPage.evaluate(() => currentSearchParams().toString()), /q=Toyota.*city=%D7%97%D7%99%D7%A4%D7%94|city=%D7%97%D7%99%D7%A4%D7%94.*q=Toyota/,
     'the active buyer search retains its query and city before saving');
+  buyerPage.once('dialog', async dialog => {
+    assert.equal(dialog.type(), 'prompt', 'saving a search asks the buyer to name it');
+    await dialog.accept('Toyota בחיפה');
+  });
   const createSavedSearchResponse = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
   await buyerPage.locator('#saveSearch').click();
