@@ -358,13 +358,13 @@ try {
   }));
   assert.deepEqual(savedSearchPreconditions, { authenticated: true, validFilters: true, saveButtonEnabled: true },
     'buyer is authenticated and has valid active filters before saving');
-  const savedSearchNamingDialog = buyerPage.waitForEvent('dialog');
+  buyerPage.once('dialog', async dialog => {
+    assert.equal(dialog.type(), 'prompt', 'saving a search asks the buyer to name it');
+    await dialog.accept('Toyota בחיפה');
+  });
   const createSavedSearchResponse = buyerPage.waitForResponse(response =>
     response.url().includes('/api/me/saved-searches') && response.request().method() === 'POST');
   await buyerPage.locator('#saveSearch').click();
-  const namingDialog = await savedSearchNamingDialog;
-  assert.equal(namingDialog.type(), 'prompt', 'saving a search asks the buyer to name it');
-  await namingDialog.accept('Toyota בחיפה');
   assert.equal((await createSavedSearchResponse).status(), 201,
     'buyer can save the active search by clicking the visible save-search control');
   const savedSearchListAfterCreate = await buyerPage.evaluate(async () => {
