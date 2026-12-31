@@ -385,7 +385,16 @@ try {
   await buyerPage.waitForFunction(id => document.querySelector(`[data-saved-card="${CSS.escape(id)}"]`)?.textContent.includes('Toyota חיפה מעודכן'), savedSearchCreated.id);
 
   const applyCard = buyerPage.locator(`[data-saved-card="${savedSearchCreated.id}"]`);
+  const appliedListingsResponse = buyerPage.waitForResponse(response => {
+    const url = new URL(response.url());
+    return url.pathname === '/api/listings' && url.searchParams.get('q') === 'Toyota' &&
+      url.searchParams.get('city') === 'חיפה' && response.request().method() === 'GET';
+  });
   await applyCard.locator('[data-saved-action="apply"]').click();
+  const appliedListings = await appliedListingsResponse;
+  assert.equal(appliedListings.status(), 200, 'applying a saved search triggers a successful public listings request with the saved filters');
+  const appliedListingsPayload = await appliedListings.json();
+  assert.ok(Array.isArray(appliedListingsPayload.items), 'saved-search application receives a structured listings result');
   await buyerPage.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'Toyota' && new URL(location.href).searchParams.get('city') === 'חיפה');
   assert.equal(await buyerPage.locator('#q').inputValue(), 'Toyota', 'saved search restores its free-text query');
   assert.equal(await buyerPage.locator('#filterCity').inputValue(), 'חיפה', 'saved search restores its city filter');
