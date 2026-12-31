@@ -661,3 +661,13 @@
 - WebKit run #52959460350 confirmed the cancellation assertion but timed out on the valid submission because native prompt event handling in this runner did not complete the second interaction reliably. The test now keeps native prompt handling for the cancellation check, then uses a controlled prompt/alert stub for the valid visible-button submission and verifies the actual HTTP 201 response.
 
 - WebKit run #52959794179 showed that deleting the prompt override also removes `window.prompt` in this WebKit environment. The cancellation test now deterministically simulates Cancel by making the prompt return `null`, then verifies no POST; the valid submission continues to use controlled prompt responses.
+
+
+## Verified continuity handoff — 2026-12-31 — listing-report cancellation safety
+- Latest validated source commit: `ef0bb852c3f3d81a8656ae0a09b3f4dbda676e71`.
+- Fixed a real buyer-facing bug: Cancel or an empty response in the listing-report reason prompt no longer converts to reason 1 and submits an unintended report. Only explicit numeric options 1–6 are accepted; invalid input is rejected before submission.
+- Browser acceptance now exercises the visible “דיווח על מודעה” action: Cancel is verified to produce no report POST; a valid reason then submits through the visible UI and the administrator resolves the resulting report.
+- GitHub Actions mobile WebKit run #309: **PASS** — full buyer/seller journeys, report cancellation and submission, iPhone 13 emulation, Hebrew RTL, 320px viewport, desktop layout and no uncaught JavaScript errors. Physical iPhone/Safari remains untested.
+- GitHub Actions backup run #559: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 0 failed, 1 expected warning because CI intentionally has no local `.env`; UI and continuity checks passed; production container startup/health, persistent database/upload storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup #559: [backup-559-ef0bb85](https://github.com/Almogharari/automarket/releases/tag/backup-559-ef0bb85). Workspace ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,279,983 bytes; SHA-256: `a0f1df8afb6b23f124f93edec0003ba1aa80e02cbfa33309e4c11dc00c0d6f4b`.
+- The standalone v4.9.73 preview was synchronized with the served HTML and the continuity identity check passed. App version remains v4.9.73. No production deployment or paid provider was activated.

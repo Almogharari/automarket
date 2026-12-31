@@ -64,3 +64,11 @@ Continue feature development and automated validation through GitHub Actions. Do
 - Paid hosting/domain and durable storage, only after explicit approval.
 - Real off-site encrypted backup and restore, only after storage provisioning approval.
 - Payment and outbound email/SMS integrations are not connected.
+
+
+## Latest verified development batch — 2026-12-31 — v4.9.73
+
+- Listing-report prompt cancellation no longer submits the first reason accidentally. The visible buyer report flow verifies cancellation, valid submission and admin resolution.
+- WebKit #309: PASS. Backup #559: **286 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected missing-local-.env warning; UI/continuity, production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-559-ef0bb85](https://github.com/Almogharari/automarket/releases/tag/backup-559-ef0bb85).
+- ZIP SHA-256: `a0f1df8afb6b23f124f93edec0003ba1aa80e02cbfa33309e4c11dc00c0d6f4b`.

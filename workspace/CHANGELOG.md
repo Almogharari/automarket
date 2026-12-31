@@ -755,3 +755,10 @@
 - Made the report browser journey deterministic: native prompt dismissal remains tested, while the successful visible-control submission uses controlled prompt responses and verifies the real HTTP 201 result.
 
 - Updated the cancellation browser test to simulate Cancel by returning `null` from a prompt stub, avoiding WebKit's non-configurable global prompt behavior.
+
+
+## 2026-12-31 — Listing report cancellation safety — verified
+- Fixed accidental first-reason submission when the buyer cancels the report-reason prompt; empty and invalid selections now stop safely.
+- Visible buyer report action tested end-to-end, including cancellation no-op, valid report submission and administrator resolution.
+- WebKit #309 PASS; backup #559: 286 passed, 0 failed, 0 skipped; production container, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-559-ef0bb85](https://github.com/Almogharari/automarket/releases/tag/backup-559-ef0bb85). SHA-256: `a0f1df8afb6b23f124f93edec0003ba1aa80e02cbfa33309e4c11dc00c0d6f4b`.

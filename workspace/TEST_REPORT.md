@@ -902,3 +902,10 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - WebKit attempt #52959460350 verified no request on cancellation, but the subsequent native prompt interaction timed out. The successful UI submission now uses a deterministic prompt stub after the native cancellation check, and still asserts the real report POST returns HTTP 201.
 
 - WebKit attempt #52959794179 failed at the final uncaught-error check because deleting the temporary prompt override removed `window.prompt` in WebKit. The cancellation branch now uses a deterministic `null` prompt stub rather than deleting the global; valid UI submission remains HTTP-verified.
+
+
+## 2026-12-31 — Listing report cancellation safety — verified
+- Fixed prompt cancellation and empty input so they do not submit a listing report; only reason choices 1–6 are accepted.
+- WebKit run #309 passed the visible report control journey: Cancel creates no POST, valid selection submits a report, and admin resolution completes.
+- Backup run #559: 286 passed, 0 failed, 0 skipped; doctor 5 passed / 1 expected CI missing-local-.env warning; UI/continuity, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- Release #559: [backup-559-ef0bb85](https://github.com/Almogharari/automarket/releases/tag/backup-559-ef0bb85). ZIP SHA-256: `a0f1df8afb6b23f124f93edec0003ba1aa80e02cbfa33309e4c11dc00c0d6f4b`.
