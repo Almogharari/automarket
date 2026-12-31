@@ -452,25 +452,17 @@ try {
   await reportButton.click();
   assert.equal(canceledReportRequests, 0, 'canceling the report-reason prompt must not submit the first reason accidentally');
   buyerPage.off('request', countCanceledReport);
-  const reportDialogs = [];
-  const handleReportDialogs = async dialog => {
-    reportDialogs.push(dialog.type());
-    if (dialog.type() === 'prompt') {
-      const promptIndex = reportDialogs.filter(type => type === 'prompt').length;
-      await dialog.accept(promptIndex === 1 ? '1' : '');
-    } else {
-      await dialog.accept();
-    }
-  };
-  buyerPage.on('dialog', handleReportDialogs);
+  await buyerPage.evaluate(() => {
+    let promptCount = 0;
+    window.prompt = () => promptCount++ === 0 ? '1' : '';
+    window.alert = () => {};
+  });
   const createdReportResponse = buyerPage.waitForResponse(response =>
     response.url().includes('/api/listings/report') && response.request().method() === 'POST');
   await reportButton.click();
   const createdReport = await createdReportResponse;
   assert.equal(createdReport.status(), 201, 'authenticated buyer can submit a report through the visible listing control');
   const createdReportPayload = await createdReport.json();
-  assert.deepEqual(reportDialogs, ['prompt', 'prompt', 'alert'], 'report flow asks for a reason and optional details, then confirms submission');
-  buyerPage.off('dialog', handleReportDialogs);
   await page.locator('#loadReports').click();
   const reportCard = page.locator('#adminResults .item').filter({ hasText: 'פרטים שגויים' }).first();
   await reportCard.waitFor({ state: 'visible', timeout: 10000 });

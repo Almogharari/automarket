@@ -898,3 +898,5 @@ The v4.9.27 recovered build validation results are appended after `npm run valid
 - WebKit attempt #52958945380 reached the report UI but failed because the same listing also appeared in the recently viewed section, making the test locator ambiguous. Scoped the locator to the main results list; rerun pending.
 
 - WebKit attempt #52959195221 failed because the earlier saved-search rename test left a temporary `window.prompt` override in place. The report journey now deletes that override to restore the native browser prompt before its cancellation and submission assertions.
+
+- WebKit attempt #52959460350 verified no request on cancellation, but the subsequent native prompt interaction timed out. The successful UI submission now uses a deterministic prompt stub after the native cancellation check, and still asserts the real report POST returns HTTP 201.

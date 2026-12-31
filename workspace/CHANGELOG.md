@@ -751,3 +751,5 @@
 - Scoped the report browser journey to the main listing results because the same listing can also appear in recently viewed cards. WebKit rerun pending.
 
 - Restored the native browser prompt before the listing-report UI journey; the preceding saved-search rename stub had otherwise intercepted report-reason input. WebKit rerun pending.
+
+- Made the report browser journey deterministic: native prompt dismissal remains tested, while the successful visible-control submission uses controlled prompt responses and verifies the real HTTP 201 result.

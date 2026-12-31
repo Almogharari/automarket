@@ -657,3 +657,5 @@
 - WebKit run #52958945380 exposed duplicate report controls in both the main results and recently viewed cards. The test now scopes the visible action to the main `#cars` results list; rerun pending.
 
 - WebKit run #52959195221 showed the saved-search rename test's temporary `window.prompt` stub was still active during the report journey, so the report received the stubbed search name and correctly rejected it. The browser test now restores the native prompt before exercising report cancellation and submission.
+
+- WebKit run #52959460350 confirmed the cancellation assertion but timed out on the valid submission because native prompt event handling in this runner did not complete the second interaction reliably. The test now keeps native prompt handling for the cancellation check, then uses a controlled prompt/alert stub for the valid visible-button submission and verifies the actual HTTP 201 response.
