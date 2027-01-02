@@ -1,3 +1,12 @@
+## 2027-01-02 — chunked photo upload streaming limit
+
+- Added and passed a regression proving that a chunked photo upload without a `Content-Length` header is stopped at the 5 MiB streaming limit.
+- Expected and verified response: HTTP 413 `body_too_large`.
+- Verified cleanup: no `listing_images` row and no partial file remains in the upload directory.
+- Backup workflow **53298858531: PASS** — **290 tests passed, 0 failed, 0 skipped**; doctor 5 passed, 1 expected warning (CI has no local `.env`); UI check, continuity check, production container health, persistent storage, ZIP integrity, SHA-256 and clean restore passed.
+- WebKit workflow **53298858513: PASS** — all steps passed; mobile/desktop browser checks passed.
+- Permanent backup: [backup-568-2bfb142](https://github.com/Almogharari/automarket/releases/tag/backup-568-2bfb142).
+
 ## 2026-12-30 — buyer favorites removal UI journey (verified)
 
 - Test commit: `2c75764ff43097ad014f6e2f2b07d6ed205f8cab`.

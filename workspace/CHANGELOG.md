@@ -1,3 +1,11 @@
+## 2027-01-02 — chunked photo-upload streaming limit
+
+- Added a regression for uploads sent with chunked transfer encoding and no `Content-Length` header.
+- Confirms oversized streams receive HTTP 413 and leave no partial image record or file.
+- Verified: 290 tests passed, 0 failed, 0 skipped; WebKit mobile/desktop checks passed; production container health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent workspace backup: [backup-568-2bfb142](https://github.com/Almogharari/automarket/releases/tag/backup-568-2bfb142).
+- App version remains v4.9.73.
+
 ## 2026-12-30 — buyer favorites removal browser acceptance
 
 - Added a buyer UI regression covering favorite removal, disappearance from the favorites panel, account API state and persistence after page reload.

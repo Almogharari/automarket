@@ -1,3 +1,11 @@
+## 2027-01-02 — chunked photo-upload size enforcement verified (backup #568)
+
+- Added a streaming regression for authenticated photo uploads using chunked transfer encoding without a `Content-Length` header. The request exceeds the 5 MiB upload limit and must return HTTP 413 `body_too_large`; the test confirms no image metadata row or partial upload file remains.
+- GitHub Actions WebKit run **53298858513: PASS** — all workflow steps passed; mobile and desktop WebKit checks passed, including iPhone 13 emulation, Hebrew RTL, 320px viewport and no uncaught browser errors. This is emulation, not physical iPhone/Safari testing.
+- GitHub Actions backup run **53298858531: PASS** — **290 tests passed, 0 failed, 0 skipped**; doctor 5 passed with 1 expected warning because CI intentionally has no local `.env`; UI and continuity checks passed; production container startup/health and persistent storage passed; ZIP integrity, SHA-256 and clean restore passed.
+- Permanent backup: [backup-568-2bfb142](https://github.com/Almogharari/automarket/releases/tag/backup-568-2bfb142). ZIP: `AutoMarket_v4_9_73_workspace.zip`, 5,293,169 bytes. The release includes the matching `.sha256` file.
+- Code commit: `2bfb1428f331364aa58c59be09f317b0fea0418e`. App version remains v4.9.73. No public deployment or paid service activation.
+
 ## 2026-12-30 — buyer favorites removal UI acceptance verified (backup #535)
 
 - Latest test commit: `2c75764ff43097ad014f6e2f2b07d6ed205f8cab` — added a WebKit browser journey that removes a saved vehicle through the buyer favorites UI, confirms the DELETE response, verifies the card disappears, checks the account API and confirms removal persists after reload.
