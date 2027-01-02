@@ -61,6 +61,50 @@ test('oversized listing photo uploads return 413 without creating database rows 
 });
 
 
+
+test('declared oversized photo uploads are rejected before the request body is received', async () => {
+  const ownerId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
+  db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
+    .run(ownerId, 'Declared Limit Owner', `${ownerId}@example.test`, '0501234567', 'test-only', now, 'private', '');
+  const token = randomBytes(32).toString('base64url');
+  db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)')
+    .run(digest(token), ownerId, new Date(Date.now() + 86400000).toISOString(), now);
+  db.prepare('INSERT INTO listings(id,make,model,year,price,mileage,owners,city,description,phone,status,created_at,seller_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .run(listingId, 'Toyota', 'Corolla', 2020, 90000, 50000, 1, 'חיפה', 'בדיקת דחייה מוקדמת', '0501234567', 'pending_review', now, ownerId);
+  try {
+    const response = await new Promise((resolve, reject) => {
+      const req = httpRequest({
+        hostname: '127.0.0.1',
+        port: server.address().port,
+        path: `/api/me/listings/${listingId}/images`,
+        method: 'POST',
+        headers: {
+          cookie: `am_session=${token}`,
+          'content-type': 'application/octet-stream',
+          'content-length': String(5 * 1024 * 1024 + 1)
+        }
+      }, res => {
+        const chunks = [];
+        res.on('data', chunk => chunks.push(chunk));
+        res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(chunks).toString('utf8') }));
+      });
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(response.status, 413);
+    assert.deepEqual(JSON.parse(response.body), { error: 'body_too_large' });
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM listing_images WHERE listing_id=?').get(listingId).n, 0,
+      'declared oversized payloads must not create image metadata');
+    assert.deepEqual(await readdir(uploadDir), [],
+      'early rejection must not leave upload files');
+  } finally {
+    db.prepare('DELETE FROM listing_images WHERE listing_id=?').run(listingId);
+    db.prepare('DELETE FROM listings WHERE id=?').run(listingId);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(ownerId);
+    db.prepare('DELETE FROM users WHERE id=?').run(ownerId);
+  }
+});
+
 test('chunked photo uploads without Content-Length are stopped at the streaming limit', async () => {
   const ownerId = randomUUID(), listingId = randomUUID(), now = new Date().toISOString();
   db.prepare('INSERT INTO users(id,name,email,phone,password_hash,created_at,seller_type,business_plan) VALUES(?,?,?,?,?,?,?,?)')
